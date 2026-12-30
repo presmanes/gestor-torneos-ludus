@@ -1,0 +1,39 @@
+# Datos reales de jugadores (el Excel original contiene nombres reales; ver CLAUDE.md)
+*.ods
+*.xls
+*.xlsx
+~$*
+.~lock.*
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Configuración local de Claude Code (las reglas de .claude/rules/ sí se versionan)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Dependencias y artefactos de build (stack aún sin decidir: cubre los habituales)
+node_modules/
+dist/
+build/
+coverage/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editores y sistema operativo
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
