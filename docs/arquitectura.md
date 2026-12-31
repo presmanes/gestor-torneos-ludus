@@ -47,7 +47,7 @@ Se evaluó Spring Boot y se descartó por decisión del usuario (motor reutiliza
 
 **Consecuencias / mitigaciones** (Express no impone orden):
 - Capas fijas: `routes → controllers → services → repositories`; el motor no depende de Express ni de la BD.
-- Validación de toda entrada con esquema (p. ej. Zod) [S: librería a confirmar].
+- Validación de toda entrada con esquema, con **Zod** [D] (31/12/2026). Tipos y longitudes los valida el esquema; las reglas de negocio, el motor.
 - Contrato **OpenAPI** como frontera front/back; el cliente Angular se genera de él [S].
 - Migraciones **SQL planas** versionadas, para no atar el esquema a un ORM.
 - Estas medidas también abaratan una migración futura a otro backend, pero **no se diseña para ella**.
@@ -148,7 +148,7 @@ Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualq
 | 3 | Qué puntúa el rival y qué estadísticas cuentan en un abandono | Abierta |
 | 4 | Migración de JSON/histórico actuales y nº de torneos existentes | Abierta |
 | 5 | Despliegue y presupuesto | Abierta |
-| 6 | Herramienta de migraciones y acceso a datos (ORM / query builder) | A proponer |
+| 6 | Herramienta de migraciones y acceso a datos | **Decidido** 31/12/2026: `pg` + SQL plano, migraciones `.sql` numeradas con un runner mínimo propio (se implementa en U3) |
 | 7 | Versiones exactas (Angular, Node, Express, PostgreSQL) | **[S]** §2 |
 | 8 | Licencias de misiones, diplomas, logo, fuentes y banderas (AF §9) | Abierta; no copiar nada hasta aclararlas |
 | 9 | Datos exactos de la vista pública | Confirmar §6 |

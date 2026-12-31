@@ -32,6 +32,12 @@ Un único HTML con tres bloques `<script>`: librería QR (MIT), **motor puro** (
 - `npm run golden:update` regenera `test/golden/*.json` ejecutando el **prototipo**. Revisa el diff antes de aceptarlo: un cambio ahí es un cambio de comportamiento.
 - Los tests describen el comportamiento **actual** del prototipo; las reglas decididas que difieren (desempate del Excel, abandono, rechazo de duplicados) van en casos aparte marcados. No edites un test para que pase: si discrepa, para y repórtalo.
 
+## Backend (`backend/`)
+
+- Express 5 + TypeScript + Zod; capas `routes → controller → service → repositorio`. Importa el motor por el alias `@gestor-torneos/engine` (`packages/engine/src`, sin tocarlo). Por ahora el repositorio es **en memoria** (PostgreSQL llega en U3).
+- Tests: `cd backend && node.exe node_modules/vitest/vitest.mjs run`; tipos: `node.exe node_modules/typescript/bin/tsc --noEmit`; arranque: `node.exe node_modules/tsx/dist/cli.mjs src/server.ts` (puerto 3000; desde WSL se prueba con `curl.exe`).
+- Las reglas de negocio viven en el motor: el backend no las reimplementa.
+
 ## Cómo trabajar con el HTML del prototipo
 
 - **No lo leas entero**: las líneas 121–124, 2877, 2881, 2882 y 3243 son base64/JSON de cientos de KB. Usa `Read` con `offset`/`limit` o `grep -n` con `cut -c1-200`.
