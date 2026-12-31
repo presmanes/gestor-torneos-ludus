@@ -1,7 +1,7 @@
 // Divergencias respecto al prototipo. Cada una está decidida o marcada como pendiente de confirmación.
 import { expect, test } from 'vitest';
 import { loadMotor } from '../tools/load-motor.mjs';
-import { matchNation, bandoOf, flagOf, importPlayers, addPlayer, generateRound, MAX_JUGADORES, MAX_RONDAS, type TorneoJugadores, type TorneoMotor } from '../src/index';
+import { matchNation, bandoOf, flagOf, importPlayers, addPlayer, editPlayer, generateRound, MAX_JUGADORES, MAX_RONDAS, type TorneoJugadores, type TorneoMotor } from '../src/index';
 import { makePlayers, makeTournament, mulberry32 } from '../tools/synthetic.mjs';
 
 const proto = loadMotor();
@@ -131,6 +131,31 @@ test('addPlayer: errores (nombre vacío, ya existe, máximo de 16) sin tocar el 
   const lleno = llenar(16);
   expect(addPlayer(lleno, { name: 'Otro' })).toEqual({ ok: false, error: 'Se ha alcanzado el máximo de 16 jugadores.' });
   expect([s.players.length, s.nextId, lleno.players.length]).toEqual([1, 2, 16]);
+});
+
+// editPlayer: edición con las mismas reglas de nombre que el alta (U2 del backend).
+test('editPlayer: cambia nombre, club y ejército (normalizado) y conserva id y baja', () => {
+  const s = torneoCon('Ana', 'Berto');
+  (s.players[0] as { baja: boolean }).baja = true;
+  const r = editPlayer(s, 'p1', { name: '  Ana María ', club: ' Club Beta ', nacion: 'eeuu' });
+  expect(r.ok).toBe(true);
+  expect(s.players.map(p => [p.id, p.name, p.club, p.nacion, p.baja])).toEqual([['p1', 'Ana María', 'Club Beta', 'USA', true], ['p2', 'Berto', '', '', false]]);
+  expect(s.nextId).toBe(3);
+});
+
+test('editPlayer: puede conservar su propio nombre (aunque cambie mayúsculas o espacios)', () => {
+  const s = torneoCon('Ana López');
+  expect(editPlayer(s, 'p1', { name: ' ANA  lopez ' }).ok).toBe(true);
+  expect(s.players[0]?.name).toBe('ANA  lopez');
+});
+
+test('editPlayer: errores (no existe, nombre vacío, nombre de otro) sin tocar el torneo', () => {
+  const s = torneoCon('Ana', 'Berto');
+  const antes = JSON.parse(JSON.stringify(s));
+  expect(editPlayer(s, 'p9', { name: 'Zoe' })).toEqual({ ok: false, error: 'El jugador no existe.' });
+  expect(editPlayer(s, 'p1', { name: '   ' })).toEqual({ ok: false, error: 'El nombre es obligatorio.' });
+  expect(editPlayer(s, 'p1', { name: 'BERTO' })).toEqual({ ok: false, error: 'Ya existe un jugador con ese nombre.' });
+  expect(s).toEqual(antes);
 });
 
 // Tope de 15 rondas [DECIDIDO]

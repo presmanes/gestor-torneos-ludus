@@ -179,3 +179,18 @@ export function addPlayer(s: TorneoJugadores, datos: AltaJugador): ResultadoAlta
   s.players.push(player);
   return { ok: true, player };
 }
+
+/**
+ * Edición de un jugador existente (reemplazo completo de nombre, club y ejército). Mismas reglas de nombre que el alta;
+ * el duplicado se comprueba contra los demás jugadores, así que puede conservar su propio nombre.
+ */
+export function editPlayer(s: TorneoJugadores, id: string, datos: AltaJugador): ResultadoAlta {
+  const player = s.players.find(p => p.id === id);
+  if (!player) return { ok: false, error: 'El jugador no existe.' };
+  const name = (datos.name || '').trim();
+  if (!name) return { ok: false, error: 'El nombre es obligatorio.' };
+  const k = _norm(name);
+  if (s.players.some(p => p.id !== id && _norm(p.name) === k)) return { ok: false, error: MOTIVO_DUPLICADO };
+  Object.assign(player, { name, club: (datos.club || '').trim(), nacion: matchNation(datos.nacion) });
+  return { ok: true, player };
+}

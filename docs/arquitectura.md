@@ -53,7 +53,7 @@ Se evaluó Spring Boot y se descartó por decisión del usuario (motor reutiliza
 - Estas medidas también abaratan una migración futura a otro backend, pero **no se diseña para ella**.
 
 ### ADR-3 · PostgreSQL — [D]
-Relacional, con restricciones de integridad (H5: un jugador en dos mesas, jugar contra sí mismo) expresadas como `UNIQUE`/`CHECK` además de en el servicio. Herramienta de migraciones y acceso a datos (ORM vs. SQL con query builder): **pendiente de elegir** (§9).
+Relacional, con restricciones de integridad (H5: un jugador en dos mesas, jugar contra sí mismo) expresadas como `UNIQUE`/`CHECK` además de en el servicio. Acceso a datos con **`pg` + SQL plano** [D] (31/12/2026). Imagen `postgres:18` en el `docker-compose.yml` de la raíz: 18 figura como *Current* en el banner de postgresql.org **[S]** (la tabla de versiones no se pudo leer). Migraciones `db/migrations/NNN_nombre.sql` con un runner propio (`backend/src/db/migrar.ts`): una transacción por fichero, tabla `schema_migrations` y bloqueo consultivo contra ejecuciones simultáneas. `001_esquema_inicial.sql` es un esquema **reducido** respecto a §5: `torneo` (un solo activo), `participante` y `ronda` (mesas dentro de `datos jsonb` hasta cerrar el abandono); no hay aún tabla `jugador` persistente. El repositorio PostgreSQL (`jugadores.repositorio.postgres.ts`) guarda el estado completo del torneo activo en una transacción y **sin bloqueo optimista**: con un organizador y ≤16 jugadores se asumen escrituras no solapadas (decidido 31/12/2026). Mismos tests de contrato que el repositorio en memoria.
 
 ### ADR-4 · El motor es un paquete TypeScript puro — [S]
 `packages/engine`: sin Express, sin DOM, sin I/O; `rng` inyectable; funciones puras (AF §4). El **servidor es la autoridad**: calcula emparejamientos y clasificación y los persiste.
@@ -114,6 +114,21 @@ Convenciones: JSON, prefijo `/api/v1`, errores con código y mensaje, validació
 | Pública | `GET /public/torneo-activo` (datos de emparejamientos, resultados y clasificación) | Sin login, solo lectura |
 | Organizador | `POST /auth/login`, `POST /auth/logout` | Método **sin decidir** |
 | Organizador | `/jugadores`, `/torneos`, `/torneos/:id/participantes` (+ `POST …/importar-csv`), `/torneos/:id/rondas` (+ `POST …/generar`), `/mesas/:id`, `/torneos/:id/clasificacion`, `/torneos/:id/escenarios`, `/torneos/:id/premios`, `/torneos/:id/votos`, `/misiones` (+ CSV), `/historico` | Sesión |
+
+**Contrato implementado (U1–U2, zona organizador, sin guard hasta decidir la autenticación)**. Errores: `{error:{codigo, mensaje, detalles?}}` con `VALIDACION` (400), `NO_ENCONTRADO` (404), `REGLA_NEGOCIO` (409) e `INTERNO` (500).
+
+| Operación | Ruta | Éxito | Errores |
+|---|---|---|---|
+| Salud | `GET /salud` | 200 `{estado}` | |
+| Listar | `GET /jugadores` | 200 `JugadorDto[]` | |
+| Alta | `POST /jugadores` `{nombre,club,ejercito}` | 201 `JugadorDto` | 400, 409 (vacío, duplicado, tope 16) |
+| Editar | `PUT /jugadores/:id` `{nombre,club,ejercito}` | 200 `JugadorDto` | 400, 404, 409 |
+| Borrar | `DELETE /jugadores/:id` | 204 | 404, 409 si hay rondas generadas |
+| Baja | `PUT /jugadores/:id/baja` `{baja}` | 204 | 400, 404 |
+| Estado del torneo | `GET /torneo/estado` | 200 `{hayRondas}` | |
+| Importar CSV | `POST /jugadores/importar-csv` `{texto}` | 200 `{anadidos,omitidas,rechazadas[],sinReconocer[]}` | 400 (CSV vacío o sin columna de nombre) |
+
+La importación es **parcial**: una fila rechazada (duplicado o tope) no hace fallar la petición. El ejército debe ser `''` o un nombre canónico (400 si no). Los datos de lista del CSV (dados, pelotones…) los guarda el motor pero `JugadorDto` no los expone.
 
 Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualquier dato nuevo allí requiere confirmación**. Esta propuesta expone solo lo ya decidido (todos los datos de emparejamientos: mesas, jugadores, resultados) y la clasificación; **no** expone listas de ejército detalladas ni datos de contacto [S: confirmar].
 

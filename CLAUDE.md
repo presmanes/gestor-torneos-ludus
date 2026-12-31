@@ -34,9 +34,10 @@ Un único HTML con tres bloques `<script>`: librería QR (MIT), **motor puro** (
 
 ## Backend (`backend/`)
 
-- Express 5 + TypeScript + Zod; capas `routes → controller → service → repositorio`. Importa el motor por el alias `@gestor-torneos/engine` (`packages/engine/src`, sin tocarlo). Por ahora el repositorio es **en memoria** (PostgreSQL llega en U3).
+- Express 5 + TypeScript + Zod; capas `routes → controller → service → repositorio`. Importa el motor por el alias `@gestor-torneos/engine` (`packages/engine/src`, sin tocarlo). El repositorio (`RepositorioTorneo`, asíncrono) es PostgreSQL si hay `DATABASE_URL` y en memoria si no (con aviso); ambos pasan los mismos tests de contrato (`backend/test/contrato/`).
 - Tests: `cd backend && node.exe node_modules/vitest/vitest.mjs run`; tipos: `node.exe node_modules/typescript/bin/tsc --noEmit`; arranque: `node.exe node_modules/tsx/dist/cli.mjs src/server.ts` (puerto 3000; desde WSL se prueba con `curl.exe`).
 - Las reglas de negocio viven en el motor: el backend no las reimplementa.
+- PostgreSQL (dev): copia `.env.example` a `.env` (no versionado) y `docker compose up -d` en la raíz. `cd backend`: `npm run migrar` aplica `db/migrations/*.sql`; `npm run test:integracion` (necesita `DATABASE_URL_TEST`, falla si falta) prueba runner, esquema, repositorio PostgreSQL y la API sobre él; `npm run dev` arranca el servidor leyendo `../.env` (el esquema no se crea solo: `npm run migrar` antes). Con `node.exe`: `node.exe --env-file=../.env node_modules/vitest/vitest.mjs run --config vitest.integracion.config.ts`.
 
 ## Cómo trabajar con el HTML del prototipo
 

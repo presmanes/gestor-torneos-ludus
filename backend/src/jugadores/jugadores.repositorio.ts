@@ -1,16 +1,23 @@
-import type { TorneoJugadores } from '@gestor-torneos/engine';
+import type { Ronda, TorneoJugadores } from '@gestor-torneos/engine';
+
+/** Estado del torneo activo que necesita la API: jugadores (motor) y rondas generadas. */
+export interface TorneoActivo extends TorneoJugadores {
+  rounds: Ronda[];
+}
 
 /** Persistencia del torneo activo. Hoy en memoria; en U3 la sustituye PostgreSQL con la misma interfaz. */
 export interface RepositorioTorneo {
   /** Devuelve una copia: modificarla no cambia el estado guardado hasta llamar a `guardar`. */
-  cargar(): TorneoJugadores;
-  guardar(torneo: TorneoJugadores): void;
+  cargar(): Promise<TorneoActivo>;
+  /** Reemplaza el estado completo del torneo activo. */
+  guardar(torneo: TorneoActivo): Promise<void>;
 }
 
-export function crearRepositorioMemoria(): RepositorioTorneo {
-  let estado: TorneoJugadores = { players: [], nextId: 1 };
+/** `inicial` permite sembrar estado (p. ej. rondas ya generadas) en los tests. */
+export function crearRepositorioMemoria(inicial: Partial<TorneoActivo> = {}): RepositorioTorneo {
+  let estado: TorneoActivo = { players: [], nextId: 1, rounds: [], ...structuredClone(inicial) };
   return {
-    cargar: () => structuredClone(estado),
-    guardar: t => { estado = structuredClone(t); },
+    cargar: () => Promise.resolve(structuredClone(estado)),
+    guardar: t => { estado = structuredClone(t); return Promise.resolve(); },
   };
 }
