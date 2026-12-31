@@ -68,6 +68,9 @@ export function solveMatching(n: number, C: number[][], cap: number = TOPE_NODOS
   return { pairs: bestPairs, cost: best, truncated };
 }
 
+/** Máximo de rondas por torneo (decidido, AF §10). */
+export const MAX_RONDAS = 15;
+
 export interface RondaGenerada {
   matches: Mesa[];
   warnings: string[];
@@ -81,6 +84,7 @@ const mk = (a: string, b: string): Mesa =>
  * `locks` = emparejamientos forzados a mano `[idA, idB|BYE]`.
  */
 export function generateRound(s: TorneoMotor, locks: Array<[string, string]> = [], rng: () => number = Math.random): RondaGenerada {
+  if (s.rounds.length >= MAX_RONDAS) return { matches: [], warnings: [`Se ha alcanzado el máximo de ${MAX_RONDAS} rondas.`] };
   const warnings: string[] = [];
   const first = s.rounds.length === 0;
   const act = activePlayers(s);

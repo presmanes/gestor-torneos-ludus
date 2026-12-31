@@ -1,5 +1,5 @@
-// Listas de ejército, estadísticas de inicio e importación del formulario. Port fiel de L2718–L2763 del prototipo.
-// Las divergencias decididas (H16, rechazo de duplicados, topes 16/15) NO están aquí: van en la unidad 4.
+// Listas de ejército, estadísticas de inicio e importación del formulario. Port de L2718–L2763 del prototipo con las
+// divergencias DECIDIDAS por el usuario: H16 (columna «dados»), rechazo de jugadores existentes y tope de 16 jugadores.
 import { _norm, bandoOf, flagOf, matchNation, type Bando } from './nations';
 import type { Jugador } from './types';
 
@@ -15,6 +15,18 @@ export const LIST_FIELDS: ReadonlyArray<readonly [CampoLista, string]> = [
 export const _num = (v: unknown): number | null => {
   const n = parseInt(String(v == null ? '' : v).replace(/[^\d-]/g, ''), 10);
   return isNaN(n) ? null : n;
+};
+
+/** Máximo de jugadores por torneo, contando las bajas (decidido, AF §10). */
+export const MAX_JUGADORES = 16;
+
+const MOTIVO_DUPLICADO = 'Ya existe un jugador con ese nombre.';
+const MOTIVO_LLENO = `Se ha alcanzado el máximo de ${MAX_JUGADORES} jugadores.`;
+
+/** «Ya existe» = mismo nombre normalizado (mayúsculas, tildes y espacios no cuentan). */
+const existe = (s: Pick<TorneoJugadores, 'players'>, name: string): boolean => {
+  const k = _norm(name);
+  return s.players.some(p => _norm(p.name) === k);
 };
 
 export interface TorneoJugadores {
@@ -80,17 +92,27 @@ export function listStats(s: Pick<TorneoJugadores, 'players'>, all?: boolean): L
   };
 }
 
+export interface FilaRechazada {
+  /** Posición de la fila de datos en el CSV, desde 1 (sin contar la cabecera; cuenta también las filas sin nombre). */
+  fila: number;
+  nombre: string;
+  motivo: string;
+}
+
 export interface ResultadoImportacion {
   added: number;
+  /** Siempre 0: los jugadores existentes se rechazan, no se actualizan. Se conserva por compatibilidad de forma con el prototipo. */
   updated: number;
   unmatched: string[];
   skipped: number;
+  /** Solo presente si alguna fila se rechazó. */
+  rejected?: FilaRechazada[];
   error?: string;
 }
 
 /**
- * Importa filas de un CSV de formulario. Añade jugadores o actualiza los de igual nombre (comportamiento ACTUAL del
- * prototipo; el rechazo de existentes está decidido pero va en la unidad 4).
+ * Importa filas de un CSV de formulario. Importación PARCIAL: añade las filas válidas y rechaza (sin modificar nada) las
+ * de un jugador que ya existe o que superan el máximo de 16 jugadores; las rechazadas se devuelven en `rejected`.
  */
 export function importPlayers(rows: Array<Record<string, string>>, s: TorneoJugadores): ResultadoImportacion {
   const res: ResultadoImportacion = { added: 0, updated: 0, unmatched: [], skipped: 0 };
@@ -104,23 +126,22 @@ export function importPlayers(rows: Array<Record<string, string>>, s: TorneoJuga
   const OTH = /(infanter|ingenier|blindad|artiller|pesad|reconoc|recce|comandan)/;
   const col: Record<string, string | null> = {
     nombre: find(k => /nombre/.test(k)), nacion: find(k => /naci|ejercito/.test(k)), club: find(k => /club/.test(k)),
-    dados: find(k => /dados/.test(k)), inf: find(k => /infanter/.test(k)), ing: find(k => /ingenier/.test(k)),
+    dados: find(k => /\bdados\b/.test(k)), inf: find(k => /infanter/.test(k)), ing: find(k => /ingenier/.test(k)),
     blp: find(k => /pelotones/.test(k) && /blindad/.test(k)), bln: find(k => /blindad/.test(k) && !/pelotones/.test(k)),
     art: find(k => /artiller/.test(k)), pes: find(k => /pesad/.test(k)), rec: find(k => /reconoc|recce/.test(k)),
     cmd: find(k => /comandan/.test(k)), pel: find(k => /pelotones/.test(k) && !OTH.test(k)),
   };
   const colNombre = col['nombre'];
   if (!colNombre) return Object.assign(res, { error: 'No encuentro la columna del nombre.' });
-  rows.forEach(r => {
+  rows.forEach((r, i) => {
     const name = (r[colNombre] || '').trim();
     if (!name) { res.skipped++; return; }
-    let p = s.players.find(x => x.name.trim().toLowerCase() === name.toLowerCase());
-    if (p) res.updated++;
-    else {
-      p = { id: 'p' + (s.nextId++), name, club: '', nacion: '', baja: false };
-      s.players.push(p);
-      res.added++;
-    }
+    const rechazar = (motivo: string): void => { (res.rejected = res.rejected ?? []).push({ fila: i + 1, nombre: name, motivo }); };
+    if (existe(s, name)) { rechazar(MOTIVO_DUPLICADO); return; }
+    if (s.players.length >= MAX_JUGADORES) { rechazar(MOTIVO_LLENO); return; }
+    const p: Jugador = { id: 'p' + (s.nextId++), name, club: '', nacion: '', baja: false };
+    s.players.push(p);
+    res.added++;
     const cClub = col['club'], cNacion = col['nacion'];
     if (cClub && (r[cClub] || '').trim()) p.club = (r[cClub] as string).trim();
     if (cNacion && (r[cNacion] || '').trim()) {
@@ -138,4 +159,23 @@ export function importPlayers(rows: Array<Record<string, string>>, s: TorneoJuga
     });
   });
   return res;
+}
+
+export interface AltaJugador {
+  name: string;
+  club?: string;
+  nacion?: string;
+}
+
+export type ResultadoAlta = { ok: true; player: Jugador } | { ok: false; error: string };
+
+/** Alta de un jugador con las mismas reglas que la importación: nombre obligatorio, sin duplicados y máximo 16. */
+export function addPlayer(s: TorneoJugadores, datos: AltaJugador): ResultadoAlta {
+  const name = (datos.name || '').trim();
+  if (!name) return { ok: false, error: 'El nombre es obligatorio.' };
+  if (existe(s, name)) return { ok: false, error: MOTIVO_DUPLICADO };
+  if (s.players.length >= MAX_JUGADORES) return { ok: false, error: MOTIVO_LLENO };
+  const player: Jugador = { id: 'p' + (s.nextId++), name, club: (datos.club || '').trim(), nacion: matchNation(datos.nacion), baja: false };
+  s.players.push(player);
+  return { ok: true, player };
 }

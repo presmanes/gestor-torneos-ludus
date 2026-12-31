@@ -4,13 +4,15 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { TorneoApi } from './core/api/torneo-api';
 import { TorneoApiMemoria } from './core/api/torneo-api.memoria';
+import { JugadoresApi } from './core/api/jugadores-api';
+import { JugadoresApiMemoria } from './core/api/jugadores-api.memoria';
 import { appConfig } from './app.config';
 
 describe('rutas', () => {
   let harness: RouterTestingHarness;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }] });
     harness = await RouterTestingHarness.create();
   });
 
@@ -37,7 +39,6 @@ describe('rutas', () => {
     ['/ayuda', 'Ayuda'],
   ];
   const ORGANIZADOR: [string, string][] = [
-    ['/org/jugadores', 'Jugadores'],
     ['/org/estadisticas', 'Estadísticas de inicio'],
     ['/org/hoja-inicio', 'Hoja de inicio'],
     ['/org/final', 'Final'],
@@ -51,6 +52,13 @@ describe('rutas', () => {
     await harness.navigateByUrl(url);
     expect(h1()).toBe(titulo);
     expect(harness.routeNativeElement?.textContent).toContain('Próximamente');
+  });
+
+  it('/org/jugadores es la pantalla de jugadores del organizador (no un «Próximamente»)', async () => {
+    await harness.navigateByUrl('/org/jugadores');
+    expect(h1()).toBe('Jugadores');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
+    expect(harness.routeNativeElement?.querySelectorAll('tbody tr').length).toBe(5);
   });
 
   it('una ruta desconocida redirige a /', async () => {

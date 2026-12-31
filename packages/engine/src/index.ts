@@ -6,3 +6,4 @@ export * from './random';
 export * from './missions';
 export * from './awards';
 export * from './lists';
+export * from './history';

@@ -1,0 +1,12 @@
+:host { display: block; }
+.cabecera { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.cabecera h1 { margin-block: 0; }
+.contador { margin-block: 0.25rem 0; color: var(--mat-sys-on-surface-variant); }
+.tabla-scroll { overflow-x: auto; }
+table { width: 100%; background: transparent; }
+th.mat-mdc-header-cell { background: var(--mat-sys-primary-container); color: var(--mat-sys-on-primary-container); font-weight: 600; }
+tr.mat-mdc-row:nth-child(even) td { background: var(--mat-sys-surface-container-low); }
+tr.fila-baja td { color: var(--mat-sys-on-surface-variant); font-style: italic; }
+.bando { display: inline-block; margin-left: 0.5rem; padding: 0 0.5rem; border-radius: 1rem; font: var(--mat-sys-label-small); }
+.bando-aliados { background: var(--app-bando-aliados-fondo); color: var(--app-bando-aliados-texto); }
+.bando-eje { background: var(--app-bando-eje-fondo); color: var(--app-bando-eje-texto); }

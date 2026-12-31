@@ -1,7 +1,7 @@
 // Paridad de datos: las tablas del port son idénticas a las del prototipo.
 import { expect, test } from 'vitest';
 import { loadMotor } from '../tools/load-motor.mjs';
-import { NATIONS, NATION_ALIASES, computeStandings, generateRound, solveMatching, parseCSV, validateMissions, missionsToCSV, rollObjectives, drawOne, drawScenarios, shuffled, awardsCfg, voteRanking, awardsSummary, bandoDuel, diplomaPlan, importPlayers, listStats, _num, type TorneoJugadores, type TorneoPremios, type Votos, type Mision, type Mesa, type Resultado, type TorneoMotor } from '../src/index';
+import { NATIONS, NATION_ALIASES, computeStandings, generateRound, solveMatching, parseCSV, validateMissions, missionsToCSV, rollObjectives, drawOne, drawScenarios, shuffled, awardsCfg, voteRanking, awardsSummary, bandoDuel, diplomaPlan, importPlayers, listStats, _num, archiveTournament, histYears, mergeHistory, histStats, type TorneoArchivable, type RegistroHistorico, type TorneoJugadores, type TorneoPremios, type Votos, type Mision, type Mesa, type Resultado, type TorneoMotor } from '../src/index';
 import { mulberry32, makePlayers, makeTournament } from '../tools/synthetic.mjs';
 
 const proto = loadMotor();
@@ -167,7 +167,8 @@ test('awardsCfg, voteRanking, awardsSummary, bandoDuel y diplomaPlan idénticas 
 });
 
 // ---- Importación del formulario y estadísticas de listas ----
-// «constructor» se excluye a propósito: es la divergencia H17 (ver divergences.test.ts).
+// Solo se compara el dominio donde el port NO difiere del prototipo. Quedan fuera, y se prueban en divergences.test.ts:
+// «constructor» (H17), «blindados» antes de «dados» (H16), nombres repetidos o ya existentes y más de 16 jugadores.
 test('_num idéntica al prototipo en entradas variadas', () => {
   const entradas: unknown[] = ['', null, undefined, 'abc', '12', ' 7 dados', '-3', '1.5', '2,5', '10-20', 0, 4, true, {}, '٣'];
   for (const v of entradas) expect(_num(v), String(v)).toEqual(proto._num(v));
@@ -177,21 +178,22 @@ test('importPlayers y listStats idénticas al prototipo en 120 importaciones ale
   const cabeceras = [
     ['Nombre', 'Club', 'Ejército', 'Dados de órdenes', 'Nº de pelotones', 'Pelotones de infantería', 'Pelotones de ingenieros', 'Pelotones de blindados', 'Nº de blindados', 'Pelotones de artillería', 'Pelotones de armas pesadas', 'Pelotones de reconocimiento', 'Comandantes de compañía'],
     ['Nombre y apellidos', 'Nacionalidad', 'Club'],
-    ['Club', 'Número de blindados', 'Dados de órdenes', 'Nombre'],
+    ['Club', 'Dados de órdenes', 'Número de blindados', 'Nombre'],
     ['Ejército', 'Club'],
     ['NOMBRE', 'EJERCITO', 'DADOS', 'INFANTERIA'],
-    ['Nombre', 'Pelotones de infantería', 'Pelotones de blindados', 'Nº de blindados', 'Nº de pelotones', 'Comandantes de compañía'],
+    ['Nombre', 'Dados de órdenes', 'Pelotones de infantería', 'Pelotones de blindados', 'Nº de blindados', 'Nº de pelotones', 'Comandantes de compañía'],
   ];
   const naciones = ['Alemania', 'USA', 'Gran Bretaña', 'Italia Regio Ejercito', 'germany', 'Marte', '', '  Japón '];
   for (let seed = 1; seed <= 120; seed++) {
     const rng = mulberry32(seed);
     const cab = cabeceras[Math.floor(rng() * cabeceras.length)] as string[];
     const nFilas = Math.floor(rng() * 8);
+    let contador = 0;
     const filas = Array.from({ length: nFilas }, () => {
       const f: Record<string, string> = {};
       for (const c of cab) {
         const n = _normCol(c);
-        f[c] = n.includes('nombre') ? (rng() < 0.15 ? '' : `Jugador ${Math.floor(rng() * 6)}${rng() < 0.3 ? ' ' : ''}`)
+        f[c] = n.includes('nombre') ? (rng() < 0.15 ? '' : `Nuevo ${++contador}${rng() < 0.3 ? ' ' : ''}`)
           : /ejercito|naci/.test(n) ? (naciones[Math.floor(rng() * naciones.length)] as string)
           : n.includes('club') ? (rng() < 0.3 ? '' : `Club ${Math.floor(rng() * 3)}`)
           : (rng() < 0.25 ? '' : rng() < 0.2 ? 'n/d' : String(Math.floor(rng() * 12)));
@@ -213,3 +215,60 @@ test('importPlayers y listStats idénticas al prototipo en 120 importaciones ale
 
 const clonar = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
 const _normCol = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+// ---- Histórico ----
+const torneoParaArchivar = (seed: number): TorneoArchivable => {
+  const rng = mulberry32(seed);
+  const naciones = ['Alemania', 'USA', 'Australia', 'Japon', 'eeuu', 'Marte', ''];
+  const s = makeTournament(makePlayers(2 + Math.floor(rng() * 9), rng)) as unknown as TorneoArchivable;
+  s.players.forEach(p => { p.nacion = naciones[Math.floor(rng() * naciones.length)] as string; p.baja = rng() < 0.1; p.club = rng() < 0.3 ? '' : `Club ${Math.floor(rng() * 3)}`; });
+  const ids = s.players.map(p => p.id);
+  for (let r = 0, n = Math.floor(rng() * 5); r < n; r++) {
+    const orden = ids.slice().sort(() => rng() - 0.5);
+    const matches: Mesa[] = [];
+    for (let i = 0; i + 1 < orden.length; i += 2) {
+      const num = (k: number): number | string => (rng() < 0.15 ? '' : Math.floor(rng() * k));
+      matches.push({ a: orden[i] as string, b: orden[i + 1] as string, res: (['', 'A', 'B', 'E'] as Resultado[])[Math.floor(rng() * 4)] as Resultado,
+        da: num(8), db: num(8), sa: rng() < 0.3, sb: rng() < 0.3, oa: num(3), ob: num(3), ba: num(3), bb: num(3), fa: num(3), fb: num(3) });
+    }
+    if (orden.length % 2) matches.push({ a: orden[orden.length - 1] as string, b: '__BYE__', res: '' });
+    s.rounds.push({ matches, locks: [] });
+  }
+  s.histId = rng() < 0.9 ? `h${seed}` : undefined as unknown as string;
+  s.name = rng() < 0.2 ? '' : `Torneo ${seed}`;
+  s.date = rng() < 0.2 ? '' : `${2022 + Math.floor(rng() * 5)}-0${1 + Math.floor(rng() * 9)}-1${Math.floor(rng() * 9)}`;
+  s.report = rng() < 0.5 ? { organizer: 'Org Sintética' } : undefined as unknown as { organizer: string };
+  s.scen = rng() < 0.2 ? undefined as unknown as NonNullable<TorneoArchivable['scen']> : {
+    system: rng() < 0.5 ? 'SIS' : '',
+    plan: Array.from({ length: Math.floor(rng() * 4) }, (_, i) => ({ key: `SIS|${1 + Math.floor(rng() * 4)}`, zona: 'ZONA', tipo: 'TIPO', ...(rng() < 0.5 ? { obj: { text: `objetivo ${i}` } } : {}) })),
+  };
+  s.awards = { depor: rng() < 0.5, pintura: rng() < 0.5, clubBest: rng() < 0.5, club: 'Club 1' };
+  return s;
+};
+const MISIONES_SINT = [1, 2, 3].map(n => ({ sistema: 'SIS', num: String(n), nombre_es: `Misión ${n}`, zona: '', tipo_despliegue: '' })) as unknown as Parameters<typeof archiveTournament>[1];
+
+test('archiveTournament idéntica al prototipo en 150 torneos aleatorios (ids fijos o con fecha inyectada)', () => {
+  const ahora = new Date('2026-06-15T12:00:00Z');
+  for (let seed = 1; seed <= 150; seed++) {
+    const s = torneoParaArchivar(seed);
+    const a = archiveTournament(s, MISIONES_SINT, ahora);
+    const b = proto.archiveTournament(s, MISIONES_SINT, ahora);
+    if (!s.histId) { expect(a.id, `semilla ${seed}`).toMatch(/^h[0-9a-z]+$/); delete (a as { id?: string }).id; delete b.id; }
+    expect(a, `semilla ${seed}`).toEqual(b);
+  }
+});
+
+test('histYears, mergeHistory e histStats idénticas al prototipo sobre colecciones aleatorias de registros', () => {
+  const ahora = new Date('2026-06-15T12:00:00Z');
+  const todos: RegistroHistorico[] = [];
+  for (let seed = 1; seed <= 60; seed++) { const s = torneoParaArchivar(seed); s.histId = `h${seed}`; todos.push(proto.archiveTournament(s, MISIONES_SINT, ahora) as RegistroHistorico); }
+  for (let c = 0; c <= 12; c++) {
+    const rng = mulberry32(1000 + c);
+    const sub = todos.filter(() => rng() < 0.3 + c / 20).sort(() => rng() - 0.5);
+    expect(histYears(sub), `colección ${c}`).toEqual(proto.histYears(sub));
+    expect(histStats(sub), `colección ${c}`).toEqual(proto.histStats(sub));
+    const otro = todos.filter(() => rng() < 0.4).map(r => ({ ...r, name: r.name + ' *' }));
+    expect(mergeHistory(sub, otro), `colección ${c}`).toEqual(proto.mergeHistory(sub, otro));
+  }
+  expect(histStats([])).toEqual(proto.histStats([]));
+});
