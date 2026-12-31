@@ -7,6 +7,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { PaginadorEs } from '../../../core/i18n/paginador-es';
 import { JugadoresApi } from '../../../core/api/jugadores-api';
 import { JugadorOrg, MAX_JUGADORES } from '../../../core/models/jugador-org';
+import { BorrarJugadorDialogo } from './borrar-jugador-dialogo';
 import { DatosJugadorDialogo, JugadorDialogo } from './jugador-dialogo';
 import { ImportarCsvDialogo } from './importar-csv-dialogo';
 
@@ -65,6 +66,12 @@ import { ImportarCsvDialogo } from './importar-csv-dialogo';
                 <path [attr.d]="j.baja ? iconoAlta : iconoBaja" />
               </svg>
             </button>
+            <button mat-icon-button type="button" (click)="abrirBorrado(j)"
+                    matTooltip="Borrar" [attr.aria-label]="'Borrar a ' + j.nombre">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path [attr.d]="iconoBorrar" />
+              </svg>
+            </button>
           </td>
         </ng-container>
 
@@ -83,6 +90,7 @@ export class Jugadores {
   protected readonly max = MAX_JUGADORES;
   // Iconos propios (sin licencias de terceros): persona con «−» (baja) y persona con «+» (alta). Rejilla de 24×24.
   protected readonly iconoEditar = 'M4 17.5V20h2.5L17.8 8.7l-2.5-2.5zM19.6 6.9a.8.8 0 0 0 0-1.1l-1.4-1.4a.8.8 0 0 0-1.1 0l-1.1 1.1 2.5 2.5z';
+  protected readonly iconoBorrar = 'M6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM9 3h6l1 1h4v2H4V4h4z';
   protected readonly iconoBaja = 'M10 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM3 20c0-3.9 3.1-7 7-7s7 3.1 7 7zM16 8h6v2h-6z';
   protected readonly iconoAlta = 'M10 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM3 20c0-3.9 3.1-7 7-7s7 3.1 7 7zM16 8h6v2h-6zM18 6h2v6h-2z';
   protected readonly columnas = ['nombre', 'club', 'ejercito', 'estado', 'acciones'];
@@ -110,6 +118,14 @@ export class Jugadores {
     });
   }
 
+  protected abrirBorrado(j: JugadorOrg): void {
+    this.#dialogo.open<BorrarJugadorDialogo, DatosJugadorDialogo, boolean | undefined>(BorrarJugadorDialogo, {
+      data: { jugador: j }, role: 'alertdialog', ariaDescribedBy: 'borrar-jugador-mensaje',
+    }).beforeClosed().subscribe(borrado => {
+      if (borrado) this.#cargar();
+    });
+  }
+
   protected abrirImportacion(): void {
     this.#dialogo.open<ImportarCsvDialogo, undefined, boolean | undefined>(ImportarCsvDialogo).beforeClosed().subscribe(cambio => {
       if (cambio) this.#cargar();
@@ -125,6 +141,11 @@ export class Jugadores {
   }
 
   #cargar(): void {
-    this.#api.listar().subscribe(js => this.jugadores.set(js));
+    this.#api.listar().subscribe(js => {
+      this.jugadores.set(js);
+      // Si el borrado deja vacía la página actual, se vuelve a la última con datos.
+      const ultima = Math.max(0, Math.ceil(js.length / this.porPagina) - 1);
+      if (this.indicePagina() > ultima) this.indicePagina.set(ultima);
+    });
   }
 }

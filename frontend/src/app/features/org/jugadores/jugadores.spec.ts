@@ -229,4 +229,48 @@ describe('Jugadores (zona de organizador)', () => {
     expect(celdas(0)[0]).toBe('Aldo Renombrado');
     expect(el.textContent).toContain('9 de 16 jugadores');
   });
+
+  it('cada fila tiene un botón de borrar solo con icono, con tooltip y nombre accesible', async () => {
+    const { fixture, el } = await crear();
+    const boton = el.querySelector('tbody tr button[aria-label^="Borrar"]') as HTMLButtonElement;
+    expect(boton.getAttribute('aria-label')).toBe('Borrar a Aldo Pruebas');
+    expect(boton.textContent?.trim()).toBe('');
+    expect(boton.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(fixture.debugElement.query(By.css('tbody tr button[aria-label^="Borrar"]')).injector.get(MatTooltip).message).toBe('Borrar');
+  });
+
+  it('con rondas generadas (datos de ejemplo), borrar abre un diálogo que lo impide y la tabla no cambia', async () => {
+    const { fixture, el, dialogos, filas } = await crear();
+    (el.querySelector('tbody tr button[aria-label^="Borrar"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(dialogos().querySelector('[role="alertdialog"]')?.textContent).toContain('hay rondas generadas');
+    expect(filas()).toHaveLength(5);
+    expect(el.textContent).toContain('9 de 16 jugadores');
+  });
+
+  it('sin rondas, confirmar borra al jugador: desaparece de la tabla y baja el contador', async () => {
+    const { fixture, el, dialogos, celdas } = await crear();
+    (TestBed.inject(JugadoresApi) as JugadoresApiMemoria).rondasGeneradas = false;
+    (el.querySelector('tbody tr button[aria-label^="Borrar"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    (Array.from(dialogos().querySelectorAll('button')).find(b => b.textContent?.trim() === 'Borrar') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(celdas(0)[0]).not.toBe('Aldo Pruebas');
+    expect(el.textContent).toContain('8 de 16 jugadores');
+  });
+
+  it('si el borrado deja vacía la página actual, vuelve a la última página con datos', async () => {
+    const { fixture, el, dialogos } = await crear();
+    (TestBed.inject(JugadoresApi) as JugadoresApiMemoria).rondasGeneradas = false;
+    (el.querySelector('button.mat-mdc-paginator-navigation-next') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    for (let i = 0; i < 4; i++) {
+      (el.querySelector('tbody tr button[aria-label^="Borrar"]') as HTMLButtonElement).click();
+      await fixture.whenStable();
+      (Array.from(dialogos().querySelectorAll('button')).filter(b => b.textContent?.trim() === 'Borrar').at(-1) as HTMLButtonElement).click();
+      await fixture.whenStable();
+    }
+    expect(el.querySelector('mat-paginator .mat-mdc-paginator-range-label')?.textContent?.trim()).toBe('1 – 5 de 5');
+    expect(el.querySelectorAll('tbody tr')).toHaveLength(5);
+  });
 });

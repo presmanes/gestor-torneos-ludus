@@ -35,3 +35,4 @@ export type ResultadoImportacion =
   | { ok: true; anadidos: number; omitidas: number; rechazadas: FilaRechazada[]; sinReconocer: string[] }
   | { ok: false; error: string };
 
+export type ResultadoBorrado = { ok: true } | { ok: false; error: string };

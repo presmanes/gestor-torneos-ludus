@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { EJERCITOS, bandoDe } from '../models/ejercitos';
-import { AltaJugador, FilaRechazada, JugadorOrg, MAX_JUGADORES, ResultadoAlta, ResultadoImportacion } from '../models/jugador-org';
+import { AltaJugador, FilaRechazada, JugadorOrg, MAX_JUGADORES, ResultadoAlta, ResultadoBorrado, ResultadoImportacion } from '../models/jugador-org';
 import { parseCsv } from '../util/csv';
 import { TORNEO_EJEMPLO } from './datos-ejemplo';
 import { JugadoresApi } from './jugadores-api';
@@ -16,6 +16,9 @@ const normalizar = (s: string): string =>
  */
 @Injectable()
 export class JugadoresApiMemoria extends JugadoresApi {
+  /** Provisional: en la API real lo dirá el servidor. Público para poder probar ambos casos. */
+  rondasGeneradas = TORNEO_EJEMPLO.rondas.length > 0;
+
   #jugadores: JugadorOrg[] = TORNEO_EJEMPLO.jugadores.map(j => ({
     id: j.id, nombre: j.nombre, club: j.club, ejercito: j.ejercito, bando: j.bando, baja: false,
   }));
@@ -77,6 +80,18 @@ export class JugadoresApiMemoria extends JugadoresApi {
     const jugador: JugadorOrg = { id: `j${siguiente}`, nombre, club: datos.club.trim(), ejercito: datos.ejercito, bando: bandoDe(datos.ejercito), baja: false };
     this.#jugadores.push(jugador);
     return { ok: true, jugador: { ...jugador } };
+  }
+
+  override hayRondas(): Observable<boolean> {
+    return of(this.rondasGeneradas);
+  }
+
+  override borrar(id: string): Observable<ResultadoBorrado> {
+    const i = this.#jugadores.findIndex(x => x.id === id);
+    if (i < 0) return of({ ok: false, error: 'El jugador no existe.' });
+    if (this.rondasGeneradas) return of({ ok: false, error: 'No se puede borrar: hay rondas generadas. Márcalo como baja.' });
+    this.#jugadores.splice(i, 1);
+    return of({ ok: true });
   }
 
   override marcarBaja(id: string, baja: boolean): Observable<void> {

@@ -1,0 +1,4 @@
+:host { display: block; }
+mat-dialog-content { min-width: min(24rem, 80vw); }
+#borrar-jugador-mensaje { margin: 0 0 0.5rem; }
+.error { margin: 0; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--mat-sys-error); background: var(--mat-sys-error-container); color: var(--mat-sys-on-error-container); }

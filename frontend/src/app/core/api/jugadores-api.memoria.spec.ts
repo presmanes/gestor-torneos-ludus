@@ -118,6 +118,39 @@ describe('JugadoresApiMemoria.editar', () => {
   });
 });
 
+describe('JugadoresApiMemoria.borrar', () => {
+  const crear = (rondas: boolean) => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: JugadoresApi, useClass: JugadoresApiMemoria }] });
+    const api = TestBed.inject(JugadoresApi) as JugadoresApiMemoria;
+    api.rondasGeneradas = rondas;
+    return api;
+  };
+
+  it('hayRondas refleja si el torneo tiene rondas (los datos de ejemplo tienen 3)', async () => {
+    expect(await firstValueFrom(crear(true).hayRondas())).toBe(true);
+    expect(await firstValueFrom(crear(false).hayRondas())).toBe(false);
+  });
+
+  it('sin rondas, borra al jugador y deja a los demás como estaban', async () => {
+    const api = crear(false);
+    expect(await firstValueFrom(api.borrar('j2'))).toEqual({ ok: true });
+    const js = await firstValueFrom(api.listar());
+    expect(js).toHaveLength(8);
+    expect(js.map(j => j.id)).not.toContain('j2');
+  });
+
+  it('con rondas generadas no se puede borrar: hay que marcarlo como baja', async () => {
+    const api = crear(true);
+    expect(await firstValueFrom(api.borrar('j2'))).toEqual({ ok: false, error: 'No se puede borrar: hay rondas generadas. Márcalo como baja.' });
+    expect(await firstValueFrom(api.listar())).toHaveLength(9);
+  });
+
+  it('un id inexistente da error', async () => {
+    expect(await firstValueFrom(crear(false).borrar('zz'))).toEqual({ ok: false, error: 'El jugador no existe.' });
+  });
+});
+
 describe('JugadoresApiMemoria.importarCsv', () => {
   const crear = () => {
     TestBed.resetTestingModule();
