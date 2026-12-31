@@ -39,6 +39,12 @@ Un único HTML con tres bloques `<script>`: librería QR (MIT), **motor puro** (
 - Las reglas de negocio viven en el motor: el backend no las reimplementa.
 - PostgreSQL (dev): copia `.env.example` a `.env` (no versionado) y `docker compose up -d` en la raíz. `cd backend`: `npm run migrar` aplica `db/migrations/*.sql`; `npm run test:integracion` (necesita `DATABASE_URL_TEST`, falla si falta) prueba runner, esquema, repositorio PostgreSQL y la API sobre él; `npm run dev` arranca el servidor leyendo `../.env` (el esquema no se crea solo: `npm run migrar` antes). Con `node.exe`: `node.exe --env-file=../.env node_modules/vitest/vitest.mjs run --config vitest.integracion.config.ts`.
 
+## Frontend ↔ backend
+
+- La zona de organizador usa `JugadoresApiHttp` (`frontend/src/app/core/api/`, `HttpClient`, base `/api/v1`); la vista pública sigue con `TorneoApiMemoria` y datos de ejemplo hasta que exista su endpoint (requiere confirmar qué datos se publican). `JugadoresApiMemoria` se conserva porque los specs de componentes la usan.
+- Desarrollo: arrancar PostgreSQL, backend (`npm run dev` en `backend/`) y `ng serve` en `frontend/`; `proxy.conf.json` reenvía `/api` a `localhost:3000` (sin CORS). En producción se asume mismo origen (despliegue sin decidir).
+- Carencia conocida: `listar`, `marcarBaja` y `hayRondas` propagan los errores de red/5xx sin avisar al usuario (no hay interceptor global todavía).
+
 ## Cómo trabajar con el HTML del prototipo
 
 - **No lo leas entero**: las líneas 121–124, 2877, 2881, 2882 y 3243 son base64/JSON de cientos de KB. Usa `Read` con `offset`/`limit` o `grep -n` con `cut -c1-200`.

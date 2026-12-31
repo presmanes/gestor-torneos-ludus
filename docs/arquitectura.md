@@ -168,6 +168,8 @@ Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualq
 | 8 | Licencias de misiones, diplomas, logo, fuentes y banderas (AF §9) | Abierta; no copiar nada hasta aclararlas |
 | 9 | Datos exactos de la vista pública | Confirmar §6 |
 | 10 | ¿El front importa el motor para previsualizar? | Recomendado no (ADR-4) |
+| 11 | Aviso global de errores de red/5xx en el front (interceptor + `MatSnackBar`) | Pendiente; hoy solo lo muestran alta, editar, borrar e importar |
+| 12 | Endpoint público y `TorneoApi` por HTTP | Pendiente; requiere confirmar los datos de la vista pública (#9) |
 
 ## 10. Siguiente paso
 
