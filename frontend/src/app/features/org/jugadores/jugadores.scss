@@ -1,5 +1,6 @@
 :host { display: block; }
 .cabecera { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .cabecera h1 { margin-block: 0; }
 .contador { margin-block: 0.25rem 0; color: var(--mat-sys-on-surface-variant); }
 .tabla-scroll { overflow-x: auto; }

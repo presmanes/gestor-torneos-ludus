@@ -1,24 +1,29 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
-import { MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { JugadoresApi } from '../../../core/api/jugadores-api';
 import { EJERCITOS } from '../../../core/models/ejercitos';
 import { JugadorOrg } from '../../../core/models/jugador-org';
 
+/** Con `data.jugador` el diálogo edita ese jugador; sin datos, da de alta uno nuevo. */
+export interface DatosJugadorDialogo {
+  jugador?: JugadorOrg;
+}
+
 /**
- * Diálogo de alta de jugador. Para añadir un campo: ampliar `AltaJugador` (core/models), añadir su control a `form` y su
+ * Diálogo de alta y edición de jugador. Para añadir un campo: ampliar `AltaJugador` (core/models), añadir su control a `form` y su
  * `<mat-form-field>` a la plantilla, y una columna en la tabla de la página.
  */
 @Component({
-  selector: 'app-alta-jugador-dialogo',
+  selector: 'app-jugador-dialogo',
   imports: [ReactiveFormsModule, MatDialogTitle, MatDialogContent, MatDialogActions, MatFormFieldModule, MatInput, MatButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: './alta-jugador-dialogo.scss',
+  styleUrl: './jugador-dialogo.scss',
   template: `
-    <h2 mat-dialog-title>Añadir jugador</h2>
+    <h2 mat-dialog-title>{{ jugador ? 'Editar jugador' : 'Añadir jugador' }}</h2>
     <form [formGroup]="form" (ngSubmit)="guardar()">
       <mat-dialog-content>
         <mat-form-field>
@@ -44,25 +49,28 @@ import { JugadorOrg } from '../../../core/models/jugador-org';
       </mat-dialog-content>
       <mat-dialog-actions align="end">
         <button mat-button type="button" (click)="cancelar()">Cancelar</button>
-        <button mat-flat-button type="submit">Añadir</button>
+        <button mat-flat-button type="submit">{{ jugador ? 'Guardar' : 'Añadir' }}</button>
       </mat-dialog-actions>
     </form>
   `,
 })
-export class AltaJugadorDialogo {
+export class JugadorDialogo {
   readonly #api = inject(JugadoresApi);
-  readonly #ref = inject<MatDialogRef<AltaJugadorDialogo, JugadorOrg | undefined>>(MatDialogRef);
+  readonly #ref = inject<MatDialogRef<JugadorDialogo, JugadorOrg | undefined>>(MatDialogRef);
 
+  protected readonly jugador = inject<DatosJugadorDialogo | null>(MAT_DIALOG_DATA, { optional: true })?.jugador;
   protected readonly ejercitos = EJERCITOS;
   protected readonly error = signal('');
   protected readonly form = new FormGroup({
-    nombre: new FormControl('', { nonNullable: true }),
-    club: new FormControl('', { nonNullable: true }),
-    ejercito: new FormControl('', { nonNullable: true }),
+    nombre: new FormControl(this.jugador?.nombre ?? '', { nonNullable: true }),
+    club: new FormControl(this.jugador?.club ?? '', { nonNullable: true }),
+    ejercito: new FormControl(this.jugador?.ejercito ?? '', { nonNullable: true }),
   });
 
   protected guardar(): void {
-    this.#api.alta(this.form.getRawValue()).subscribe(r => {
+    const datos = this.form.getRawValue();
+    const peticion = this.jugador ? this.#api.editar(this.jugador.id, datos) : this.#api.alta(datos);
+    peticion.subscribe(r => {
       if (r.ok) this.#ref.close(r.jugador);
       else this.error.set(r.error);
     });

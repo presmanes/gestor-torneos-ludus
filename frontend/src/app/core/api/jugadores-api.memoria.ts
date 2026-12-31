@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { EJERCITOS, bandoDe } from '../models/ejercitos';
-import { AltaJugador, JugadorOrg, MAX_JUGADORES, ResultadoAlta } from '../models/jugador-org';
+import { AltaJugador, FilaRechazada, JugadorOrg, MAX_JUGADORES, ResultadoAlta, ResultadoImportacion } from '../models/jugador-org';
+import { parseCsv } from '../util/csv';
 import { TORNEO_EJEMPLO } from './datos-ejemplo';
 import { JugadoresApi } from './jugadores-api';
 
@@ -24,16 +25,58 @@ export class JugadoresApiMemoria extends JugadoresApi {
   }
 
   override alta(datos: AltaJugador): Observable<ResultadoAlta> {
+    if (datos.ejercito && !EJERCITOS.some(e => e.nombre === datos.ejercito)) return of({ ok: false, error: 'Ejército no reconocido.' });
+    return of(this.#insertar(datos));
+  }
+
+  override editar(id: string, datos: AltaJugador): Observable<ResultadoAlta> {
+    const j = this.#jugadores.find(x => x.id === id);
+    if (!j) return of({ ok: false, error: 'El jugador no existe.' });
     const nombre = datos.nombre.trim();
     if (!nombre) return of({ ok: false, error: 'El nombre es obligatorio.' });
     if (datos.ejercito && !EJERCITOS.some(e => e.nombre === datos.ejercito)) return of({ ok: false, error: 'Ejército no reconocido.' });
     const k = normalizar(nombre);
-    if (this.#jugadores.some(j => normalizar(j.nombre) === k)) return of({ ok: false, error: 'Ya existe un jugador con ese nombre.' });
-    if (this.#jugadores.length >= MAX_JUGADORES) return of({ ok: false, error: `Se ha alcanzado el máximo de ${MAX_JUGADORES} jugadores.` });
+    if (this.#jugadores.some(x => x.id !== id && normalizar(x.nombre) === k)) return of({ ok: false, error: 'Ya existe un jugador con ese nombre.' });
+    Object.assign(j, { nombre, club: datos.club.trim(), ejercito: datos.ejercito, bando: bandoDe(datos.ejercito) });
+    return of({ ok: true, jugador: { ...j } });
+  }
+
+  /**
+   * Importación provisional: reconoce las columnas Nombre, Club y Ejército/Nacionalidad por su cabecera. Los datos de las
+   * listas (dados, pelotones…) y los alias de ejército los trata el motor del servidor.
+   */
+  override importarCsv(texto: string): Observable<ResultadoImportacion> {
+    const filas = parseCsv(texto);
+    if (!filas.length) return of({ ok: false, error: 'El fichero no contiene filas.' });
+    const claves = Object.keys(filas[0] as Record<string, string>);
+    const col = (re: RegExp): string | undefined => claves.find(k => re.test(normalizar(k)));
+    const cNombre = col(/nombre/), cClub = col(/club/), cEjercito = col(/naci|ejercito/);
+    if (!cNombre) return of({ ok: false, error: 'No encuentro la columna del nombre.' });
+
+    const res = { ok: true as const, anadidos: 0, omitidas: 0, rechazadas: [] as FilaRechazada[], sinReconocer: [] as string[] };
+    filas.forEach((f, i) => {
+      const nombre = (f[cNombre] ?? '').trim();
+      if (!nombre) { res.omitidas++; return; }
+      const texto = cEjercito ? (f[cEjercito] ?? '').trim() : '';
+      const reconocido = EJERCITOS.find(e => normalizar(e.nombre) === normalizar(texto))?.nombre ?? '';
+      const r = this.#insertar({ nombre, club: cClub ? (f[cClub] ?? '') : '', ejercito: reconocido });
+      if (!r.ok) { res.rechazadas.push({ fila: i + 1, nombre, motivo: r.error }); return; }
+      res.anadidos++;
+      if (texto && !reconocido) res.sinReconocer.push(texto);
+    });
+    return of(res);
+  }
+
+  #insertar(datos: AltaJugador): ResultadoAlta {
+    const nombre = datos.nombre.trim();
+    if (!nombre) return { ok: false, error: 'El nombre es obligatorio.' };
+    const k = normalizar(nombre);
+    if (this.#jugadores.some(j => normalizar(j.nombre) === k)) return { ok: false, error: 'Ya existe un jugador con ese nombre.' };
+    if (this.#jugadores.length >= MAX_JUGADORES) return { ok: false, error: `Se ha alcanzado el máximo de ${MAX_JUGADORES} jugadores.` };
     const siguiente = Math.max(0, ...this.#jugadores.map(j => Number(/^j(\d+)$/.exec(j.id)?.[1] ?? 0))) + 1;
     const jugador: JugadorOrg = { id: `j${siguiente}`, nombre, club: datos.club.trim(), ejercito: datos.ejercito, bando: bandoDe(datos.ejercito), baja: false };
     this.#jugadores.push(jugador);
-    return of({ ok: true, jugador: { ...jugador } });
+    return { ok: true, jugador: { ...jugador } };
   }
 
   override marcarBaja(id: string, baja: boolean): Observable<void> {

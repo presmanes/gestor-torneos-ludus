@@ -3,16 +3,16 @@ import { TestBed } from '@angular/core/testing';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
-import { AltaJugadorDialogo } from './alta-jugador-dialogo';
+import { JugadorDialogo } from './jugador-dialogo';
 import { JugadoresApi } from '../../../core/api/jugadores-api';
 import { JugadoresApiMemoria } from '../../../core/api/jugadores-api.memoria';
 import { JugadorOrg } from '../../../core/models/jugador-org';
 
-describe('AltaJugadorDialogo', () => {
+describe('JugadorDialogo (alta)', () => {
   const abrir = async () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({ providers: [{ provide: JugadoresApi, useClass: JugadoresApiMemoria }] });
-    const ref: MatDialogRef<AltaJugadorDialogo, JugadorOrg | undefined> = TestBed.inject(MatDialog).open(AltaJugadorDialogo);
+    const ref: MatDialogRef<JugadorDialogo, JugadorOrg | undefined> = TestBed.inject(MatDialog).open(JugadorDialogo);
     const app = TestBed.inject(ApplicationRef);
     await app.whenStable();
     const el = TestBed.inject(OverlayContainer).getContainerElement();
@@ -107,5 +107,50 @@ describe('AltaJugadorDialogo', () => {
     el.querySelector('[role="dialog"]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
     await app.whenStable();
     expect(await cerrado).toBeUndefined();
+  });
+});
+
+describe('JugadorDialogo (edición)', () => {
+  const JUGADOR: JugadorOrg = { id: 'j1', nombre: 'Aldo Pruebas', club: 'Club Alfa', ejercito: 'Alemania', bando: 'Eje', baja: false };
+  const abrir = async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: JugadoresApi, useClass: JugadoresApiMemoria }] });
+    const ref = TestBed.inject(MatDialog).open<JugadorDialogo, { jugador: JugadorOrg }, JugadorOrg | undefined>(JugadorDialogo, { data: { jugador: JUGADOR } });
+    const app = TestBed.inject(ApplicationRef);
+    await app.whenStable();
+    const el = TestBed.inject(OverlayContainer).getContainerElement();
+    const set = async (sel: string, v: string) => { const c = el.querySelector(sel) as HTMLInputElement | HTMLSelectElement; c.value = v; c.dispatchEvent(new Event(c instanceof HTMLSelectElement ? 'change' : 'input')); await app.whenStable(); };
+    const enviar = async () => { (el.querySelector('button[type="submit"]') as HTMLButtonElement).click(); await app.whenStable(); };
+    return { ref, el, set, enviar };
+  };
+
+  it('título «Editar jugador», botón «Guardar» y campos precargados', async () => {
+    const { el } = await abrir();
+    expect(el.querySelector('h2')?.textContent?.trim()).toBe('Editar jugador');
+    expect(el.querySelector('button[type="submit"]')?.textContent?.trim()).toBe('Guardar');
+    expect((el.querySelector('input[name="nombre"]') as HTMLInputElement).value).toBe('Aldo Pruebas');
+    expect((el.querySelector('input[name="club"]') as HTMLInputElement).value).toBe('Club Alfa');
+    expect((el.querySelector('select[name="ejercito"]') as HTMLSelectElement).value).toBe('Alemania');
+  });
+
+  it('guardar devuelve el jugador actualizado (mismo id) y cierra', async () => {
+    const { ref, set, enviar } = await abrir();
+    const cerrado = firstValueFrom(ref.afterClosed());
+    await set('input[name="nombre"]', 'Aldo Renombrado');
+    await set('select[name="ejercito"]', 'USA');
+    await enviar();
+    expect(await cerrado).toEqual({ id: 'j1', nombre: 'Aldo Renombrado', club: 'Club Alfa', ejercito: 'USA', bando: 'Aliados', baja: false });
+  });
+
+  it('guardar sin cambiar el nombre es válido; el nombre de otro jugador muestra el error y no cierra', async () => {
+    const a = await abrir();
+    const cerrado = firstValueFrom(a.ref.afterClosed());
+    await a.enviar();
+    expect((await cerrado)?.id).toBe('j1');
+    const b = await abrir();
+    await b.set('input[name="nombre"]', 'Berta Ficticio');
+    await b.enviar();
+    expect(b.el.querySelector('[role="alert"]')?.textContent).toContain('Ya existe un jugador con ese nombre.');
+    expect(b.el.querySelector('[role="dialog"]')).not.toBeNull();
   });
 });

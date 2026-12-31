@@ -18,8 +18,9 @@ describe('Jugadores (zona de organizador)', () => {
     const filas = () => Array.from(el.querySelectorAll('tbody tr'));
     const celdas = (i: number) => Array.from(filas()[i]!.querySelectorAll('td')).map(c => c.textContent?.trim());
     const dialogos = () => TestBed.inject(OverlayContainer).getContainerElement();
-    const abrirDialogo = async () => { (el.querySelector('.cabecera button') as HTMLButtonElement).click(); await fixture.whenStable(); };
-    return { fixture, el, filas, celdas, dialogos, abrirDialogo };
+    const botonCabecera = (texto: string) => Array.from(el.querySelectorAll('.cabecera button')).find(b => b.textContent?.trim() === texto) as HTMLButtonElement;
+    const abrirDialogo = async () => { botonCabecera('Añadir jugador').click(); await fixture.whenStable(); };
+    return { fixture, el, filas, celdas, dialogos, abrirDialogo, botonCabecera };
   };
 
   it('muestra el título y el contador «n de 16 jugadores»', async () => {
@@ -44,11 +45,9 @@ describe('Jugadores (zona de organizador)', () => {
   });
 
   it('la página no lleva formulario en línea: el alta se hace desde un botón «Añadir jugador»', async () => {
-    const { el } = await crear();
+    const { el, botonCabecera } = await crear();
     expect(el.querySelector('form')).toBeNull();
-    const boton = el.querySelector('.cabecera button');
-    expect(boton?.textContent?.trim()).toBe('Añadir jugador');
-    expect(boton?.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(botonCabecera('Añadir jugador').getAttribute('aria-haspopup')).toBe('dialog');
   });
 
   it('el botón abre el diálogo de alta', async () => {
@@ -91,7 +90,7 @@ describe('Jugadores (zona de organizador)', () => {
 
   it('dar de baja y de alta: cambia el estado y la etiqueta del botón; las bajas siguen contando para el tope', async () => {
     const { fixture, el, celdas } = await crear();
-    const boton = () => el.querySelector('tbody tr button') as HTMLButtonElement;
+    const boton = () => el.querySelector('tbody tr button[aria-label^="Dar de"]') as HTMLButtonElement;
     expect(boton().getAttribute('aria-label')).toBe('Dar de baja a Aldo Pruebas');
     boton().click();
     await fixture.whenStable();
@@ -105,7 +104,7 @@ describe('Jugadores (zona de organizador)', () => {
 
   it('el botón de baja es solo un icono: sin texto visible, icono decorativo y nombre accesible por aria-label', async () => {
     const { el } = await crear();
-    const boton = el.querySelector('tbody tr button') as HTMLButtonElement;
+    const boton = el.querySelector('tbody tr button[aria-label^="Dar de"]') as HTMLButtonElement;
     expect(boton.classList.contains('mat-mdc-icon-button')).toBe(true);
     expect(boton.textContent?.trim()).toBe('');
     const icono = boton.querySelector('svg');
@@ -116,8 +115,8 @@ describe('Jugadores (zona de organizador)', () => {
 
   it('el tooltip dice «Dar de baja» o «Dar de alta» según el estado y se muestra al pasar el ratón', async () => {
     const { fixture, el } = await crear();
-    const boton = () => el.querySelector('tbody tr button') as HTMLButtonElement;
-    const tooltip = () => fixture.debugElement.query(By.css('tbody tr button')).injector.get(MatTooltip);
+    const boton = () => el.querySelector('tbody tr button[aria-label^="Dar de"]') as HTMLButtonElement;
+    const tooltip = () => fixture.debugElement.query(By.css('tbody tr button[aria-label^="Dar de"]')).injector.get(MatTooltip);
     expect(tooltip().message).toBe('Dar de baja');
     boton().dispatchEvent(new Event('mouseenter'));
     await new Promise(r => setTimeout(r, 50));
@@ -130,7 +129,7 @@ describe('Jugadores (zona de organizador)', () => {
 
   it('el icono cambia entre baja y alta', async () => {
     const { fixture, el } = await crear();
-    const boton = () => el.querySelector('tbody tr button') as HTMLButtonElement;
+    const boton = () => el.querySelector('tbody tr button[aria-label^="Dar de"]') as HTMLButtonElement;
     const trazo = () => boton().querySelector('path')?.getAttribute('d');
     const antes = trazo();
     boton().click();
@@ -177,9 +176,57 @@ describe('Jugadores (zona de organizador)', () => {
     const { fixture, el, celdas } = await crear();
     (el.querySelector('button.mat-mdc-paginator-navigation-next') as HTMLButtonElement).click();
     await fixture.whenStable();
-    (el.querySelector('tbody tr button') as HTMLButtonElement).click();
+    (el.querySelector('tbody tr button[aria-label^="Dar de"]') as HTMLButtonElement).click();
     await fixture.whenStable();
     expect(rango(el)).toBe('6 – 9 de 9');
     expect(celdas(0)[3]).toBe('Baja');
+  });
+
+  it('el botón «Importar CSV» abre el diálogo de importación y, al cerrarlo tras importar, la tabla se actualiza', async () => {
+    const { fixture, el, dialogos } = await crear();
+    const boton = Array.from(el.querySelectorAll('.cabecera button')).find(b => b.textContent?.trim() === 'Importar CSV') as HTMLButtonElement;
+    expect(boton.getAttribute('aria-haspopup')).toBe('dialog');
+    boton.click();
+    await fixture.whenStable();
+    const d = dialogos();
+    expect(d.querySelector('[role="dialog"] h2')?.textContent?.trim()).toBe('Importar jugadores desde CSV');
+    const input = d.querySelector('input[type="file"]') as HTMLInputElement;
+    Object.defineProperty(input, 'files', { configurable: true, value: [new File(['nombre\nNuevo Uno\nNuevo Dos'], 'j.csv', { type: 'text/csv' })] });
+    input.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    const pulsar = async (texto: string) => {
+      (Array.from(d.querySelectorAll('button')).find(b => b.textContent?.trim() === texto) as HTMLButtonElement).click();
+      await new Promise(r => setTimeout(r, 20));
+      await fixture.whenStable();
+    };
+    await pulsar('Importar');
+    await pulsar('Cerrar');
+    expect(el.textContent).toContain('11 de 16 jugadores');
+  });
+
+  it('cada fila tiene un botón de editar solo con icono, con tooltip y nombre accesible', async () => {
+    const { fixture, el } = await crear();
+    const boton = el.querySelector('tbody tr button[aria-label^="Editar"]') as HTMLButtonElement;
+    expect(boton.getAttribute('aria-label')).toBe('Editar a Aldo Pruebas');
+    expect(boton.textContent?.trim()).toBe('');
+    expect(boton.classList.contains('mat-mdc-icon-button')).toBe(true);
+    expect(boton.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(fixture.debugElement.query(By.css('tbody tr button[aria-label^="Editar"]')).injector.get(MatTooltip).message).toBe('Editar');
+  });
+
+  it('editar abre el diálogo precargado y, al guardar, la fila se actualiza', async () => {
+    const { fixture, el, celdas, dialogos } = await crear();
+    (el.querySelector('tbody tr button[aria-label^="Editar"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    const d = dialogos();
+    expect(d.querySelector('[role="dialog"] h2')?.textContent?.trim()).toBe('Editar jugador');
+    const nombre = d.querySelector('input[name="nombre"]') as HTMLInputElement;
+    expect(nombre.value).toBe('Aldo Pruebas');
+    nombre.value = 'Aldo Renombrado';
+    nombre.dispatchEvent(new Event('input'));
+    (d.querySelector('button[type="submit"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(celdas(0)[0]).toBe('Aldo Renombrado');
+    expect(el.textContent).toContain('9 de 16 jugadores');
   });
 });
