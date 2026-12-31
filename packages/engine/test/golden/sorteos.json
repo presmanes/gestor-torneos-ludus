@@ -1,0 +1,72 @@
+{
+ "escenarios": [
+  {
+   "key": "SIM|2",
+   "reveal": false,
+   "zona": "BORDE_LARGO",
+   "tr": 4,
+   "tre": 0,
+   "tipo": "POSICIONES_PREPARADAS",
+   "obj": {
+    "text": "6 objetivos",
+    "value": 6,
+    "rolls": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "key": "SIM|6",
+   "reveal": false,
+   "zona": "ESPECIAL",
+   "tipo": "ESPECIAL",
+   "obj": {
+    "text": "3 objetivos",
+    "value": 3,
+    "rolls": [
+     2
+    ]
+   }
+  },
+  {
+   "key": "SIM|4",
+   "reveal": false,
+   "zr": 2,
+   "zona": "BORDE_LARGO",
+   "tipo": "ENCUENTRO_COMPROMETIDO",
+   "obj": {
+    "text": "8 objetivos",
+    "value": 8,
+    "rolls": [
+     6
+    ]
+   }
+  },
+  {
+   "key": "SIM|1",
+   "reveal": false,
+   "zr": 1,
+   "zona": "BORDE_LARGO",
+   "tr": 5,
+   "tre": 0,
+   "tipo": "POSICIONES_PREPARADAS",
+   "obj": {
+    "text": "5 objetivos",
+    "value": 5,
+    "rolls": [
+     2
+    ]
+   }
+  }
+ ],
+ "insuficientes": null,
+ "raffle": [
+  "p1",
+  "p5",
+  "p2",
+  "p6",
+  "p4",
+  "p3"
+ ]
+}

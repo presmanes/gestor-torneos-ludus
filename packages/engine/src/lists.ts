@@ -1,0 +1,141 @@
+// Listas de ejército, estadísticas de inicio e importación del formulario. Port fiel de L2718–L2763 del prototipo.
+// Las divergencias decididas (H16, rechazo de duplicados, topes 16/15) NO están aquí: van en la unidad 4.
+import { _norm, bandoOf, flagOf, matchNation, type Bando } from './nations';
+import type { Jugador } from './types';
+
+export type CampoLista = 'dados' | 'pel' | 'inf' | 'ing' | 'blp' | 'bln' | 'art' | 'pes' | 'rec' | 'cmd';
+
+export const LIST_FIELDS: ReadonlyArray<readonly [CampoLista, string]> = [
+  ['dados', 'Dados de órdenes'], ['pel', 'Nº de pelotones'], ['inf', 'Pelotones de infantería'], ['ing', 'Pelotones de ingenieros'],
+  ['blp', 'Pelotones de blindados'], ['bln', 'Nº de blindados'], ['art', 'Pelotones de artillería'],
+  ['pes', 'Pelotones de armas pesadas'], ['rec', 'Pelotones de reconocimiento'], ['cmd', 'Comandantes de compañía'],
+];
+
+/** Entero de un texto tecleado (quita todo salvo dígitos y «-»); `null` si no hay número. */
+export const _num = (v: unknown): number | null => {
+  const n = parseInt(String(v == null ? '' : v).replace(/[^\d-]/g, ''), 10);
+  return isNaN(n) ? null : n;
+};
+
+export interface TorneoJugadores {
+  players: Jugador[];
+  nextId: number;
+}
+
+export interface MetricaLista {
+  key: CampoLista;
+  label: string;
+  n: number;
+  hist: Array<[number, number]>;
+  total: number;
+  aliados: number;
+  eje: number;
+  avg: number;
+}
+
+export interface EjercitoStat {
+  nombre: string;
+  n: number;
+  flag: string;
+  bando: Bando | '';
+}
+
+export interface ListStats {
+  players: number;
+  bando: Record<'Aliados' | 'Eje' | 'Sin ejército', number>;
+  armies: EjercitoStat[];
+  metrics: MetricaLista[];
+}
+
+export function listStats(s: Pick<TorneoJugadores, 'players'>, all?: boolean): ListStats {
+  const ps = s.players.filter(p => all || !p.baja);
+  const bando: ListStats['bando'] = { Aliados: 0, Eje: 0, 'Sin ejército': 0 };
+  const armies: Record<string, EjercitoStat> = {};
+  ps.forEach(p => {
+    const b = bandoOf(p.nacion);
+    bando[b || 'Sin ejército']++;
+    const n = matchNation(p.nacion) || '';
+    if (n) {
+      armies[n] = armies[n] ?? { nombre: n, n: 0, flag: flagOf(n), bando: b };
+      armies[n].n++;
+    }
+  });
+  const metrics = LIST_FIELDS.map(([key, label]): MetricaLista => {
+    const vals = ps
+      .map(p => ({ v: _num((p.lista ?? {})[key]), b: bandoOf(p.nacion) }))
+      .filter((x): x is { v: number; b: Bando | '' } => x.v !== null);
+    const h: Record<number, number> = {};
+    vals.forEach(x => { h[x.v] = (h[x.v] ?? 0) + 1; });
+    const sum = (b?: Bando) => vals.filter(x => !b || x.b === b).reduce((t, x) => t + x.v, 0);
+    return {
+      key, label, n: vals.length,
+      hist: Object.keys(h).map(Number).sort((a, b) => a - b).map((v): [number, number] => [v, h[v] ?? 0]),
+      total: sum(), aliados: sum('Aliados'), eje: sum('Eje'), avg: vals.length ? sum() / vals.length : 0,
+    };
+  });
+  return {
+    players: ps.length, bando,
+    armies: Object.values(armies).sort((a, b) => b.n - a.n || a.nombre.localeCompare(b.nombre)),
+    metrics,
+  };
+}
+
+export interface ResultadoImportacion {
+  added: number;
+  updated: number;
+  unmatched: string[];
+  skipped: number;
+  error?: string;
+}
+
+/**
+ * Importa filas de un CSV de formulario. Añade jugadores o actualiza los de igual nombre (comportamiento ACTUAL del
+ * prototipo; el rechazo de existentes está decidido pero va en la unidad 4).
+ */
+export function importPlayers(rows: Array<Record<string, string>>, s: TorneoJugadores): ResultadoImportacion {
+  const res: ResultadoImportacion = { added: 0, updated: 0, unmatched: [], skipped: 0 };
+  const primera = rows[0];
+  if (!primera) return res;
+  const keys: Array<[string, string]> = Object.keys(primera).map(k => [k, _norm(k)]);
+  const find = (f: (k: string) => boolean): string | null => {
+    const x = keys.find(k => f(k[1]));
+    return x ? x[0] : null;
+  };
+  const OTH = /(infanter|ingenier|blindad|artiller|pesad|reconoc|recce|comandan)/;
+  const col: Record<string, string | null> = {
+    nombre: find(k => /nombre/.test(k)), nacion: find(k => /naci|ejercito/.test(k)), club: find(k => /club/.test(k)),
+    dados: find(k => /dados/.test(k)), inf: find(k => /infanter/.test(k)), ing: find(k => /ingenier/.test(k)),
+    blp: find(k => /pelotones/.test(k) && /blindad/.test(k)), bln: find(k => /blindad/.test(k) && !/pelotones/.test(k)),
+    art: find(k => /artiller/.test(k)), pes: find(k => /pesad/.test(k)), rec: find(k => /reconoc|recce/.test(k)),
+    cmd: find(k => /comandan/.test(k)), pel: find(k => /pelotones/.test(k) && !OTH.test(k)),
+  };
+  const colNombre = col['nombre'];
+  if (!colNombre) return Object.assign(res, { error: 'No encuentro la columna del nombre.' });
+  rows.forEach(r => {
+    const name = (r[colNombre] || '').trim();
+    if (!name) { res.skipped++; return; }
+    let p = s.players.find(x => x.name.trim().toLowerCase() === name.toLowerCase());
+    if (p) res.updated++;
+    else {
+      p = { id: 'p' + (s.nextId++), name, club: '', nacion: '', baja: false };
+      s.players.push(p);
+      res.added++;
+    }
+    const cClub = col['club'], cNacion = col['nacion'];
+    if (cClub && (r[cClub] || '').trim()) p.club = (r[cClub] as string).trim();
+    if (cNacion && (r[cNacion] || '').trim()) {
+      const m = matchNation(r[cNacion]);
+      if (m) p.nacion = m;
+      else res.unmatched.push((r[cNacion] as string).trim());
+    }
+    const lista = (p.lista = p.lista ?? {});
+    LIST_FIELDS.forEach(([k]) => {
+      const c = col[k];
+      if (c) {
+        const n = _num(r[c]);
+        if (n !== null) lista[k] = n;
+      }
+    });
+  });
+  return res;
+}

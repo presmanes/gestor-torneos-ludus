@@ -1,0 +1,19 @@
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<app-cabecera [conBotonMenu]="!ancho()" [menuAbierto]="menuAbierto()" (alternarMenu)="alternar()" />
+<mat-sidenav-container>
+  <mat-sidenav id="menu-lateral"
+               [mode]="ancho() ? 'side' : 'over'"
+               [opened]="menuAbierto()"
+               (closedStart)="cerrarCajon()">
+    <app-menu-lateral (navegado)="ancho() || cerrarCajon()" />
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <main id="contenido" tabindex="-1">
+      <app-migas />
+      <router-outlet />
+    </main>
+    <footer>
+      <p>Gestor de torneos de Bolt Action</p>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

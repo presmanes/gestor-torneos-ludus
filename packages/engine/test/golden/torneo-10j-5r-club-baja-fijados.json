@@ -1,0 +1,5419 @@
+{
+ "escenarios": [
+  {
+   "key": "SIM|3",
+   "reveal": false,
+   "zona": "CUADRANTES",
+   "tipo": "POSICIONES_PREPARADAS",
+   "obj": {
+    "text": "3 (centro)",
+    "value": null
+   }
+  },
+  {
+   "key": "SIM|1",
+   "reveal": false,
+   "zr": 4,
+   "zona": "CUADRANTES",
+   "tr": 2,
+   "tre": 0,
+   "tipo": "ENCUENTRO_COMPROMETIDO",
+   "obj": {
+    "text": "5 objetivos",
+    "value": 5,
+    "rolls": [
+     2
+    ]
+   }
+  },
+  {
+   "key": "SIM|4",
+   "reveal": false,
+   "zr": 2,
+   "zona": "BORDE_LARGO",
+   "tipo": "ENCUENTRO_COMPROMETIDO",
+   "obj": {
+    "text": "5 objetivos",
+    "value": 5,
+    "rolls": [
+     3
+    ]
+   }
+  },
+  {
+   "key": "SIM|2",
+   "reveal": false,
+   "zona": "BORDE_LARGO",
+   "tr": 4,
+   "tre": 0,
+   "tipo": "POSICIONES_PREPARADAS",
+   "obj": {
+    "text": "5 objetivos",
+    "value": 5,
+    "rolls": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "key": "SIM|5",
+   "reveal": false,
+   "zona": "BORDE_CORTO",
+   "tr": 3,
+   "tre": 0,
+   "tipo": "ENCUENTRO_COMPROMETIDO",
+   "obj": {
+    "text": "5",
+    "value": null
+   }
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "activos": 10,
+   "matches": [
+    {
+     "a": "p1",
+     "b": "p2",
+     "res": "A",
+     "da": 7,
+     "db": 6,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 2,
+     "ba": 0,
+     "bb": 1,
+     "fa": 1,
+     "fb": 1,
+     "forced": true
+    },
+    {
+     "a": "p5",
+     "b": "p3",
+     "res": "E",
+     "da": 4,
+     "db": 5,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 2,
+     "ba": 0,
+     "bb": 1,
+     "fa": 2,
+     "fb": 1
+    },
+    {
+     "a": "p8",
+     "b": "p7",
+     "res": "A",
+     "da": 6,
+     "db": 2,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 0,
+     "ba": 2,
+     "bb": 1,
+     "fa": 0,
+     "fb": 0
+    },
+    {
+     "a": "p10",
+     "b": "p6",
+     "res": "A",
+     "da": 4,
+     "db": 0,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 2,
+     "bb": 0,
+     "fa": 2,
+     "fb": 2
+    },
+    {
+     "a": "p9",
+     "b": "p4",
+     "res": "E",
+     "da": 3,
+     "db": 0,
+     "sa": true,
+     "sb": false,
+     "oa": 1,
+     "ob": 2,
+     "ba": 1,
+     "bb": 0,
+     "fa": 2,
+     "fb": 0
+    }
+   ],
+   "warnings": [],
+   "standings": [
+    {
+     "id": "p10",
+     "name": "Hilda Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 3,
+     "w": 1,
+     "d": 0,
+     "l": 0,
+     "byes": 0,
+     "favor": 4,
+     "contra": 0,
+     "sec": 0,
+     "ofi": 1,
+     "bli": 2,
+     "fub": 2,
+     "ofiSuf": 1,
+     "bliSuf": 0,
+     "beat": [
+      "p6"
+     ],
+     "coef": 1.1111111111111112,
+     "diff": 4,
+     "rank": 1
+    },
+    {
+     "id": "p8",
+     "name": "Fina Pruebas",
+     "club": "Club Beta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 3,
+     "w": 1,
+     "d": 0,
+     "l": 0,
+     "byes": 0,
+     "favor": 6,
+     "contra": 2,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 2,
+     "fub": 0,
+     "ofiSuf": 0,
+     "bliSuf": 1,
+     "beat": [
+      "p7"
+     ],
+     "coef": 1,
+     "diff": 4,
+     "rank": 2
+    },
+    {
+     "id": "p1",
+     "name": "Lola Ejemplar",
+     "club": "Club Delta",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 3,
+     "w": 1,
+     "d": 0,
+     "l": 0,
+     "byes": 0,
+     "favor": 7,
+     "contra": 6,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 0,
+     "fub": 1,
+     "ofiSuf": 2,
+     "bliSuf": 1,
+     "beat": [
+      "p2"
+     ],
+     "coef": 1.25,
+     "diff": 1,
+     "rank": 3
+    },
+    {
+     "id": "p9",
+     "name": "Lola Dummy",
+     "club": "Club Delta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 2,
+     "w": 0,
+     "d": 1,
+     "l": 0,
+     "byes": 0,
+     "favor": 3,
+     "contra": 0,
+     "sec": 1,
+     "ofi": 1,
+     "bli": 1,
+     "fub": 2,
+     "ofiSuf": 2,
+     "bliSuf": 0,
+     "beat": [],
+     "coef": 0,
+     "diff": 3,
+     "rank": 4
+    },
+    {
+     "id": "p3",
+     "name": "Ivo Falso",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 0,
+     "byes": 0,
+     "favor": 5,
+     "contra": 4,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 1,
+     "fub": 1,
+     "ofiSuf": 2,
+     "bliSuf": 0,
+     "beat": [],
+     "coef": 0,
+     "diff": 1,
+     "rank": 5
+    },
+    {
+     "id": "p5",
+     "name": "Berta Simulado",
+     "club": "",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 0,
+     "byes": 0,
+     "favor": 4,
+     "contra": 5,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 0,
+     "fub": 2,
+     "ofiSuf": 2,
+     "bliSuf": 1,
+     "beat": [],
+     "coef": 0,
+     "diff": -1,
+     "rank": 6
+    },
+    {
+     "id": "p4",
+     "name": "Lola Simulado",
+     "club": "Club Gamma",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 0,
+     "byes": 0,
+     "favor": 0,
+     "contra": 3,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 0,
+     "fub": 0,
+     "ofiSuf": 1,
+     "bliSuf": 1,
+     "beat": [],
+     "coef": 0,
+     "diff": -3,
+     "rank": 7
+    },
+    {
+     "id": "p2",
+     "name": "Aldo Simulado",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 0,
+     "w": 0,
+     "d": 0,
+     "l": 1,
+     "byes": 0,
+     "favor": 6,
+     "contra": 7,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 1,
+     "fub": 1,
+     "ofiSuf": 2,
+     "bliSuf": 0,
+     "beat": [],
+     "coef": 0,
+     "diff": -1,
+     "rank": 8
+    },
+    {
+     "id": "p6",
+     "name": "Ivo Inventado",
+     "club": "",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 0,
+     "w": 0,
+     "d": 0,
+     "l": 1,
+     "byes": 0,
+     "favor": 0,
+     "contra": 4,
+     "sec": 0,
+     "ofi": 1,
+     "bli": 0,
+     "fub": 2,
+     "ofiSuf": 1,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": -4,
+     "rank": 9
+    },
+    {
+     "id": "p7",
+     "name": "Jara Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 0,
+     "w": 0,
+     "d": 0,
+     "l": 1,
+     "byes": 0,
+     "favor": 2,
+     "contra": 6,
+     "sec": 0,
+     "ofi": 0,
+     "bli": 1,
+     "fub": 0,
+     "ofiSuf": 2,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": -4,
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "activos": 10,
+   "matches": [
+    {
+     "a": "p10",
+     "b": "p8",
+     "res": "A",
+     "da": 2,
+     "db": 2,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 1,
+     "bb": 0,
+     "fa": 1,
+     "fb": 1
+    },
+    {
+     "a": "p1",
+     "b": "p3",
+     "res": "A",
+     "da": 2,
+     "db": 3,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 0,
+     "ba": 2,
+     "bb": 0,
+     "fa": 2,
+     "fb": 0
+    },
+    {
+     "a": "p9",
+     "b": "p5",
+     "res": "B",
+     "da": 7,
+     "db": 7,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 1,
+     "bb": 1,
+     "fa": 1,
+     "fb": 2
+    },
+    {
+     "a": "p4",
+     "b": "p6",
+     "res": "E",
+     "da": 1,
+     "db": 3,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 2,
+     "ba": 0,
+     "bb": 1,
+     "fa": 0,
+     "fb": 0
+    },
+    {
+     "a": "p2",
+     "b": "p7",
+     "res": "B",
+     "da": 1,
+     "db": 5,
+     "sa": false,
+     "sb": true,
+     "oa": 2,
+     "ob": 1,
+     "ba": 2,
+     "bb": 2,
+     "fa": 0,
+     "fb": 2
+    }
+   ],
+   "warnings": [],
+   "standings": [
+    {
+     "id": "p10",
+     "name": "Hilda Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 6,
+     "w": 2,
+     "d": 0,
+     "l": 0,
+     "byes": 0,
+     "favor": 6,
+     "contra": 2,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 3,
+     "fub": 3,
+     "ofiSuf": 2,
+     "bliSuf": 0,
+     "beat": [
+      "p6",
+      "p8"
+     ],
+     "coef": 3.111111111111111,
+     "diff": 4,
+     "rank": 1
+    },
+    {
+     "id": "p1",
+     "name": "Lola Ejemplar",
+     "club": "Club Delta",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 6,
+     "w": 2,
+     "d": 0,
+     "l": 0,
+     "byes": 0,
+     "favor": 9,
+     "contra": 9,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 2,
+     "fub": 3,
+     "ofiSuf": 2,
+     "bliSuf": 1,
+     "beat": [
+      "p2",
+      "p3"
+     ],
+     "coef": 2.25,
+     "diff": 0,
+     "rank": 2
+    },
+    {
+     "id": "p7",
+     "name": "Jara Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 4,
+     "w": 1,
+     "d": 0,
+     "l": 1,
+     "byes": 0,
+     "favor": 7,
+     "contra": 7,
+     "sec": 1,
+     "ofi": 1,
+     "bli": 3,
+     "fub": 2,
+     "ofiSuf": 4,
+     "bliSuf": 4,
+     "beat": [
+      "p2"
+     ],
+     "coef": 1,
+     "diff": 0,
+     "rank": 3
+    },
+    {
+     "id": "p5",
+     "name": "Berta Simulado",
+     "club": "",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 4,
+     "w": 1,
+     "d": 1,
+     "l": 0,
+     "byes": 0,
+     "favor": 11,
+     "contra": 12,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 1,
+     "fub": 4,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [
+      "p9"
+     ],
+     "coef": 1.6666666666666667,
+     "diff": -1,
+     "rank": 4
+    },
+    {
+     "id": "p8",
+     "name": "Fina Pruebas",
+     "club": "Club Beta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 3,
+     "w": 1,
+     "d": 0,
+     "l": 1,
+     "byes": 0,
+     "favor": 8,
+     "contra": 4,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 2,
+     "fub": 1,
+     "ofiSuf": 1,
+     "bliSuf": 2,
+     "beat": [
+      "p7"
+     ],
+     "coef": 3.3333333333333335,
+     "diff": 4,
+     "rank": 5
+    },
+    {
+     "id": "p9",
+     "name": "Lola Dummy",
+     "club": "Club Delta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 2,
+     "w": 0,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 10,
+     "contra": 7,
+     "sec": 1,
+     "ofi": 2,
+     "bli": 2,
+     "fub": 3,
+     "ofiSuf": 3,
+     "bliSuf": 1,
+     "beat": [],
+     "coef": 0,
+     "diff": 3,
+     "rank": 6
+    },
+    {
+     "id": "p4",
+     "name": "Lola Simulado",
+     "club": "Club Gamma",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 2,
+     "w": 0,
+     "d": 2,
+     "l": 0,
+     "byes": 0,
+     "favor": 1,
+     "contra": 6,
+     "sec": 0,
+     "ofi": 4,
+     "bli": 0,
+     "fub": 0,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": -5,
+     "rank": 7
+    },
+    {
+     "id": "p3",
+     "name": "Ivo Falso",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 8,
+     "contra": 6,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 1,
+     "fub": 1,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": 2,
+     "rank": 8
+    },
+    {
+     "id": "p6",
+     "name": "Ivo Inventado",
+     "club": "",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 3,
+     "contra": 5,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 1,
+     "fub": 2,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": -2,
+     "rank": 9
+    },
+    {
+     "id": "p2",
+     "name": "Aldo Simulado",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 0,
+     "w": 0,
+     "d": 0,
+     "l": 2,
+     "byes": 0,
+     "favor": 7,
+     "contra": 12,
+     "sec": 0,
+     "ofi": 4,
+     "bli": 3,
+     "fub": 1,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": -5,
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "activos": 9,
+   "matches": [
+    {
+     "a": "p10",
+     "b": "p1",
+     "res": "E",
+     "da": 2,
+     "db": 7,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 0,
+     "ba": 0,
+     "bb": 2,
+     "fa": 1,
+     "fb": 2
+    },
+    {
+     "a": "p7",
+     "b": "p5",
+     "res": "E",
+     "da": 6,
+     "db": 7,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 1,
+     "bb": 2,
+     "fa": 2,
+     "fb": 1
+    },
+    {
+     "a": "p8",
+     "b": "p9",
+     "res": "E",
+     "da": 6,
+     "db": 1,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 2,
+     "ba": 0,
+     "bb": 0,
+     "fa": 0,
+     "fb": 2
+    },
+    {
+     "a": "p6",
+     "b": "p2",
+     "res": "B",
+     "da": 7,
+     "db": 7,
+     "sa": false,
+     "sb": true,
+     "oa": 0,
+     "ob": 1,
+     "ba": 1,
+     "bb": 1,
+     "fa": 0,
+     "fb": 2
+    },
+    {
+     "a": "p4",
+     "b": "__BYE__",
+     "res": "",
+     "da": "",
+     "db": "",
+     "sa": false,
+     "sb": false,
+     "oa": "",
+     "ob": "",
+     "ba": "",
+     "bb": "",
+     "fa": "",
+     "fb": "",
+     "forced": true
+    }
+   ],
+   "warnings": [],
+   "standings": [
+    {
+     "id": "p1",
+     "name": "Lola Ejemplar",
+     "club": "Club Delta",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 7,
+     "w": 2,
+     "d": 1,
+     "l": 0,
+     "byes": 0,
+     "favor": 16,
+     "contra": 11,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 4,
+     "fub": 5,
+     "ofiSuf": 3,
+     "bliSuf": 1,
+     "beat": [
+      "p2",
+      "p3"
+     ],
+     "coef": 2.5396825396825395,
+     "diff": 5,
+     "rank": 1
+    },
+    {
+     "id": "p10",
+     "name": "Hilda Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 7,
+     "w": 2,
+     "d": 1,
+     "l": 0,
+     "byes": 0,
+     "favor": 8,
+     "contra": 9,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 3,
+     "fub": 4,
+     "ofiSuf": 2,
+     "bliSuf": 2,
+     "beat": [
+      "p6",
+      "p8"
+     ],
+     "coef": 2.666666666666667,
+     "diff": -1,
+     "rank": 2
+    },
+    {
+     "id": "p5",
+     "name": "Berta Simulado",
+     "club": "",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 5,
+     "w": 1,
+     "d": 2,
+     "l": 0,
+     "byes": 0,
+     "favor": 18,
+     "contra": 18,
+     "sec": 0,
+     "ofi": 4,
+     "bli": 3,
+     "fub": 5,
+     "ofiSuf": 4,
+     "bliSuf": 3,
+     "beat": [
+      "p9"
+     ],
+     "coef": 1.25,
+     "diff": 0,
+     "rank": 3
+    },
+    {
+     "id": "p7",
+     "name": "Jara Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 5,
+     "w": 1,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 13,
+     "contra": 14,
+     "sec": 1,
+     "ofi": 2,
+     "bli": 4,
+     "fub": 4,
+     "ofiSuf": 5,
+     "bliSuf": 6,
+     "beat": [
+      "p2"
+     ],
+     "coef": 1.4285714285714286,
+     "diff": -1,
+     "rank": 4
+    },
+    {
+     "id": "p4",
+     "name": "Lola Simulado",
+     "club": "Club Gamma",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 5,
+     "w": 0,
+     "d": 2,
+     "l": 0,
+     "byes": 1,
+     "favor": 1,
+     "contra": 6,
+     "sec": 0,
+     "ofi": 4,
+     "bli": 0,
+     "fub": 0,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": -5,
+     "rank": 5
+    },
+    {
+     "id": "p8",
+     "name": "Fina Pruebas",
+     "club": "Club Beta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 4,
+     "w": 1,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 14,
+     "contra": 5,
+     "sec": 0,
+     "ofi": 5,
+     "bli": 2,
+     "fub": 1,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [
+      "p7"
+     ],
+     "coef": 2.5,
+     "diff": 9,
+     "rank": 6
+    },
+    {
+     "id": "p2",
+     "name": "Aldo Simulado",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 4,
+     "w": 1,
+     "d": 0,
+     "l": 2,
+     "byes": 0,
+     "favor": 14,
+     "contra": 19,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 4,
+     "fub": 3,
+     "ofiSuf": 3,
+     "bliSuf": 3,
+     "beat": [
+      "p6"
+     ],
+     "coef": 1,
+     "diff": -5,
+     "rank": 7
+    },
+    {
+     "id": "p9",
+     "name": "Lola Dummy",
+     "club": "Club Delta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 3,
+     "w": 0,
+     "d": 2,
+     "l": 1,
+     "byes": 0,
+     "favor": 11,
+     "contra": 13,
+     "sec": 1,
+     "ofi": 4,
+     "bli": 2,
+     "fub": 5,
+     "ofiSuf": 5,
+     "bliSuf": 1,
+     "beat": [],
+     "coef": 0,
+     "diff": -2,
+     "rank": 8
+    },
+    {
+     "id": "p3",
+     "name": "Ivo Falso",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": true,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 8,
+     "contra": 6,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 1,
+     "fub": 1,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": 2,
+     "rank": 9
+    },
+    {
+     "id": "p6",
+     "name": "Ivo Inventado",
+     "club": "",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 2,
+     "byes": 0,
+     "favor": 10,
+     "contra": 12,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 2,
+     "fub": 2,
+     "ofiSuf": 4,
+     "bliSuf": 3,
+     "beat": [],
+     "coef": 0,
+     "diff": -2,
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "activos": 9,
+   "matches": [
+    {
+     "a": "p1",
+     "b": "p7",
+     "res": "B",
+     "da": 5,
+     "db": 7,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 0,
+     "ba": 2,
+     "bb": 1,
+     "fa": 1,
+     "fb": 0
+    },
+    {
+     "a": "p10",
+     "b": "p5",
+     "res": "B",
+     "da": 3,
+     "db": 4,
+     "sa": true,
+     "sb": false,
+     "oa": 2,
+     "ob": 0,
+     "ba": 2,
+     "bb": 1,
+     "fa": 0,
+     "fb": 1
+    },
+    {
+     "a": "p4",
+     "b": "p8",
+     "res": "A",
+     "da": 7,
+     "db": 7,
+     "sa": false,
+     "sb": true,
+     "oa": 0,
+     "ob": 0,
+     "ba": 1,
+     "bb": 1,
+     "fa": 2,
+     "fb": 1
+    },
+    {
+     "a": "p2",
+     "b": "p9",
+     "res": "A",
+     "da": 4,
+     "db": 0,
+     "sa": false,
+     "sb": false,
+     "oa": 0,
+     "ob": 1,
+     "ba": 1,
+     "bb": 1,
+     "fa": 0,
+     "fb": 0
+    },
+    {
+     "a": "p6",
+     "b": "__BYE__",
+     "res": "",
+     "da": "",
+     "db": "",
+     "sa": false,
+     "sb": false,
+     "oa": "",
+     "ob": "",
+     "ba": "",
+     "bb": "",
+     "fa": "",
+     "fb": ""
+    }
+   ],
+   "warnings": [],
+   "standings": [
+    {
+     "id": "p5",
+     "name": "Berta Simulado",
+     "club": "",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 8,
+     "w": 2,
+     "d": 2,
+     "l": 0,
+     "byes": 0,
+     "favor": 22,
+     "contra": 21,
+     "sec": 0,
+     "ofi": 4,
+     "bli": 4,
+     "fub": 6,
+     "ofiSuf": 6,
+     "bliSuf": 5,
+     "beat": [
+      "p9",
+      "p10"
+     ],
+     "coef": 4.444444444444445,
+     "diff": 1,
+     "rank": 1
+    },
+    {
+     "id": "p7",
+     "name": "Jara Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 8,
+     "w": 2,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 20,
+     "contra": 19,
+     "sec": 1,
+     "ofi": 2,
+     "bli": 5,
+     "fub": 4,
+     "ofiSuf": 7,
+     "bliSuf": 8,
+     "beat": [
+      "p2",
+      "p1"
+     ],
+     "coef": 3.666666666666667,
+     "diff": 1,
+     "rank": 2
+    },
+    {
+     "id": "p10",
+     "name": "Hilda Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 8,
+     "w": 2,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 11,
+     "contra": 13,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 5,
+     "fub": 4,
+     "ofiSuf": 2,
+     "bliSuf": 3,
+     "beat": [
+      "p6",
+      "p8"
+     ],
+     "coef": 2.678571428571429,
+     "diff": -2,
+     "rank": 3
+    },
+    {
+     "id": "p4",
+     "name": "Lola Simulado",
+     "club": "Club Gamma",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 8,
+     "w": 1,
+     "d": 2,
+     "l": 0,
+     "byes": 1,
+     "favor": 8,
+     "contra": 13,
+     "sec": 0,
+     "ofi": 4,
+     "bli": 1,
+     "fub": 2,
+     "ofiSuf": 3,
+     "bliSuf": 3,
+     "beat": [
+      "p8"
+     ],
+     "coef": 1.4285714285714286,
+     "diff": -5,
+     "rank": 4
+    },
+    {
+     "id": "p1",
+     "name": "Lola Ejemplar",
+     "club": "Club Delta",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 7,
+     "w": 2,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 21,
+     "contra": 18,
+     "sec": 0,
+     "ofi": 5,
+     "bli": 6,
+     "fub": 6,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [
+      "p2",
+      "p3"
+     ],
+     "coef": 2.666666666666667,
+     "diff": 3,
+     "rank": 5
+    },
+    {
+     "id": "p2",
+     "name": "Aldo Simulado",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 7,
+     "w": 2,
+     "d": 0,
+     "l": 2,
+     "byes": 0,
+     "favor": 18,
+     "contra": 19,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 5,
+     "fub": 3,
+     "ofiSuf": 4,
+     "bliSuf": 4,
+     "beat": [
+      "p6",
+      "p9"
+     ],
+     "coef": 2.361111111111111,
+     "diff": -1,
+     "rank": 6
+    },
+    {
+     "id": "p8",
+     "name": "Fina Pruebas",
+     "club": "Club Beta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 5,
+     "w": 1,
+     "d": 1,
+     "l": 2,
+     "byes": 0,
+     "favor": 21,
+     "contra": 12,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 3,
+     "fub": 2,
+     "ofiSuf": 3,
+     "bliSuf": 3,
+     "beat": [
+      "p7"
+     ],
+     "coef": 5,
+     "diff": 9,
+     "rank": 7
+    },
+    {
+     "id": "p6",
+     "name": "Ivo Inventado",
+     "club": "",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 4,
+     "w": 0,
+     "d": 1,
+     "l": 2,
+     "byes": 1,
+     "favor": 10,
+     "contra": 12,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 2,
+     "fub": 2,
+     "ofiSuf": 4,
+     "bliSuf": 3,
+     "beat": [],
+     "coef": 0,
+     "diff": -2,
+     "rank": 8
+    },
+    {
+     "id": "p9",
+     "name": "Lola Dummy",
+     "club": "Club Delta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 3,
+     "w": 0,
+     "d": 2,
+     "l": 2,
+     "byes": 0,
+     "favor": 11,
+     "contra": 17,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 3,
+     "fub": 5,
+     "ofiSuf": 5,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": -6,
+     "rank": 9
+    },
+    {
+     "id": "p3",
+     "name": "Ivo Falso",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": true,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 8,
+     "contra": 6,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 1,
+     "fub": 1,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": 2,
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "activos": 9,
+   "matches": [
+    {
+     "a": "p5",
+     "b": "p1",
+     "res": "E",
+     "da": 2,
+     "db": 2,
+     "sa": false,
+     "sb": true,
+     "oa": 1,
+     "ob": 1,
+     "ba": 0,
+     "bb": 0,
+     "fa": 0,
+     "fb": 2
+    },
+    {
+     "a": "p7",
+     "b": "p4",
+     "res": "E",
+     "da": 3,
+     "db": 3,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 1,
+     "bb": 2,
+     "fa": 2,
+     "fb": 2
+    },
+    {
+     "a": "p10",
+     "b": "p2",
+     "res": "A",
+     "da": 3,
+     "db": 5,
+     "sa": false,
+     "sb": false,
+     "oa": 0,
+     "ob": 0,
+     "ba": 0,
+     "bb": 2,
+     "fa": 1,
+     "fb": 2
+    },
+    {
+     "a": "p8",
+     "b": "p6",
+     "res": "E",
+     "da": 3,
+     "db": 2,
+     "sa": true,
+     "sb": false,
+     "oa": 1,
+     "ob": 0,
+     "ba": 0,
+     "bb": 0,
+     "fa": 1,
+     "fb": 0
+    },
+    {
+     "a": "p9",
+     "b": "__BYE__",
+     "res": "",
+     "da": "",
+     "db": "",
+     "sa": false,
+     "sb": false,
+     "oa": "",
+     "ob": "",
+     "ba": "",
+     "bb": "",
+     "fa": "",
+     "fb": ""
+    }
+   ],
+   "warnings": [],
+   "standings": [
+    {
+     "id": "p10",
+     "name": "Hilda Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 11,
+     "w": 3,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 14,
+     "contra": 18,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 5,
+     "fub": 5,
+     "ofiSuf": 2,
+     "bliSuf": 5,
+     "beat": [
+      "p6",
+      "p8",
+      "p2"
+     ],
+     "coef": 4.2063492063492065,
+     "diff": -4,
+     "rank": 1
+    },
+    {
+     "id": "p1",
+     "name": "Lola Ejemplar",
+     "club": "Club Delta",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 2,
+     "l": 1,
+     "byes": 0,
+     "favor": 23,
+     "contra": 20,
+     "sec": 1,
+     "ofi": 6,
+     "bli": 6,
+     "fub": 8,
+     "ofiSuf": 4,
+     "bliSuf": 2,
+     "beat": [
+      "p2",
+      "p3"
+     ],
+     "coef": 2.428571428571429,
+     "diff": 3,
+     "rank": 2
+    },
+    {
+     "id": "p5",
+     "name": "Berta Simulado",
+     "club": "",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 3,
+     "l": 0,
+     "byes": 0,
+     "favor": 24,
+     "contra": 23,
+     "sec": 0,
+     "ofi": 5,
+     "bli": 4,
+     "fub": 6,
+     "ofiSuf": 7,
+     "bliSuf": 5,
+     "beat": [
+      "p9",
+      "p10"
+     ],
+     "coef": 11.25,
+     "diff": 1,
+     "rank": 3
+    },
+    {
+     "id": "p7",
+     "name": "Jara Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 2,
+     "l": 1,
+     "byes": 0,
+     "favor": 23,
+     "contra": 22,
+     "sec": 1,
+     "ofi": 3,
+     "bli": 6,
+     "fub": 6,
+     "ofiSuf": 8,
+     "bliSuf": 10,
+     "beat": [
+      "p2",
+      "p1"
+     ],
+     "coef": 6.428571428571429,
+     "diff": 1,
+     "rank": 4
+    },
+    {
+     "id": "p4",
+     "name": "Lola Simulado",
+     "club": "Club Gamma",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 9,
+     "w": 1,
+     "d": 3,
+     "l": 0,
+     "byes": 1,
+     "favor": 11,
+     "contra": 16,
+     "sec": 0,
+     "ofi": 5,
+     "bli": 3,
+     "fub": 4,
+     "ofiSuf": 4,
+     "bliSuf": 4,
+     "beat": [
+      "p8"
+     ],
+     "coef": 1.6666666666666667,
+     "diff": -5,
+     "rank": 5
+    },
+    {
+     "id": "p8",
+     "name": "Fina Pruebas",
+     "club": "Club Beta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 7,
+     "w": 1,
+     "d": 2,
+     "l": 2,
+     "byes": 0,
+     "favor": 24,
+     "contra": 14,
+     "sec": 2,
+     "ofi": 6,
+     "bli": 3,
+     "fub": 3,
+     "ofiSuf": 3,
+     "bliSuf": 3,
+     "beat": [
+      "p7"
+     ],
+     "coef": 2.5,
+     "diff": 10,
+     "rank": 6
+    },
+    {
+     "id": "p2",
+     "name": "Aldo Simulado",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 7,
+     "w": 2,
+     "d": 0,
+     "l": 3,
+     "byes": 0,
+     "favor": 23,
+     "contra": 22,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 7,
+     "fub": 5,
+     "ofiSuf": 4,
+     "bliSuf": 4,
+     "beat": [
+      "p6",
+      "p9"
+     ],
+     "coef": 2.361111111111111,
+     "diff": 1,
+     "rank": 7
+    },
+    {
+     "id": "p9",
+     "name": "Lola Dummy",
+     "club": "Club Delta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 6,
+     "w": 0,
+     "d": 2,
+     "l": 2,
+     "byes": 1,
+     "favor": 11,
+     "contra": 17,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 3,
+     "fub": 5,
+     "ofiSuf": 5,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": -6,
+     "rank": 8
+    },
+    {
+     "id": "p6",
+     "name": "Ivo Inventado",
+     "club": "",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 5,
+     "w": 0,
+     "d": 2,
+     "l": 2,
+     "byes": 1,
+     "favor": 12,
+     "contra": 15,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 2,
+     "fub": 2,
+     "ofiSuf": 5,
+     "bliSuf": 3,
+     "beat": [],
+     "coef": 0,
+     "diff": -3,
+     "rank": 9
+    },
+    {
+     "id": "p3",
+     "name": "Ivo Falso",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": true,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 8,
+     "contra": 6,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 1,
+     "fub": 1,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": 2,
+     "rank": 10
+    }
+   ]
+  }
+ ],
+ "final": {
+  "awards": {
+   "podium": [
+    {
+     "id": "p10",
+     "name": "Hilda Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 11,
+     "w": 3,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 14,
+     "contra": 18,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 5,
+     "fub": 5,
+     "ofiSuf": 2,
+     "bliSuf": 5,
+     "beat": [
+      "p6",
+      "p8",
+      "p2"
+     ],
+     "coef": 4.2063492063492065,
+     "diff": -4,
+     "rank": 1
+    },
+    {
+     "id": "p1",
+     "name": "Lola Ejemplar",
+     "club": "Club Delta",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 2,
+     "l": 1,
+     "byes": 0,
+     "favor": 23,
+     "contra": 20,
+     "sec": 1,
+     "ofi": 6,
+     "bli": 6,
+     "fub": 8,
+     "ofiSuf": 4,
+     "bliSuf": 2,
+     "beat": [
+      "p2",
+      "p3"
+     ],
+     "coef": 2.428571428571429,
+     "diff": 3,
+     "rank": 2
+    },
+    {
+     "id": "p5",
+     "name": "Berta Simulado",
+     "club": "",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 3,
+     "l": 0,
+     "byes": 0,
+     "favor": 24,
+     "contra": 23,
+     "sec": 0,
+     "ofi": 5,
+     "bli": 4,
+     "fub": 6,
+     "ofiSuf": 7,
+     "bliSuf": 5,
+     "beat": [
+      "p9",
+      "p10"
+     ],
+     "coef": 11.25,
+     "diff": 1,
+     "rank": 3
+    }
+   ],
+   "cats": [
+    {
+     "key": "ofic",
+     "label": "Más oficiales enemigos muertos",
+     "max": 6,
+     "winners": [
+      {
+       "id": "p1",
+       "name": "Lola Ejemplar",
+       "club": "Club Delta",
+       "nacion": "Italia Regio Ejercito",
+       "bando": "Eje",
+       "flag": "it",
+       "baja": false,
+       "pts": 9,
+       "w": 2,
+       "d": 2,
+       "l": 1,
+       "byes": 0,
+       "favor": 23,
+       "contra": 20,
+       "sec": 1,
+       "ofi": 6,
+       "bli": 6,
+       "fub": 8,
+       "ofiSuf": 4,
+       "bliSuf": 2,
+       "beat": [
+        "p2",
+        "p3"
+       ],
+       "coef": 2.428571428571429,
+       "diff": 3,
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "key": "blind",
+     "label": "Más blindados destruidos",
+     "max": 7,
+     "winners": [
+      {
+       "id": "p2",
+       "name": "Aldo Simulado",
+       "club": "Club Gamma",
+       "nacion": "Italia Regio Ejercito",
+       "bando": "Eje",
+       "flag": "it",
+       "baja": false,
+       "pts": 7,
+       "w": 2,
+       "d": 0,
+       "l": 3,
+       "byes": 0,
+       "favor": 23,
+       "contra": 22,
+       "sec": 1,
+       "ofi": 5,
+       "bli": 7,
+       "fub": 5,
+       "ofiSuf": 4,
+       "bliSuf": 4,
+       "beat": [
+        "p6",
+        "p9"
+       ],
+       "coef": 2.361111111111111,
+       "diff": 1,
+       "rank": 7
+      }
+     ]
+    },
+    {
+     "key": "fubar",
+     "label": "Premio FUBAR (más malas tiradas)",
+     "max": 8,
+     "winners": [
+      {
+       "id": "p1",
+       "name": "Lola Ejemplar",
+       "club": "Club Delta",
+       "nacion": "Italia Regio Ejercito",
+       "bando": "Eje",
+       "flag": "it",
+       "baja": false,
+       "pts": 9,
+       "w": 2,
+       "d": 2,
+       "l": 1,
+       "byes": 0,
+       "favor": 23,
+       "contra": 20,
+       "sec": 1,
+       "ofi": 6,
+       "bli": 6,
+       "fub": 8,
+       "ofiSuf": 4,
+       "bliSuf": 2,
+       "beat": [
+        "p2",
+        "p3"
+       ],
+       "coef": 2.428571428571429,
+       "diff": 3,
+       "rank": 2
+      }
+     ]
+    }
+   ],
+   "votes": [
+    {
+     "key": "depor",
+     "label": "Premio a la deportividad",
+     "max": 6.11,
+     "n": 9,
+     "winners": [
+      {
+       "id": "p6",
+       "name": "Ivo Inventado",
+       "club": "",
+       "nacion": "Gran Bretaña",
+       "bando": "Aliados",
+       "flag": "gb",
+       "baja": false,
+       "pts": 5,
+       "w": 0,
+       "d": 2,
+       "l": 2,
+       "byes": 1,
+       "favor": 12,
+       "contra": 15,
+       "sec": 0,
+       "ofi": 3,
+       "bli": 2,
+       "fub": 2,
+       "ofiSuf": 5,
+       "bliSuf": 3,
+       "beat": [],
+       "coef": 0,
+       "diff": -3,
+       "rank": 9
+      }
+     ],
+     "unit": "media"
+    },
+    {
+     "key": "pintura",
+     "label": "Premio de pintura",
+     "max": 7.67,
+     "n": 9,
+     "winners": [
+      {
+       "id": "p5",
+       "name": "Berta Simulado",
+       "club": "",
+       "nacion": "Italia Regio Ejercito",
+       "bando": "Eje",
+       "flag": "it",
+       "baja": false,
+       "pts": 9,
+       "w": 2,
+       "d": 3,
+       "l": 0,
+       "byes": 0,
+       "favor": 24,
+       "contra": 23,
+       "sec": 0,
+       "ofi": 5,
+       "bli": 4,
+       "fub": 6,
+       "ofiSuf": 7,
+       "bliSuf": 5,
+       "beat": [
+        "p9",
+        "p10"
+       ],
+       "coef": 11.25,
+       "diff": 1,
+       "rank": 3
+      }
+     ],
+     "unit": "media"
+    }
+   ],
+   "extras": [
+    {
+     "key": "aliados",
+     "label": "Mejor jugador de los Aliados",
+     "winners": [
+      {
+       "id": "p7",
+       "name": "Jara Ejemplar",
+       "club": "Club Alfa",
+       "nacion": "Gran Bretaña",
+       "bando": "Aliados",
+       "flag": "gb",
+       "baja": false,
+       "pts": 9,
+       "w": 2,
+       "d": 2,
+       "l": 1,
+       "byes": 0,
+       "favor": 23,
+       "contra": 22,
+       "sec": 1,
+       "ofi": 3,
+       "bli": 6,
+       "fub": 6,
+       "ofiSuf": 8,
+       "bliSuf": 10,
+       "beat": [
+        "p2",
+        "p1"
+       ],
+       "coef": 6.428571428571429,
+       "diff": 1,
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "key": "eje",
+     "label": "Mejor jugador del Eje",
+     "winners": [
+      {
+       "id": "p10",
+       "name": "Hilda Ejemplar",
+       "club": "Club Alfa",
+       "nacion": "Italia Regio Ejercito",
+       "bando": "Eje",
+       "flag": "it",
+       "baja": false,
+       "pts": 11,
+       "w": 3,
+       "d": 1,
+       "l": 1,
+       "byes": 0,
+       "favor": 14,
+       "contra": 18,
+       "sec": 1,
+       "ofi": 5,
+       "bli": 5,
+       "fub": 5,
+       "ofiSuf": 2,
+       "bliSuf": 5,
+       "beat": [
+        "p6",
+        "p8",
+        "p2"
+       ],
+       "coef": 4.2063492063492065,
+       "diff": -4,
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "key": "club",
+     "label": "Mejor jugador del club Club Alfa",
+     "manual": false,
+     "winners": [
+      {
+       "id": "p10",
+       "name": "Hilda Ejemplar",
+       "club": "Club Alfa",
+       "nacion": "Italia Regio Ejercito",
+       "bando": "Eje",
+       "flag": "it",
+       "baja": false,
+       "pts": 11,
+       "w": 3,
+       "d": 1,
+       "l": 1,
+       "byes": 0,
+       "favor": 14,
+       "contra": 18,
+       "sec": 1,
+       "ofi": 5,
+       "bli": 5,
+       "fub": 5,
+       "ofiSuf": 2,
+       "bliSuf": 5,
+       "beat": [
+        "p6",
+        "p8",
+        "p2"
+       ],
+       "coef": 4.2063492063492065,
+       "diff": -4,
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "key": "cuchara",
+     "label": "Cuchara de madera",
+     "winners": [
+      {
+       "id": "p6",
+       "name": "Ivo Inventado",
+       "club": "",
+       "nacion": "Gran Bretaña",
+       "bando": "Aliados",
+       "flag": "gb",
+       "baja": false,
+       "pts": 5,
+       "w": 0,
+       "d": 2,
+       "l": 2,
+       "byes": 1,
+       "favor": 12,
+       "contra": 15,
+       "sec": 0,
+       "ofi": 3,
+       "bli": 2,
+       "fub": 2,
+       "ofiSuf": 5,
+       "bliSuf": 3,
+       "beat": [],
+       "coef": 0,
+       "diff": -3,
+       "rank": 9
+      }
+     ]
+    }
+   ],
+   "standings": [
+    {
+     "id": "p10",
+     "name": "Hilda Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 11,
+     "w": 3,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 14,
+     "contra": 18,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 5,
+     "fub": 5,
+     "ofiSuf": 2,
+     "bliSuf": 5,
+     "beat": [
+      "p6",
+      "p8",
+      "p2"
+     ],
+     "coef": 4.2063492063492065,
+     "diff": -4,
+     "rank": 1
+    },
+    {
+     "id": "p1",
+     "name": "Lola Ejemplar",
+     "club": "Club Delta",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 2,
+     "l": 1,
+     "byes": 0,
+     "favor": 23,
+     "contra": 20,
+     "sec": 1,
+     "ofi": 6,
+     "bli": 6,
+     "fub": 8,
+     "ofiSuf": 4,
+     "bliSuf": 2,
+     "beat": [
+      "p2",
+      "p3"
+     ],
+     "coef": 2.428571428571429,
+     "diff": 3,
+     "rank": 2
+    },
+    {
+     "id": "p5",
+     "name": "Berta Simulado",
+     "club": "",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 3,
+     "l": 0,
+     "byes": 0,
+     "favor": 24,
+     "contra": 23,
+     "sec": 0,
+     "ofi": 5,
+     "bli": 4,
+     "fub": 6,
+     "ofiSuf": 7,
+     "bliSuf": 5,
+     "beat": [
+      "p9",
+      "p10"
+     ],
+     "coef": 11.25,
+     "diff": 1,
+     "rank": 3
+    },
+    {
+     "id": "p7",
+     "name": "Jara Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 2,
+     "l": 1,
+     "byes": 0,
+     "favor": 23,
+     "contra": 22,
+     "sec": 1,
+     "ofi": 3,
+     "bli": 6,
+     "fub": 6,
+     "ofiSuf": 8,
+     "bliSuf": 10,
+     "beat": [
+      "p2",
+      "p1"
+     ],
+     "coef": 6.428571428571429,
+     "diff": 1,
+     "rank": 4
+    },
+    {
+     "id": "p4",
+     "name": "Lola Simulado",
+     "club": "Club Gamma",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 9,
+     "w": 1,
+     "d": 3,
+     "l": 0,
+     "byes": 1,
+     "favor": 11,
+     "contra": 16,
+     "sec": 0,
+     "ofi": 5,
+     "bli": 3,
+     "fub": 4,
+     "ofiSuf": 4,
+     "bliSuf": 4,
+     "beat": [
+      "p8"
+     ],
+     "coef": 1.6666666666666667,
+     "diff": -5,
+     "rank": 5
+    },
+    {
+     "id": "p8",
+     "name": "Fina Pruebas",
+     "club": "Club Beta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 7,
+     "w": 1,
+     "d": 2,
+     "l": 2,
+     "byes": 0,
+     "favor": 24,
+     "contra": 14,
+     "sec": 2,
+     "ofi": 6,
+     "bli": 3,
+     "fub": 3,
+     "ofiSuf": 3,
+     "bliSuf": 3,
+     "beat": [
+      "p7"
+     ],
+     "coef": 2.5,
+     "diff": 10,
+     "rank": 6
+    },
+    {
+     "id": "p2",
+     "name": "Aldo Simulado",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": false,
+     "pts": 7,
+     "w": 2,
+     "d": 0,
+     "l": 3,
+     "byes": 0,
+     "favor": 23,
+     "contra": 22,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 7,
+     "fub": 5,
+     "ofiSuf": 4,
+     "bliSuf": 4,
+     "beat": [
+      "p6",
+      "p9"
+     ],
+     "coef": 2.361111111111111,
+     "diff": 1,
+     "rank": 7
+    },
+    {
+     "id": "p9",
+     "name": "Lola Dummy",
+     "club": "Club Delta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "flag": "us",
+     "baja": false,
+     "pts": 6,
+     "w": 0,
+     "d": 2,
+     "l": 2,
+     "byes": 1,
+     "favor": 11,
+     "contra": 17,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 3,
+     "fub": 5,
+     "ofiSuf": 5,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": -6,
+     "rank": 8
+    },
+    {
+     "id": "p6",
+     "name": "Ivo Inventado",
+     "club": "",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "flag": "gb",
+     "baja": false,
+     "pts": 5,
+     "w": 0,
+     "d": 2,
+     "l": 2,
+     "byes": 1,
+     "favor": 12,
+     "contra": 15,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 2,
+     "fub": 2,
+     "ofiSuf": 5,
+     "bliSuf": 3,
+     "beat": [],
+     "coef": 0,
+     "diff": -3,
+     "rank": 9
+    },
+    {
+     "id": "p3",
+     "name": "Ivo Falso",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "flag": "it",
+     "baja": true,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 1,
+     "byes": 0,
+     "favor": 8,
+     "contra": 6,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 1,
+     "fub": 1,
+     "ofiSuf": 3,
+     "bliSuf": 2,
+     "beat": [],
+     "coef": 0,
+     "diff": 2,
+     "rank": 10
+    }
+   ]
+  },
+  "diplomas": {
+   "items": [
+    {
+     "id": "p1",
+     "label": "Primer clasificado",
+     "name": "Hilda Ejemplar",
+     "playerId": "p10"
+    },
+    {
+     "id": "p2",
+     "label": "Segundo clasificado",
+     "name": "Lola Ejemplar",
+     "playerId": "p1"
+    },
+    {
+     "id": "p3",
+     "label": "Tercer clasificado",
+     "name": "Berta Simulado",
+     "playerId": "p5"
+    },
+    {
+     "id": "eje",
+     "label": "Mejor ejército del Eje",
+     "name": "Hilda Ejemplar",
+     "playerId": "p10"
+    },
+    {
+     "id": "ali",
+     "label": "Mejor ejército Aliado",
+     "name": "Jara Ejemplar",
+     "playerId": "p7"
+    },
+    {
+     "id": "pin",
+     "label": "Premio de pintura",
+     "name": "Berta Simulado",
+     "playerId": "p5"
+    },
+    {
+     "id": "dep",
+     "label": "Premio a la deportividad",
+     "name": "Ivo Inventado",
+     "playerId": "p6"
+    },
+    {
+     "id": "cuc",
+     "label": "Cuchara de palo",
+     "name": "Ivo Inventado",
+     "playerId": "p6"
+    },
+    {
+     "id": "tan",
+     "label": "Destructor de tanques",
+     "name": "Aldo Simulado",
+     "playerId": "p2"
+    },
+    {
+     "id": "ofi",
+     "label": "Eliminador de oficiales",
+     "name": "Lola Ejemplar",
+     "playerId": "p1"
+    },
+    {
+     "id": "fub",
+     "label": "FuBAR Team",
+     "name": "Lola Ejemplar",
+     "playerId": "p1"
+    }
+   ],
+   "missing": []
+  },
+  "bandoDuel": {
+   "Aliados": 2,
+   "Eje": 5,
+   "empates": 1,
+   "espejo": 14,
+   "total": 8
+  },
+  "listStats": {
+   "players": 9,
+   "bando": {
+    "Aliados": 5,
+    "Eje": 4,
+    "Sin ejército": 0
+   },
+   "armies": [
+    {
+     "nombre": "Italia Regio Ejercito",
+     "n": 4,
+     "flag": "it",
+     "bando": "Eje"
+    },
+    {
+     "nombre": "Gran Bretaña",
+     "n": 3,
+     "flag": "gb",
+     "bando": "Aliados"
+    },
+    {
+     "nombre": "USA",
+     "n": 2,
+     "flag": "us",
+     "bando": "Aliados"
+    }
+   ],
+   "metrics": [
+    {
+     "key": "dados",
+     "label": "Dados de órdenes",
+     "n": 9,
+     "hist": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "total": 23,
+     "aliados": 12,
+     "eje": 11,
+     "avg": 2.5555555555555554
+    },
+    {
+     "key": "pel",
+     "label": "Nº de pelotones",
+     "n": 9,
+     "hist": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "total": 17,
+     "aliados": 14,
+     "eje": 3,
+     "avg": 1.8888888888888888
+    },
+    {
+     "key": "inf",
+     "label": "Pelotones de infantería",
+     "n": 9,
+     "hist": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "total": 29,
+     "aliados": 16,
+     "eje": 13,
+     "avg": 3.2222222222222223
+    },
+    {
+     "key": "ing",
+     "label": "Pelotones de ingenieros",
+     "n": 9,
+     "hist": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "total": 20,
+     "aliados": 13,
+     "eje": 7,
+     "avg": 2.2222222222222223
+    },
+    {
+     "key": "blp",
+     "label": "Pelotones de blindados",
+     "n": 9,
+     "hist": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "total": 22,
+     "aliados": 10,
+     "eje": 12,
+     "avg": 2.4444444444444446
+    },
+    {
+     "key": "bln",
+     "label": "Nº de blindados",
+     "n": 9,
+     "hist": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "total": 20,
+     "aliados": 13,
+     "eje": 7,
+     "avg": 2.2222222222222223
+    },
+    {
+     "key": "art",
+     "label": "Pelotones de artillería",
+     "n": 9,
+     "hist": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "total": 22,
+     "aliados": 16,
+     "eje": 6,
+     "avg": 2.4444444444444446
+    },
+    {
+     "key": "pes",
+     "label": "Pelotones de armas pesadas",
+     "n": 9,
+     "hist": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "total": 22,
+     "aliados": 13,
+     "eje": 9,
+     "avg": 2.4444444444444446
+    },
+    {
+     "key": "rec",
+     "label": "Pelotones de reconocimiento",
+     "n": 9,
+     "hist": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "total": 21,
+     "aliados": 13,
+     "eje": 8,
+     "avg": 2.3333333333333335
+    },
+    {
+     "key": "cmd",
+     "label": "Comandantes de compañía",
+     "n": 9,
+     "hist": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "total": 22,
+     "aliados": 13,
+     "eje": 9,
+     "avg": 2.4444444444444446
+    }
+   ]
+  },
+  "listStatsAll": {
+   "players": 10,
+   "bando": {
+    "Aliados": 5,
+    "Eje": 5,
+    "Sin ejército": 0
+   },
+   "armies": [
+    {
+     "nombre": "Italia Regio Ejercito",
+     "n": 5,
+     "flag": "it",
+     "bando": "Eje"
+    },
+    {
+     "nombre": "Gran Bretaña",
+     "n": 3,
+     "flag": "gb",
+     "bando": "Aliados"
+    },
+    {
+     "nombre": "USA",
+     "n": 2,
+     "flag": "us",
+     "bando": "Aliados"
+    }
+   ],
+   "metrics": [
+    {
+     "key": "dados",
+     "label": "Dados de órdenes",
+     "n": 10,
+     "hist": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "total": 23,
+     "aliados": 12,
+     "eje": 11,
+     "avg": 2.3
+    },
+    {
+     "key": "pel",
+     "label": "Nº de pelotones",
+     "n": 10,
+     "hist": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "total": 17,
+     "aliados": 14,
+     "eje": 3,
+     "avg": 1.7
+    },
+    {
+     "key": "inf",
+     "label": "Pelotones de infantería",
+     "n": 10,
+     "hist": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "total": 32,
+     "aliados": 16,
+     "eje": 16,
+     "avg": 3.2
+    },
+    {
+     "key": "ing",
+     "label": "Pelotones de ingenieros",
+     "n": 10,
+     "hist": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "total": 25,
+     "aliados": 13,
+     "eje": 12,
+     "avg": 2.5
+    },
+    {
+     "key": "blp",
+     "label": "Pelotones de blindados",
+     "n": 10,
+     "hist": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "total": 26,
+     "aliados": 10,
+     "eje": 16,
+     "avg": 2.6
+    },
+    {
+     "key": "bln",
+     "label": "Nº de blindados",
+     "n": 10,
+     "hist": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "total": 22,
+     "aliados": 13,
+     "eje": 9,
+     "avg": 2.2
+    },
+    {
+     "key": "art",
+     "label": "Pelotones de artillería",
+     "n": 10,
+     "hist": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "total": 22,
+     "aliados": 16,
+     "eje": 6,
+     "avg": 2.2
+    },
+    {
+     "key": "pes",
+     "label": "Pelotones de armas pesadas",
+     "n": 10,
+     "hist": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "total": 22,
+     "aliados": 13,
+     "eje": 9,
+     "avg": 2.2
+    },
+    {
+     "key": "rec",
+     "label": "Pelotones de reconocimiento",
+     "n": 10,
+     "hist": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "total": 21,
+     "aliados": 13,
+     "eje": 8,
+     "avg": 2.1
+    },
+    {
+     "key": "cmd",
+     "label": "Comandantes de compañía",
+     "n": 10,
+     "hist": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "total": 27,
+     "aliados": 13,
+     "eje": 14,
+     "avg": 2.7
+    }
+   ]
+  }
+ },
+ "archivo": {
+  "id": "golden-10-5-303",
+  "name": "Simulación 10j/5r/s303",
+  "date": "2026-01-01",
+  "year": "2026",
+  "organizer": "",
+  "system": "SIM",
+  "savedAt": "2026-06-15T12:00:00.000Z",
+  "poster": "",
+  "players": [
+   {
+    "name": "Lola Ejemplar",
+    "club": "Club Delta",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": false,
+    "lista": {
+     "dados": 3,
+     "pel": 2,
+     "inf": 2,
+     "ing": 1,
+     "blp": 5,
+     "bln": 2,
+     "art": 1,
+     "pes": 5,
+     "rec": 0,
+     "cmd": 4
+    }
+   },
+   {
+    "name": "Aldo Simulado",
+    "club": "Club Gamma",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": false,
+    "lista": {
+     "dados": 5,
+     "pel": 1,
+     "inf": 4,
+     "ing": 1,
+     "blp": 0,
+     "bln": 2,
+     "art": 3,
+     "pes": 2,
+     "rec": 5,
+     "cmd": 4
+    }
+   },
+   {
+    "name": "Ivo Falso",
+    "club": "Club Gamma",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": true,
+    "lista": {
+     "dados": 0,
+     "pel": 0,
+     "inf": 3,
+     "ing": 5,
+     "blp": 4,
+     "bln": 2,
+     "art": 0,
+     "pes": 0,
+     "rec": 0,
+     "cmd": 5
+    }
+   },
+   {
+    "name": "Lola Simulado",
+    "club": "Club Gamma",
+    "nacion": "Gran Bretaña",
+    "bando": "Aliados",
+    "baja": false,
+    "lista": {
+     "dados": 3,
+     "pel": 5,
+     "inf": 2,
+     "ing": 0,
+     "blp": 3,
+     "bln": 3,
+     "art": 5,
+     "pes": 5,
+     "rec": 3,
+     "cmd": 3
+    }
+   },
+   {
+    "name": "Berta Simulado",
+    "club": "",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": false,
+    "lista": {
+     "dados": 2,
+     "pel": 0,
+     "inf": 3,
+     "ing": 4,
+     "blp": 4,
+     "bln": 2,
+     "art": 2,
+     "pes": 2,
+     "rec": 0,
+     "cmd": 0
+    }
+   },
+   {
+    "name": "Ivo Inventado",
+    "club": "",
+    "nacion": "Gran Bretaña",
+    "bando": "Aliados",
+    "baja": false,
+    "lista": {
+     "dados": 2,
+     "pel": 4,
+     "inf": 5,
+     "ing": 1,
+     "blp": 0,
+     "bln": 1,
+     "art": 5,
+     "pes": 4,
+     "rec": 2,
+     "cmd": 2
+    }
+   },
+   {
+    "name": "Jara Ejemplar",
+    "club": "Club Alfa",
+    "nacion": "Gran Bretaña",
+    "bando": "Aliados",
+    "baja": false,
+    "lista": {
+     "dados": 3,
+     "pel": 1,
+     "inf": 3,
+     "ing": 5,
+     "blp": 2,
+     "bln": 4,
+     "art": 1,
+     "pes": 1,
+     "rec": 3,
+     "cmd": 2
+    }
+   },
+   {
+    "name": "Fina Pruebas",
+    "club": "Club Beta",
+    "nacion": "USA",
+    "bando": "Aliados",
+    "baja": false,
+    "lista": {
+     "dados": 2,
+     "pel": 1,
+     "inf": 5,
+     "ing": 5,
+     "blp": 3,
+     "bln": 4,
+     "art": 2,
+     "pes": 3,
+     "rec": 2,
+     "cmd": 2
+    }
+   },
+   {
+    "name": "Lola Dummy",
+    "club": "Club Delta",
+    "nacion": "USA",
+    "bando": "Aliados",
+    "baja": false,
+    "lista": {
+     "dados": 2,
+     "pel": 3,
+     "inf": 1,
+     "ing": 2,
+     "blp": 2,
+     "bln": 1,
+     "art": 3,
+     "pes": 0,
+     "rec": 3,
+     "cmd": 4
+    }
+   },
+   {
+    "name": "Hilda Ejemplar",
+    "club": "Club Alfa",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": false,
+    "lista": {
+     "dados": 1,
+     "pel": 0,
+     "inf": 4,
+     "ing": 1,
+     "blp": 3,
+     "bln": 1,
+     "art": 0,
+     "pes": 0,
+     "rec": 3,
+     "cmd": 1
+    }
+   }
+  ],
+  "standings": [
+   {
+    "rank": 1,
+    "name": "Hilda Ejemplar",
+    "club": "Club Alfa",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": false,
+    "pts": 11,
+    "w": 3,
+    "d": 1,
+    "l": 1,
+    "favor": 14,
+    "contra": 18,
+    "diff": -4,
+    "sec": 1,
+    "ofi": 5,
+    "bli": 5,
+    "fub": 5,
+    "byes": 0,
+    "coef": 4.206
+   },
+   {
+    "rank": 2,
+    "name": "Lola Ejemplar",
+    "club": "Club Delta",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": false,
+    "pts": 9,
+    "w": 2,
+    "d": 2,
+    "l": 1,
+    "favor": 23,
+    "contra": 20,
+    "diff": 3,
+    "sec": 1,
+    "ofi": 6,
+    "bli": 6,
+    "fub": 8,
+    "byes": 0,
+    "coef": 2.429
+   },
+   {
+    "rank": 3,
+    "name": "Berta Simulado",
+    "club": "",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": false,
+    "pts": 9,
+    "w": 2,
+    "d": 3,
+    "l": 0,
+    "favor": 24,
+    "contra": 23,
+    "diff": 1,
+    "sec": 0,
+    "ofi": 5,
+    "bli": 4,
+    "fub": 6,
+    "byes": 0,
+    "coef": 11.25
+   },
+   {
+    "rank": 4,
+    "name": "Jara Ejemplar",
+    "club": "Club Alfa",
+    "nacion": "Gran Bretaña",
+    "bando": "Aliados",
+    "baja": false,
+    "pts": 9,
+    "w": 2,
+    "d": 2,
+    "l": 1,
+    "favor": 23,
+    "contra": 22,
+    "diff": 1,
+    "sec": 1,
+    "ofi": 3,
+    "bli": 6,
+    "fub": 6,
+    "byes": 0,
+    "coef": 6.429
+   },
+   {
+    "rank": 5,
+    "name": "Lola Simulado",
+    "club": "Club Gamma",
+    "nacion": "Gran Bretaña",
+    "bando": "Aliados",
+    "baja": false,
+    "pts": 9,
+    "w": 1,
+    "d": 3,
+    "l": 0,
+    "favor": 11,
+    "contra": 16,
+    "diff": -5,
+    "sec": 0,
+    "ofi": 5,
+    "bli": 3,
+    "fub": 4,
+    "byes": 1,
+    "coef": 1.667
+   },
+   {
+    "rank": 6,
+    "name": "Fina Pruebas",
+    "club": "Club Beta",
+    "nacion": "USA",
+    "bando": "Aliados",
+    "baja": false,
+    "pts": 7,
+    "w": 1,
+    "d": 2,
+    "l": 2,
+    "favor": 24,
+    "contra": 14,
+    "diff": 10,
+    "sec": 2,
+    "ofi": 6,
+    "bli": 3,
+    "fub": 3,
+    "byes": 0,
+    "coef": 2.5
+   },
+   {
+    "rank": 7,
+    "name": "Aldo Simulado",
+    "club": "Club Gamma",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": false,
+    "pts": 7,
+    "w": 2,
+    "d": 0,
+    "l": 3,
+    "favor": 23,
+    "contra": 22,
+    "diff": 1,
+    "sec": 1,
+    "ofi": 5,
+    "bli": 7,
+    "fub": 5,
+    "byes": 0,
+    "coef": 2.361
+   },
+   {
+    "rank": 8,
+    "name": "Lola Dummy",
+    "club": "Club Delta",
+    "nacion": "USA",
+    "bando": "Aliados",
+    "baja": false,
+    "pts": 6,
+    "w": 0,
+    "d": 2,
+    "l": 2,
+    "favor": 11,
+    "contra": 17,
+    "diff": -6,
+    "sec": 1,
+    "ofi": 5,
+    "bli": 3,
+    "fub": 5,
+    "byes": 1,
+    "coef": 0
+   },
+   {
+    "rank": 9,
+    "name": "Ivo Inventado",
+    "club": "",
+    "nacion": "Gran Bretaña",
+    "bando": "Aliados",
+    "baja": false,
+    "pts": 5,
+    "w": 0,
+    "d": 2,
+    "l": 2,
+    "favor": 12,
+    "contra": 15,
+    "diff": -3,
+    "sec": 0,
+    "ofi": 3,
+    "bli": 2,
+    "fub": 2,
+    "byes": 1,
+    "coef": 0
+   },
+   {
+    "rank": 10,
+    "name": "Ivo Falso",
+    "club": "Club Gamma",
+    "nacion": "Italia Regio Ejercito",
+    "bando": "Eje",
+    "baja": true,
+    "pts": 1,
+    "w": 0,
+    "d": 1,
+    "l": 1,
+    "favor": 8,
+    "contra": 6,
+    "diff": 2,
+    "sec": 0,
+    "ofi": 2,
+    "bli": 1,
+    "fub": 1,
+    "byes": 0,
+    "coef": 0
+   }
+  ],
+  "rounds": [
+   [
+    {
+     "a": "Lola Ejemplar",
+     "b": "Aldo Simulado",
+     "res": "A",
+     "da": 7,
+     "db": 6,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 2,
+     "ba": 0,
+     "bb": 1,
+     "fa": 1,
+     "fb": 1
+    },
+    {
+     "a": "Berta Simulado",
+     "b": "Ivo Falso",
+     "res": "E",
+     "da": 4,
+     "db": 5,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 2,
+     "ba": 0,
+     "bb": 1,
+     "fa": 2,
+     "fb": 1
+    },
+    {
+     "a": "Fina Pruebas",
+     "b": "Jara Ejemplar",
+     "res": "A",
+     "da": 6,
+     "db": 2,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 0,
+     "ba": 2,
+     "bb": 1,
+     "fa": 0,
+     "fb": 0
+    },
+    {
+     "a": "Hilda Ejemplar",
+     "b": "Ivo Inventado",
+     "res": "A",
+     "da": 4,
+     "db": 0,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 2,
+     "bb": 0,
+     "fa": 2,
+     "fb": 2
+    },
+    {
+     "a": "Lola Dummy",
+     "b": "Lola Simulado",
+     "res": "E",
+     "da": 3,
+     "db": 0,
+     "sa": true,
+     "sb": false,
+     "oa": 1,
+     "ob": 2,
+     "ba": 1,
+     "bb": 0,
+     "fa": 2,
+     "fb": 0
+    }
+   ],
+   [
+    {
+     "a": "Hilda Ejemplar",
+     "b": "Fina Pruebas",
+     "res": "A",
+     "da": 2,
+     "db": 2,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 1,
+     "bb": 0,
+     "fa": 1,
+     "fb": 1
+    },
+    {
+     "a": "Lola Ejemplar",
+     "b": "Ivo Falso",
+     "res": "A",
+     "da": 2,
+     "db": 3,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 0,
+     "ba": 2,
+     "bb": 0,
+     "fa": 2,
+     "fb": 0
+    },
+    {
+     "a": "Lola Dummy",
+     "b": "Berta Simulado",
+     "res": "B",
+     "da": 7,
+     "db": 7,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 1,
+     "bb": 1,
+     "fa": 1,
+     "fb": 2
+    },
+    {
+     "a": "Lola Simulado",
+     "b": "Ivo Inventado",
+     "res": "E",
+     "da": 1,
+     "db": 3,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 2,
+     "ba": 0,
+     "bb": 1,
+     "fa": 0,
+     "fb": 0
+    },
+    {
+     "a": "Aldo Simulado",
+     "b": "Jara Ejemplar",
+     "res": "B",
+     "da": 1,
+     "db": 5,
+     "sa": false,
+     "sb": true,
+     "oa": 2,
+     "ob": 1,
+     "ba": 2,
+     "bb": 2,
+     "fa": 0,
+     "fb": 2
+    }
+   ],
+   [
+    {
+     "a": "Hilda Ejemplar",
+     "b": "Lola Ejemplar",
+     "res": "E",
+     "da": 2,
+     "db": 7,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 0,
+     "ba": 0,
+     "bb": 2,
+     "fa": 1,
+     "fb": 2
+    },
+    {
+     "a": "Jara Ejemplar",
+     "b": "Berta Simulado",
+     "res": "E",
+     "da": 6,
+     "db": 7,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 1,
+     "bb": 2,
+     "fa": 2,
+     "fb": 1
+    },
+    {
+     "a": "Fina Pruebas",
+     "b": "Lola Dummy",
+     "res": "E",
+     "da": 6,
+     "db": 1,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 2,
+     "ba": 0,
+     "bb": 0,
+     "fa": 0,
+     "fb": 2
+    },
+    {
+     "a": "Ivo Inventado",
+     "b": "Aldo Simulado",
+     "res": "B",
+     "da": 7,
+     "db": 7,
+     "sa": false,
+     "sb": true,
+     "oa": 0,
+     "ob": 1,
+     "ba": 1,
+     "bb": 1,
+     "fa": 0,
+     "fb": 2
+    },
+    {
+     "a": "Lola Simulado",
+     "b": "__BYE__",
+     "res": "",
+     "da": "",
+     "db": "",
+     "sa": false,
+     "sb": false,
+     "oa": "",
+     "ob": "",
+     "ba": "",
+     "bb": "",
+     "fa": "",
+     "fb": ""
+    }
+   ],
+   [
+    {
+     "a": "Lola Ejemplar",
+     "b": "Jara Ejemplar",
+     "res": "B",
+     "da": 5,
+     "db": 7,
+     "sa": false,
+     "sb": false,
+     "oa": 2,
+     "ob": 0,
+     "ba": 2,
+     "bb": 1,
+     "fa": 1,
+     "fb": 0
+    },
+    {
+     "a": "Hilda Ejemplar",
+     "b": "Berta Simulado",
+     "res": "B",
+     "da": 3,
+     "db": 4,
+     "sa": true,
+     "sb": false,
+     "oa": 2,
+     "ob": 0,
+     "ba": 2,
+     "bb": 1,
+     "fa": 0,
+     "fb": 1
+    },
+    {
+     "a": "Lola Simulado",
+     "b": "Fina Pruebas",
+     "res": "A",
+     "da": 7,
+     "db": 7,
+     "sa": false,
+     "sb": true,
+     "oa": 0,
+     "ob": 0,
+     "ba": 1,
+     "bb": 1,
+     "fa": 2,
+     "fb": 1
+    },
+    {
+     "a": "Aldo Simulado",
+     "b": "Lola Dummy",
+     "res": "A",
+     "da": 4,
+     "db": 0,
+     "sa": false,
+     "sb": false,
+     "oa": 0,
+     "ob": 1,
+     "ba": 1,
+     "bb": 1,
+     "fa": 0,
+     "fb": 0
+    },
+    {
+     "a": "Ivo Inventado",
+     "b": "__BYE__",
+     "res": "",
+     "da": "",
+     "db": "",
+     "sa": false,
+     "sb": false,
+     "oa": "",
+     "ob": "",
+     "ba": "",
+     "bb": "",
+     "fa": "",
+     "fb": ""
+    }
+   ],
+   [
+    {
+     "a": "Berta Simulado",
+     "b": "Lola Ejemplar",
+     "res": "E",
+     "da": 2,
+     "db": 2,
+     "sa": false,
+     "sb": true,
+     "oa": 1,
+     "ob": 1,
+     "ba": 0,
+     "bb": 0,
+     "fa": 0,
+     "fb": 2
+    },
+    {
+     "a": "Jara Ejemplar",
+     "b": "Lola Simulado",
+     "res": "E",
+     "da": 3,
+     "db": 3,
+     "sa": false,
+     "sb": false,
+     "oa": 1,
+     "ob": 1,
+     "ba": 1,
+     "bb": 2,
+     "fa": 2,
+     "fb": 2
+    },
+    {
+     "a": "Hilda Ejemplar",
+     "b": "Aldo Simulado",
+     "res": "A",
+     "da": 3,
+     "db": 5,
+     "sa": false,
+     "sb": false,
+     "oa": 0,
+     "ob": 0,
+     "ba": 0,
+     "bb": 2,
+     "fa": 1,
+     "fb": 2
+    },
+    {
+     "a": "Fina Pruebas",
+     "b": "Ivo Inventado",
+     "res": "E",
+     "da": 3,
+     "db": 2,
+     "sa": true,
+     "sb": false,
+     "oa": 1,
+     "ob": 0,
+     "ba": 0,
+     "bb": 0,
+     "fa": 1,
+     "fb": 0
+    },
+    {
+     "a": "Lola Dummy",
+     "b": "__BYE__",
+     "res": "",
+     "da": "",
+     "db": "",
+     "sa": false,
+     "sb": false,
+     "oa": "",
+     "ob": "",
+     "ba": "",
+     "bb": "",
+     "fa": "",
+     "fb": ""
+    }
+   ]
+  ],
+  "plan": [
+   {
+    "ronda": 1,
+    "mision": "Misión sintética 3",
+    "sistema": "SIM",
+    "zona": "CUADRANTES",
+    "tipo": "POSICIONES_PREPARADAS",
+    "obj": "3 (centro)"
+   },
+   {
+    "ronda": 2,
+    "mision": "Misión sintética 1",
+    "sistema": "SIM",
+    "zona": "CUADRANTES",
+    "tipo": "ENCUENTRO_COMPROMETIDO",
+    "obj": "5 objetivos"
+   },
+   {
+    "ronda": 3,
+    "mision": "Misión sintética 4",
+    "sistema": "SIM",
+    "zona": "BORDE_LARGO",
+    "tipo": "ENCUENTRO_COMPROMETIDO",
+    "obj": "5 objetivos"
+   },
+   {
+    "ronda": 4,
+    "mision": "Misión sintética 2",
+    "sistema": "SIM",
+    "zona": "BORDE_LARGO",
+    "tipo": "POSICIONES_PREPARADAS",
+    "obj": "5 objetivos"
+   },
+   {
+    "ronda": 5,
+    "mision": "Misión sintética 5",
+    "sistema": "SIM",
+    "zona": "BORDE_CORTO",
+    "tipo": "ENCUENTRO_COMPROMETIDO",
+    "obj": "5"
+   }
+  ],
+  "awards": {
+   "cats": [
+    {
+     "key": "ofic",
+     "label": "Más oficiales enemigos muertos",
+     "max": 6,
+     "names": [
+      "Lola Ejemplar"
+     ]
+    },
+    {
+     "key": "blind",
+     "label": "Más blindados destruidos",
+     "max": 7,
+     "names": [
+      "Aldo Simulado"
+     ]
+    },
+    {
+     "key": "fubar",
+     "label": "Premio FUBAR (más malas tiradas)",
+     "max": 8,
+     "names": [
+      "Lola Ejemplar"
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "key": "aliados",
+     "label": "Mejor jugador de los Aliados",
+     "names": [
+      "Jara Ejemplar"
+     ]
+    },
+    {
+     "key": "eje",
+     "label": "Mejor jugador del Eje",
+     "names": [
+      "Hilda Ejemplar"
+     ]
+    },
+    {
+     "key": "club",
+     "label": "Mejor jugador del club Club Alfa",
+     "names": [
+      "Hilda Ejemplar"
+     ]
+    },
+    {
+     "key": "cuchara",
+     "label": "Cuchara de madera",
+     "names": [
+      "Ivo Inventado"
+     ]
+    }
+   ],
+   "votes": [
+    {
+     "key": "depor",
+     "label": "Premio a la deportividad",
+     "max": 6.11,
+     "names": [
+      "Ivo Inventado"
+     ]
+    },
+    {
+     "key": "pintura",
+     "label": "Premio de pintura",
+     "max": 7.67,
+     "names": [
+      "Berta Simulado"
+     ]
+    }
+   ]
+  }
+ },
+ "histStats": {
+  "torneos": 1,
+  "participaciones": 10,
+  "jugadores": 10,
+  "partidas": 22,
+  "bando": {
+   "Aliados": 2,
+   "Eje": 5,
+   "empates": 1,
+   "espejo": 14
+  },
+  "armies": [
+   {
+    "nombre": "Italia Regio Ejercito",
+    "flag": "it",
+    "bando": "Eje",
+    "n": 5,
+    "w": 9,
+    "d": 7,
+    "l": 6,
+    "pct": 0.4090909090909091
+   },
+   {
+    "nombre": "Gran Bretaña",
+    "flag": "gb",
+    "bando": "Aliados",
+    "n": 3,
+    "w": 3,
+    "d": 7,
+    "l": 3,
+    "pct": 0.23076923076923078
+   },
+   {
+    "nombre": "USA",
+    "flag": "us",
+    "bando": "Aliados",
+    "n": 2,
+    "w": 1,
+    "d": 4,
+    "l": 4,
+    "pct": 0.1111111111111111
+   }
+  ],
+  "missions": [
+   {
+    "name": "Misión sintética 1",
+    "n": 1
+   },
+   {
+    "name": "Misión sintética 2",
+    "n": 1
+   },
+   {
+    "name": "Misión sintética 3",
+    "n": 1
+   },
+   {
+    "name": "Misión sintética 4",
+    "n": 1
+   },
+   {
+    "name": "Misión sintética 5",
+    "n": 1
+   }
+  ],
+  "players": [
+   {
+    "name": "Hilda Ejemplar",
+    "torneos": 1,
+    "w": 3,
+    "d": 1,
+    "l": 1,
+    "pts": 11,
+    "titulos": 1,
+    "podios": 1,
+    "mejor": 1,
+    "premios": {
+     "eje": 1,
+     "club": 1
+    },
+    "ejercitos": {
+     "Italia Regio Ejercito": 1
+    },
+    "pct": 0.6,
+    "ejercito": "Italia Regio Ejercito"
+   },
+   {
+    "name": "Berta Simulado",
+    "torneos": 1,
+    "w": 2,
+    "d": 3,
+    "l": 0,
+    "pts": 9,
+    "titulos": 0,
+    "podios": 1,
+    "mejor": 3,
+    "premios": {
+     "pintura": 1
+    },
+    "ejercitos": {
+     "Italia Regio Ejercito": 1
+    },
+    "pct": 0.4,
+    "ejercito": "Italia Regio Ejercito"
+   },
+   {
+    "name": "Lola Ejemplar",
+    "torneos": 1,
+    "w": 2,
+    "d": 2,
+    "l": 1,
+    "pts": 9,
+    "titulos": 0,
+    "podios": 1,
+    "mejor": 2,
+    "premios": {
+     "ofic": 1,
+     "fubar": 1
+    },
+    "ejercitos": {
+     "Italia Regio Ejercito": 1
+    },
+    "pct": 0.4,
+    "ejercito": "Italia Regio Ejercito"
+   },
+   {
+    "name": "Jara Ejemplar",
+    "torneos": 1,
+    "w": 2,
+    "d": 2,
+    "l": 1,
+    "pts": 9,
+    "titulos": 0,
+    "podios": 0,
+    "mejor": 4,
+    "premios": {
+     "aliados": 1
+    },
+    "ejercitos": {
+     "Gran Bretaña": 1
+    },
+    "pct": 0.4,
+    "ejercito": "Gran Bretaña"
+   },
+   {
+    "name": "Lola Simulado",
+    "torneos": 1,
+    "w": 1,
+    "d": 3,
+    "l": 0,
+    "pts": 9,
+    "titulos": 0,
+    "podios": 0,
+    "mejor": 5,
+    "premios": {},
+    "ejercitos": {
+     "Gran Bretaña": 1
+    },
+    "pct": 0.25,
+    "ejercito": "Gran Bretaña"
+   },
+   {
+    "name": "Aldo Simulado",
+    "torneos": 1,
+    "w": 2,
+    "d": 0,
+    "l": 3,
+    "pts": 7,
+    "titulos": 0,
+    "podios": 0,
+    "mejor": 7,
+    "premios": {
+     "blind": 1
+    },
+    "ejercitos": {
+     "Italia Regio Ejercito": 1
+    },
+    "pct": 0.4,
+    "ejercito": "Italia Regio Ejercito"
+   },
+   {
+    "name": "Fina Pruebas",
+    "torneos": 1,
+    "w": 1,
+    "d": 2,
+    "l": 2,
+    "pts": 7,
+    "titulos": 0,
+    "podios": 0,
+    "mejor": 6,
+    "premios": {},
+    "ejercitos": {
+     "USA": 1
+    },
+    "pct": 0.2,
+    "ejercito": "USA"
+   },
+   {
+    "name": "Lola Dummy",
+    "torneos": 1,
+    "w": 0,
+    "d": 2,
+    "l": 2,
+    "pts": 6,
+    "titulos": 0,
+    "podios": 0,
+    "mejor": 8,
+    "premios": {},
+    "ejercitos": {
+     "USA": 1
+    },
+    "pct": 0,
+    "ejercito": "USA"
+   },
+   {
+    "name": "Ivo Inventado",
+    "torneos": 1,
+    "w": 0,
+    "d": 2,
+    "l": 2,
+    "pts": 5,
+    "titulos": 0,
+    "podios": 0,
+    "mejor": 9,
+    "premios": {
+     "cuchara": 1,
+     "depor": 1
+    },
+    "ejercitos": {
+     "Gran Bretaña": 1
+    },
+    "pct": 0,
+    "ejercito": "Gran Bretaña"
+   },
+   {
+    "name": "Ivo Falso",
+    "torneos": 1,
+    "w": 0,
+    "d": 1,
+    "l": 1,
+    "pts": 1,
+    "titulos": 0,
+    "podios": 0,
+    "mejor": 10,
+    "premios": {},
+    "ejercitos": {
+     "Italia Regio Ejercito": 1
+    },
+    "pct": 0,
+    "ejercito": "Italia Regio Ejercito"
+   }
+  ],
+  "last": {
+   "id": "golden-10-5-303",
+   "name": "Simulación 10j/5r/s303",
+   "date": "2026-01-01",
+   "year": "2026",
+   "organizer": "",
+   "system": "SIM",
+   "savedAt": "2026-06-15T12:00:00.000Z",
+   "poster": "",
+   "players": [
+    {
+     "name": "Lola Ejemplar",
+     "club": "Club Delta",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": false,
+     "lista": {
+      "dados": 3,
+      "pel": 2,
+      "inf": 2,
+      "ing": 1,
+      "blp": 5,
+      "bln": 2,
+      "art": 1,
+      "pes": 5,
+      "rec": 0,
+      "cmd": 4
+     }
+    },
+    {
+     "name": "Aldo Simulado",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": false,
+     "lista": {
+      "dados": 5,
+      "pel": 1,
+      "inf": 4,
+      "ing": 1,
+      "blp": 0,
+      "bln": 2,
+      "art": 3,
+      "pes": 2,
+      "rec": 5,
+      "cmd": 4
+     }
+    },
+    {
+     "name": "Ivo Falso",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": true,
+     "lista": {
+      "dados": 0,
+      "pel": 0,
+      "inf": 3,
+      "ing": 5,
+      "blp": 4,
+      "bln": 2,
+      "art": 0,
+      "pes": 0,
+      "rec": 0,
+      "cmd": 5
+     }
+    },
+    {
+     "name": "Lola Simulado",
+     "club": "Club Gamma",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "baja": false,
+     "lista": {
+      "dados": 3,
+      "pel": 5,
+      "inf": 2,
+      "ing": 0,
+      "blp": 3,
+      "bln": 3,
+      "art": 5,
+      "pes": 5,
+      "rec": 3,
+      "cmd": 3
+     }
+    },
+    {
+     "name": "Berta Simulado",
+     "club": "",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": false,
+     "lista": {
+      "dados": 2,
+      "pel": 0,
+      "inf": 3,
+      "ing": 4,
+      "blp": 4,
+      "bln": 2,
+      "art": 2,
+      "pes": 2,
+      "rec": 0,
+      "cmd": 0
+     }
+    },
+    {
+     "name": "Ivo Inventado",
+     "club": "",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "baja": false,
+     "lista": {
+      "dados": 2,
+      "pel": 4,
+      "inf": 5,
+      "ing": 1,
+      "blp": 0,
+      "bln": 1,
+      "art": 5,
+      "pes": 4,
+      "rec": 2,
+      "cmd": 2
+     }
+    },
+    {
+     "name": "Jara Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "baja": false,
+     "lista": {
+      "dados": 3,
+      "pel": 1,
+      "inf": 3,
+      "ing": 5,
+      "blp": 2,
+      "bln": 4,
+      "art": 1,
+      "pes": 1,
+      "rec": 3,
+      "cmd": 2
+     }
+    },
+    {
+     "name": "Fina Pruebas",
+     "club": "Club Beta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "baja": false,
+     "lista": {
+      "dados": 2,
+      "pel": 1,
+      "inf": 5,
+      "ing": 5,
+      "blp": 3,
+      "bln": 4,
+      "art": 2,
+      "pes": 3,
+      "rec": 2,
+      "cmd": 2
+     }
+    },
+    {
+     "name": "Lola Dummy",
+     "club": "Club Delta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "baja": false,
+     "lista": {
+      "dados": 2,
+      "pel": 3,
+      "inf": 1,
+      "ing": 2,
+      "blp": 2,
+      "bln": 1,
+      "art": 3,
+      "pes": 0,
+      "rec": 3,
+      "cmd": 4
+     }
+    },
+    {
+     "name": "Hilda Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": false,
+     "lista": {
+      "dados": 1,
+      "pel": 0,
+      "inf": 4,
+      "ing": 1,
+      "blp": 3,
+      "bln": 1,
+      "art": 0,
+      "pes": 0,
+      "rec": 3,
+      "cmd": 1
+     }
+    }
+   ],
+   "standings": [
+    {
+     "rank": 1,
+     "name": "Hilda Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": false,
+     "pts": 11,
+     "w": 3,
+     "d": 1,
+     "l": 1,
+     "favor": 14,
+     "contra": 18,
+     "diff": -4,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 5,
+     "fub": 5,
+     "byes": 0,
+     "coef": 4.206
+    },
+    {
+     "rank": 2,
+     "name": "Lola Ejemplar",
+     "club": "Club Delta",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 2,
+     "l": 1,
+     "favor": 23,
+     "contra": 20,
+     "diff": 3,
+     "sec": 1,
+     "ofi": 6,
+     "bli": 6,
+     "fub": 8,
+     "byes": 0,
+     "coef": 2.429
+    },
+    {
+     "rank": 3,
+     "name": "Berta Simulado",
+     "club": "",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 3,
+     "l": 0,
+     "favor": 24,
+     "contra": 23,
+     "diff": 1,
+     "sec": 0,
+     "ofi": 5,
+     "bli": 4,
+     "fub": 6,
+     "byes": 0,
+     "coef": 11.25
+    },
+    {
+     "rank": 4,
+     "name": "Jara Ejemplar",
+     "club": "Club Alfa",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "baja": false,
+     "pts": 9,
+     "w": 2,
+     "d": 2,
+     "l": 1,
+     "favor": 23,
+     "contra": 22,
+     "diff": 1,
+     "sec": 1,
+     "ofi": 3,
+     "bli": 6,
+     "fub": 6,
+     "byes": 0,
+     "coef": 6.429
+    },
+    {
+     "rank": 5,
+     "name": "Lola Simulado",
+     "club": "Club Gamma",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "baja": false,
+     "pts": 9,
+     "w": 1,
+     "d": 3,
+     "l": 0,
+     "favor": 11,
+     "contra": 16,
+     "diff": -5,
+     "sec": 0,
+     "ofi": 5,
+     "bli": 3,
+     "fub": 4,
+     "byes": 1,
+     "coef": 1.667
+    },
+    {
+     "rank": 6,
+     "name": "Fina Pruebas",
+     "club": "Club Beta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "baja": false,
+     "pts": 7,
+     "w": 1,
+     "d": 2,
+     "l": 2,
+     "favor": 24,
+     "contra": 14,
+     "diff": 10,
+     "sec": 2,
+     "ofi": 6,
+     "bli": 3,
+     "fub": 3,
+     "byes": 0,
+     "coef": 2.5
+    },
+    {
+     "rank": 7,
+     "name": "Aldo Simulado",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": false,
+     "pts": 7,
+     "w": 2,
+     "d": 0,
+     "l": 3,
+     "favor": 23,
+     "contra": 22,
+     "diff": 1,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 7,
+     "fub": 5,
+     "byes": 0,
+     "coef": 2.361
+    },
+    {
+     "rank": 8,
+     "name": "Lola Dummy",
+     "club": "Club Delta",
+     "nacion": "USA",
+     "bando": "Aliados",
+     "baja": false,
+     "pts": 6,
+     "w": 0,
+     "d": 2,
+     "l": 2,
+     "favor": 11,
+     "contra": 17,
+     "diff": -6,
+     "sec": 1,
+     "ofi": 5,
+     "bli": 3,
+     "fub": 5,
+     "byes": 1,
+     "coef": 0
+    },
+    {
+     "rank": 9,
+     "name": "Ivo Inventado",
+     "club": "",
+     "nacion": "Gran Bretaña",
+     "bando": "Aliados",
+     "baja": false,
+     "pts": 5,
+     "w": 0,
+     "d": 2,
+     "l": 2,
+     "favor": 12,
+     "contra": 15,
+     "diff": -3,
+     "sec": 0,
+     "ofi": 3,
+     "bli": 2,
+     "fub": 2,
+     "byes": 1,
+     "coef": 0
+    },
+    {
+     "rank": 10,
+     "name": "Ivo Falso",
+     "club": "Club Gamma",
+     "nacion": "Italia Regio Ejercito",
+     "bando": "Eje",
+     "baja": true,
+     "pts": 1,
+     "w": 0,
+     "d": 1,
+     "l": 1,
+     "favor": 8,
+     "contra": 6,
+     "diff": 2,
+     "sec": 0,
+     "ofi": 2,
+     "bli": 1,
+     "fub": 1,
+     "byes": 0,
+     "coef": 0
+    }
+   ],
+   "rounds": [
+    [
+     {
+      "a": "Lola Ejemplar",
+      "b": "Aldo Simulado",
+      "res": "A",
+      "da": 7,
+      "db": 6,
+      "sa": false,
+      "sb": false,
+      "oa": 2,
+      "ob": 2,
+      "ba": 0,
+      "bb": 1,
+      "fa": 1,
+      "fb": 1
+     },
+     {
+      "a": "Berta Simulado",
+      "b": "Ivo Falso",
+      "res": "E",
+      "da": 4,
+      "db": 5,
+      "sa": false,
+      "sb": false,
+      "oa": 2,
+      "ob": 2,
+      "ba": 0,
+      "bb": 1,
+      "fa": 2,
+      "fb": 1
+     },
+     {
+      "a": "Fina Pruebas",
+      "b": "Jara Ejemplar",
+      "res": "A",
+      "da": 6,
+      "db": 2,
+      "sa": false,
+      "sb": false,
+      "oa": 2,
+      "ob": 0,
+      "ba": 2,
+      "bb": 1,
+      "fa": 0,
+      "fb": 0
+     },
+     {
+      "a": "Hilda Ejemplar",
+      "b": "Ivo Inventado",
+      "res": "A",
+      "da": 4,
+      "db": 0,
+      "sa": false,
+      "sb": false,
+      "oa": 1,
+      "ob": 1,
+      "ba": 2,
+      "bb": 0,
+      "fa": 2,
+      "fb": 2
+     },
+     {
+      "a": "Lola Dummy",
+      "b": "Lola Simulado",
+      "res": "E",
+      "da": 3,
+      "db": 0,
+      "sa": true,
+      "sb": false,
+      "oa": 1,
+      "ob": 2,
+      "ba": 1,
+      "bb": 0,
+      "fa": 2,
+      "fb": 0
+     }
+    ],
+    [
+     {
+      "a": "Hilda Ejemplar",
+      "b": "Fina Pruebas",
+      "res": "A",
+      "da": 2,
+      "db": 2,
+      "sa": false,
+      "sb": false,
+      "oa": 1,
+      "ob": 1,
+      "ba": 1,
+      "bb": 0,
+      "fa": 1,
+      "fb": 1
+     },
+     {
+      "a": "Lola Ejemplar",
+      "b": "Ivo Falso",
+      "res": "A",
+      "da": 2,
+      "db": 3,
+      "sa": false,
+      "sb": false,
+      "oa": 1,
+      "ob": 0,
+      "ba": 2,
+      "bb": 0,
+      "fa": 2,
+      "fb": 0
+     },
+     {
+      "a": "Lola Dummy",
+      "b": "Berta Simulado",
+      "res": "B",
+      "da": 7,
+      "db": 7,
+      "sa": false,
+      "sb": false,
+      "oa": 1,
+      "ob": 1,
+      "ba": 1,
+      "bb": 1,
+      "fa": 1,
+      "fb": 2
+     },
+     {
+      "a": "Lola Simulado",
+      "b": "Ivo Inventado",
+      "res": "E",
+      "da": 1,
+      "db": 3,
+      "sa": false,
+      "sb": false,
+      "oa": 2,
+      "ob": 2,
+      "ba": 0,
+      "bb": 1,
+      "fa": 0,
+      "fb": 0
+     },
+     {
+      "a": "Aldo Simulado",
+      "b": "Jara Ejemplar",
+      "res": "B",
+      "da": 1,
+      "db": 5,
+      "sa": false,
+      "sb": true,
+      "oa": 2,
+      "ob": 1,
+      "ba": 2,
+      "bb": 2,
+      "fa": 0,
+      "fb": 2
+     }
+    ],
+    [
+     {
+      "a": "Hilda Ejemplar",
+      "b": "Lola Ejemplar",
+      "res": "E",
+      "da": 2,
+      "db": 7,
+      "sa": false,
+      "sb": false,
+      "oa": 1,
+      "ob": 0,
+      "ba": 0,
+      "bb": 2,
+      "fa": 1,
+      "fb": 2
+     },
+     {
+      "a": "Jara Ejemplar",
+      "b": "Berta Simulado",
+      "res": "E",
+      "da": 6,
+      "db": 7,
+      "sa": false,
+      "sb": false,
+      "oa": 1,
+      "ob": 1,
+      "ba": 1,
+      "bb": 2,
+      "fa": 2,
+      "fb": 1
+     },
+     {
+      "a": "Fina Pruebas",
+      "b": "Lola Dummy",
+      "res": "E",
+      "da": 6,
+      "db": 1,
+      "sa": false,
+      "sb": false,
+      "oa": 2,
+      "ob": 2,
+      "ba": 0,
+      "bb": 0,
+      "fa": 0,
+      "fb": 2
+     },
+     {
+      "a": "Ivo Inventado",
+      "b": "Aldo Simulado",
+      "res": "B",
+      "da": 7,
+      "db": 7,
+      "sa": false,
+      "sb": true,
+      "oa": 0,
+      "ob": 1,
+      "ba": 1,
+      "bb": 1,
+      "fa": 0,
+      "fb": 2
+     },
+     {
+      "a": "Lola Simulado",
+      "b": "__BYE__",
+      "res": "",
+      "da": "",
+      "db": "",
+      "sa": false,
+      "sb": false,
+      "oa": "",
+      "ob": "",
+      "ba": "",
+      "bb": "",
+      "fa": "",
+      "fb": ""
+     }
+    ],
+    [
+     {
+      "a": "Lola Ejemplar",
+      "b": "Jara Ejemplar",
+      "res": "B",
+      "da": 5,
+      "db": 7,
+      "sa": false,
+      "sb": false,
+      "oa": 2,
+      "ob": 0,
+      "ba": 2,
+      "bb": 1,
+      "fa": 1,
+      "fb": 0
+     },
+     {
+      "a": "Hilda Ejemplar",
+      "b": "Berta Simulado",
+      "res": "B",
+      "da": 3,
+      "db": 4,
+      "sa": true,
+      "sb": false,
+      "oa": 2,
+      "ob": 0,
+      "ba": 2,
+      "bb": 1,
+      "fa": 0,
+      "fb": 1
+     },
+     {
+      "a": "Lola Simulado",
+      "b": "Fina Pruebas",
+      "res": "A",
+      "da": 7,
+      "db": 7,
+      "sa": false,
+      "sb": true,
+      "oa": 0,
+      "ob": 0,
+      "ba": 1,
+      "bb": 1,
+      "fa": 2,
+      "fb": 1
+     },
+     {
+      "a": "Aldo Simulado",
+      "b": "Lola Dummy",
+      "res": "A",
+      "da": 4,
+      "db": 0,
+      "sa": false,
+      "sb": false,
+      "oa": 0,
+      "ob": 1,
+      "ba": 1,
+      "bb": 1,
+      "fa": 0,
+      "fb": 0
+     },
+     {
+      "a": "Ivo Inventado",
+      "b": "__BYE__",
+      "res": "",
+      "da": "",
+      "db": "",
+      "sa": false,
+      "sb": false,
+      "oa": "",
+      "ob": "",
+      "ba": "",
+      "bb": "",
+      "fa": "",
+      "fb": ""
+     }
+    ],
+    [
+     {
+      "a": "Berta Simulado",
+      "b": "Lola Ejemplar",
+      "res": "E",
+      "da": 2,
+      "db": 2,
+      "sa": false,
+      "sb": true,
+      "oa": 1,
+      "ob": 1,
+      "ba": 0,
+      "bb": 0,
+      "fa": 0,
+      "fb": 2
+     },
+     {
+      "a": "Jara Ejemplar",
+      "b": "Lola Simulado",
+      "res": "E",
+      "da": 3,
+      "db": 3,
+      "sa": false,
+      "sb": false,
+      "oa": 1,
+      "ob": 1,
+      "ba": 1,
+      "bb": 2,
+      "fa": 2,
+      "fb": 2
+     },
+     {
+      "a": "Hilda Ejemplar",
+      "b": "Aldo Simulado",
+      "res": "A",
+      "da": 3,
+      "db": 5,
+      "sa": false,
+      "sb": false,
+      "oa": 0,
+      "ob": 0,
+      "ba": 0,
+      "bb": 2,
+      "fa": 1,
+      "fb": 2
+     },
+     {
+      "a": "Fina Pruebas",
+      "b": "Ivo Inventado",
+      "res": "E",
+      "da": 3,
+      "db": 2,
+      "sa": true,
+      "sb": false,
+      "oa": 1,
+      "ob": 0,
+      "ba": 0,
+      "bb": 0,
+      "fa": 1,
+      "fb": 0
+     },
+     {
+      "a": "Lola Dummy",
+      "b": "__BYE__",
+      "res": "",
+      "da": "",
+      "db": "",
+      "sa": false,
+      "sb": false,
+      "oa": "",
+      "ob": "",
+      "ba": "",
+      "bb": "",
+      "fa": "",
+      "fb": ""
+     }
+    ]
+   ],
+   "plan": [
+    {
+     "ronda": 1,
+     "mision": "Misión sintética 3",
+     "sistema": "SIM",
+     "zona": "CUADRANTES",
+     "tipo": "POSICIONES_PREPARADAS",
+     "obj": "3 (centro)"
+    },
+    {
+     "ronda": 2,
+     "mision": "Misión sintética 1",
+     "sistema": "SIM",
+     "zona": "CUADRANTES",
+     "tipo": "ENCUENTRO_COMPROMETIDO",
+     "obj": "5 objetivos"
+    },
+    {
+     "ronda": 3,
+     "mision": "Misión sintética 4",
+     "sistema": "SIM",
+     "zona": "BORDE_LARGO",
+     "tipo": "ENCUENTRO_COMPROMETIDO",
+     "obj": "5 objetivos"
+    },
+    {
+     "ronda": 4,
+     "mision": "Misión sintética 2",
+     "sistema": "SIM",
+     "zona": "BORDE_LARGO",
+     "tipo": "POSICIONES_PREPARADAS",
+     "obj": "5 objetivos"
+    },
+    {
+     "ronda": 5,
+     "mision": "Misión sintética 5",
+     "sistema": "SIM",
+     "zona": "BORDE_CORTO",
+     "tipo": "ENCUENTRO_COMPROMETIDO",
+     "obj": "5"
+    }
+   ],
+   "awards": {
+    "cats": [
+     {
+      "key": "ofic",
+      "label": "Más oficiales enemigos muertos",
+      "max": 6,
+      "names": [
+       "Lola Ejemplar"
+      ]
+     },
+     {
+      "key": "blind",
+      "label": "Más blindados destruidos",
+      "max": 7,
+      "names": [
+       "Aldo Simulado"
+      ]
+     },
+     {
+      "key": "fubar",
+      "label": "Premio FUBAR (más malas tiradas)",
+      "max": 8,
+      "names": [
+       "Lola Ejemplar"
+      ]
+     }
+    ],
+    "extras": [
+     {
+      "key": "aliados",
+      "label": "Mejor jugador de los Aliados",
+      "names": [
+       "Jara Ejemplar"
+      ]
+     },
+     {
+      "key": "eje",
+      "label": "Mejor jugador del Eje",
+      "names": [
+       "Hilda Ejemplar"
+      ]
+     },
+     {
+      "key": "club",
+      "label": "Mejor jugador del club Club Alfa",
+      "names": [
+       "Hilda Ejemplar"
+      ]
+     },
+     {
+      "key": "cuchara",
+      "label": "Cuchara de madera",
+      "names": [
+       "Ivo Inventado"
+      ]
+     }
+    ],
+    "votes": [
+     {
+      "key": "depor",
+      "label": "Premio a la deportividad",
+      "max": 6.11,
+      "names": [
+       "Ivo Inventado"
+      ]
+     },
+     {
+      "key": "pintura",
+      "label": "Premio de pintura",
+      "max": 7.67,
+      "names": [
+       "Berta Simulado"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

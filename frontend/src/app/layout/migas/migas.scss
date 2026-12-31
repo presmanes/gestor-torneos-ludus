@@ -1,0 +1,8 @@
+:host { display: block; margin-bottom: 1rem; }
+ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font: var(--mat-sys-body-small); }
+li { color: var(--mat-sys-on-surface-variant); }
+li[aria-current='page'] { color: var(--mat-sys-on-surface); font-weight: 600; }
+li + li::before { content: '›' / ''; margin-inline: 0.5rem; color: var(--mat-sys-outline); }
+a { color: var(--mat-sys-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: 2px; }

@@ -1,0 +1,20 @@
+.tabla-scroll { overflow-x: auto; }
+table { width: 100%; background: transparent; }
+.num { text-align: right; }
+
+th.mat-mdc-header-cell {
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  font-weight: 600;
+}
+tr.mat-mdc-row:nth-child(even) td { background: var(--mat-sys-surface-container-low); }
+
+.res {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  font: var(--mat-sys-label-medium);
+}
+.res-victoria { background: var(--app-res-victoria-fondo); color: var(--app-res-victoria-texto); }
+.res-empate { background: var(--app-res-empate-fondo); color: var(--app-res-empate-texto); }
+.res-pendiente, .res-descanso { color: var(--app-res-neutro-texto); font-style: italic; padding-inline: 0; }

@@ -1,0 +1,20 @@
+{
+  "name": "@gestor-torneos/engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor de torneos: tests de caracterización contra el prototipo 9",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "golden:update": "node tools/generate-golden.mjs",
+    "test:ts": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,42 @@
+:host { display: flex; flex-direction: column; height: 100%; }
+
+mat-sidenav-container { flex: 1 1 auto; min-height: 0; background: transparent; }
+mat-sidenav {
+  width: 16rem;
+  background: var(--mat-sys-surface-container-low);
+  border-right: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 0;
+}
+
+main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+main:focus { outline: none; }
+
+footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1rem;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+footer p { margin: 0; }
+
+// Enlace de accesibilidad: solo visible al recibir el foco con el teclado.
+.saltar {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 1000;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+}
+.saltar:focus { top: 0.5rem; }

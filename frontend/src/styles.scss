@@ -1,0 +1,86 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  // Claro u oscuro según el dispositivo; el servicio Tema lo sustituye si el usuario elige.
+  color-scheme: light dark;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        tertiary: mat.$yellow-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+
+  // Verde militar: la paleta base de Material es muy saturada, así que se atenúan los colores del sistema.
+  // Cada valor es light-dark(claro, oscuro). Sin logos ni colores de marca (licencias sin verificar).
+  @include mat.theme-overrides(
+    (
+      primary: light-dark(#4b5a2a, #b2c68a),
+      on-primary: light-dark(#ffffff, #223000),
+      primary-container: light-dark(#d4e3ae, #384618),
+      on-primary-container: light-dark(#141d00, #d4e3ae),
+      secondary: light-dark(#6b5e3c, #d6c58f),
+      on-secondary: light-dark(#ffffff, #3a2f08),
+      secondary-container: light-dark(#f0e2b8, #52461d),
+      on-secondary-container: light-dark(#231a00, #f0e2b8),
+      surface: light-dark(#f6f5ec, #13140d),
+      on-surface: light-dark(#1b1c15, #e4e3d5),
+      on-surface-variant: light-dark(#46483a, #c6c8b4),
+      surface-container-low: light-dark(#f0efe4, #1b1c14),
+      surface-container: light-dark(#eae9dc, #1f2016),
+      surface-container-high: light-dark(#e4e3d5, #2a2b20),
+      outline: light-dark(#76786a, #909280),
+      outline-variant: light-dark(#c6c8b4, #46483a),
+    )
+  );
+
+  // Colores de la aplicación (siempre acompañados de texto; nunca la única señal).
+  --app-bando-aliados-fondo: light-dark(#dbe8f4, #1c3550);
+  --app-bando-aliados-texto: light-dark(#1f4e79, #a8c8e8);
+  --app-bando-eje-fondo: light-dark(#f4ddd6, #4a2218);
+  --app-bando-eje-texto: light-dark(#7a2e1d, #f0b8a8);
+  --app-podio-1: light-dark(#f3e6a8, #4d4318);
+  --app-podio-2: light-dark(#e3e5e8, #3c3f43);
+  --app-podio-3: light-dark(#ecd2b6, #4a3320);
+  --app-res-victoria-fondo: light-dark(#d6ecd0, #1f4a1b);
+  --app-res-victoria-texto: light-dark(#1c4a16, #b8e6ae);
+  --app-res-empate-fondo: light-dark(#f6e8bf, #55461a);
+  --app-res-empate-texto: light-dark(#5a4500, #f2dc94);
+  --app-res-neutro-texto: var(--mat-sys-on-surface-variant);
+}
+
+body {
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+/* You can add global styles to this file, and also import other style files */
+
+/* Texto solo para lectores de pantalla (títulos de tabla, etc.). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

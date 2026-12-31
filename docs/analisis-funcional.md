@@ -262,6 +262,8 @@ Preferencias → Inscribir jugadores (≥ 2) → Ejércitos y listas → Sortear
 | H13 | **Sin autenticación ni roles**: cualquiera con el fichero edita todo. | Decidir modelo de usuarios (§10). |
 | H14 | **Resultados parciales cuentan**: dados, secundario y estadísticas suman antes de elegir resultado (§4.2). | Decidir si es intencionado. |
 | H15 | **Ayuda y reglas incrustadas en JS** (23 FAQ, textos de premios). | Contenido editable/versionado. |
+| H16 | **`importPlayers` confunde «blindados» con «dados»** (L2740): la regex `/dados/` también coincide con «bli**ndados**». Si «Número de blindados» aparece en el CSV antes que «Dados de órdenes», `dados` toma la columna de blindados y la otra se pierde. Fijado por el test `QUIRK` de `packages/engine/test/import.test.mjs`. [V] | **Decidido (31/12/2026): corregir al portar** (p. ej. `/\bdados\b/`); el test `QUIRK` del prototipo se conserva y el caso corregido va aparte. |
+| H17 | **`matchNation` devuelve miembros heredados de `Object`** (L2441): los alias se buscan con `NATION_ALIASES[k]` en un objeto normal, así que una nación escrita como «constructor» o «__proto__» devuelve una función/objeto en vez de `''`; en `importPlayers` acabaría en `p.nacion`. [V] (probado) | **Decidido (31/12/2026): corregir en el port** (solo propiedades propias). Test: `test-ts/divergences.test.ts`. |
 
 ## 9. Licencias y terceros (a verificar; sin licencia verificada no se copia)
 
@@ -270,7 +272,7 @@ Preferencias → Inscribir jugadores (≥ 2) → Ejércitos y listas → Sortear
 | `qrcode-generator` (Kazuhiko Arase) | Cabecera declara MIT (L145–L146) | [V] MIT; conservar el aviso |
 | Banderas SVG | 24 de 28 llevan `id="flag-icons-xx"` → probablemente el proyecto *flag-icons* (MIT) | [S] confirmar; `es`, `esr`, `par` y `su` no llevan ese id: origen desconocido |
 | Fuentes `DipRye`, `DipLora` | Renombradas; probablemente Rye y Lora (SIL OFL) | [S] confirmar licencia y si se pueden redistribuir/renombrar |
-| Imágenes de diplomas (10 JPEG) y logo de LUDUS | Sin información de autoría | [S] autoría y derechos: preguntar al club |
+| Imágenes de diplomas (10 JPEG) y logo de LUDUS | Sin información de autoría | **Logo:** el usuario confirma (31/12/2026) que el club tiene derechos y autoriza usarlo en la web; extraído del prototipo (`LOGO_DEF`, L3243) a `frontend/public/logo-ludus.png`. **Diplomas:** [S] autoría y derechos: preguntar al club |
 | Packs de misiones `SPAIN` y `HISPANIA` | El fichero no indica autor ni licencia | [S] preguntar origen y permiso de uso/publicación |
 | Marcas (Bolt Action, nombres de facciones) | Marca de terceros | [S] revisar uso público |
 
@@ -287,7 +289,7 @@ Preferencias → Inscribir jugadores (≥ 2) → Ejércitos y listas → Sortear
 | 6 | Otros juegos | **No**, solo Bolt Action. | Naciones, bandos y estadísticas pueden seguir específicos de Bolt Action. |
 | 7 | Idiomas | **Solo español.** | `nombre_en` de las misiones es opcional/informativo. |
 
-**Pendiente de la decisión 2** (para el Paso 2): el prototipo usa la posición de la 1.ª pasada (pts, dif, nombre) para calcular T; el Excel calcula T con su propia posición (columnas `R1..R15`, fórmulas con `#REF!` en rondas altas). Hay que leer la fórmula completa del Excel, resolver los `#REF!` y escribir casos de prueba con ejemplos numéricos. Tampoco está decidido si «abandono = derrota (0 pts)» se mantiene (el Excel lo tiene; el prototipo no).
+**Pendiente de la decisión 2** (para el Paso 2): el prototipo usa la posición de la 1.ª pasada (pts, dif, nombre) para calcular T; el Excel calcula T con su propia posición (columnas `R1..R15`, fórmulas con `#REF!` en rondas altas). Hay que leer la fórmula completa del Excel, resolver los `#REF!` y escribir casos de prueba con ejemplos numéricos. **Estado (31/12/2026): abierta por decisión del usuario**; requiere acceso al `.ods`. «Abandono = derrota (0 pts)» queda decidido (ver 3.ª tanda).
 
 **Decididas (2.ª tanda, 30/12/2026)**
 | Tema | Decisión | Consecuencia |
@@ -300,9 +302,15 @@ Preferencias → Inscribir jugadores (≥ 2) → Ejércitos y listas → Sortear
 | Formato del CSV de jugadores | **Se mantiene el actual**: cabeceras tipo formulario (nombre, nación/ejército, club, dados, pelotones, infantería, ingenieros, blindados, artillería, armas pesadas, reconocimiento, comandantes), detectadas por regex (`importPlayers`, L2740). | El importador se porta con su lógica de detección de columnas. |
 | Jugador que ya existe | **Se rechaza** (no se actualiza como hoy). | Cambia el comportamiento actual (actualizaba). Hay que definir qué es «ya existe» (hoy: mismo nombre sin distinguir mayúsculas, H4) y que el informe de importación liste las filas rechazadas. |
 
-**Abiertas — producto**
-- Criterio de «ya existe» en el alta uno a uno y en CSV: ¿solo nombre, o nombre + club? (homónimos, H4).
-- ¿«Abandono» como resultado (el Excel lo tiene)? ¿Máximo de rondas (el Excel: 15, el prototipo: 15)?
+**Decididas (3.ª tanda, 31/12/2026)**
+| Tema | Decisión | Consecuencia |
+|---|---|---|
+| Abandono | **Resultado válido; cuenta como derrota (0 pts)** para quien abandona (como el Excel). | Nuevo resultado respecto al prototipo. Falta definir qué puntúa el rival (victoria normal) y si dados/secundario cuentan. |
+| Criterio de «ya existe» | **Mismo nombre**, normalizado (sin distinguir mayúsculas, acentos ni espacios sobrantes). | Los homónimos (H4) no se pueden dar de alta; la identidad interna sigue siendo un id propio, no el nombre. |
+| Máximo de rondas | **15** (Excel y prototipo). | Validar el tope en servidor. |
+| Stack | **Angular 22** (front), **Node + Express en TypeScript** (backend), **PostgreSQL**. | Se valoró Spring Boot y se descartó por decisión del usuario. Detalle en `docs/arquitectura.md` (por crear). |
+| Despliegue | **Abierto.** | El diseño se mantiene en contenedores Docker para no atarse a un proveedor. |
+| Desempate: posición para T | **Se deja abierta** (el `.ods` no está disponible). | Ver «Pendiente de la decisión 2». No se porta el desempate hasta cerrarla. |
 
 **Datos y migración**
 8. ¿Se migran los JSON exportados y el histórico actual? ¿Cuántos torneos hay?
@@ -312,7 +320,7 @@ Preferencias → Inscribir jugadores (≥ 2) → Ejércitos y listas → Sortear
 **Técnicas y de despliegue**
 11. Autenticación: ¿cuentas propias, Google u otra? ¿Cuántos organizadores por torneo?
 12. Despliegue: ¿nube (cuál), servidor propio o hosting de CIC? ¿Presupuesto y dominio?
-13. ¿Stack preferido o impuesto por CIC (lenguaje, framework, base de datos)?
+13. ~~¿Stack?~~ — decidido: Angular 22 + Express (TypeScript) + PostgreSQL.
 14. Autoría y licencias de misiones, diplomas, logo y fuentes (§9).
 
 ## 11. Siguientes pasos propuestos
@@ -320,5 +328,7 @@ Preferencias → Inscribir jugadores (≥ 2) → Ejércitos y listas → Sortear
 1. **Paso 2**: cerrar la regla de desempate del Excel (§10, «Pendiente de la decisión 2») con casos de prueba sintéticos, y las abiertas de producto.
 2. **Paso 3**: documento de diseño del proyecto web (enfoques de arquitectura con trade-offs, modelo relacional, roles, despliegue), una vez respondidas las abiertas de producto y las preguntas 8–14.
 3. **Paso 4**: extraer el motor (§4) a un módulo con **tests de caracterización escritos antes de portar** y luego rehacer la UI.
+   - **4a (hecho, 31/12/2026)**: `packages/engine` con 117 tests contra el motor del prototipo (carga por `node:vm`, sin copiarlo) y 4 golden files sintéticos. Detalle en `docs/arquitectura.md` §7. Los tests fijan el comportamiento **actual** (desempate lexicográfico, sin abandono, jugador existente actualizado).
+   - **4b (pendiente de plan y aprobación)**: port a TypeScript pasando los mismos golden files, y casos aparte para las divergencias decididas (desempate del Excel, abandono, rechazo de duplicados, topes 16/15, H16 si se corrige).
 
 Ninguno de estos pasos se inicia sin tu confirmación.

@@ -1,0 +1,161 @@
+# Arquitectura — Gestor de torneos (borrador para revisión)
+
+Estado: **Propuesto** · Fecha: 31/12/2026 · Base: `docs/analisis-funcional.md` (en adelante «AF»).
+Etiquetas: **[V]** verificado en fuente · **[S]** supuesto o propuesta a confirmar · **[D]** decisión ya tomada por el usuario.
+
+## 1. Contexto y restricciones
+
+| Restricción | Valor | Origen |
+|---|---|---|
+| Juego / idioma | Solo Bolt Action, solo español | [D] AF §10 |
+| Jugadores / rondas | ≤ 16 por torneo / ≤ 15 rondas | [D] AF §10 |
+| Torneos simultáneos | Uno activo; el histórico es aparte | [D] AF §10 |
+| Zonas | Pública sin login (solo lectura, torneo activo) y organizador con sesión (incluye histórico) | [D] AF §10 |
+| Red | Siempre hay red, sin offline | [D] AF §10 |
+| Stack | Angular 22 · Node + Express (TypeScript) · PostgreSQL | [D] 31/12/2026 |
+| Despliegue, autenticación, migración del histórico | **Sin decidir** | AF §10 (11, 12, 8) |
+| Fuera de alcance | Liga multi-torneo, liga TvsT, tier-list | [D] AF §10 |
+
+Volumen esperado: decenas de jugadores al año, un organizador (puede haber más), tráfico público de lectura de unas pocas decenas de personas durante un torneo [S].
+
+## 2. Versiones (verificación)
+
+| Pieza | Dato | Estado |
+|---|---|---|
+| Angular 22 | Lanzado el 03/06/2026 (22.0.0). Requiere Node `^22.22.3 \|\| ^24.15.0 \|\| ^26.0.0`, TypeScript `>=6.0.0 <6.1.0`, RxJS `^6.5.3 \|\| ^7.4.0` | **[V]** [angular.dev/reference/versions](https://angular.dev/reference/versions) y [/reference/releases](https://angular.dev/reference/releases) |
+| Node.js | En el desarrollo se usa **24.16.0** (Windows, nvm-windows); cumple el rango de Angular 22 y de Vitest 5. Cuál es la Active LTS sigue sin confirmarse | **[V]** 24.16.0 en uso · **[S]** LTS ([nodejs.org/about/releases](https://nodejs.org/en/about/releases/)) |
+| TypeScript / Vitest | TypeScript 6.0.x (mismo compilador que Angular 22); Vitest 5.1.2 (exige Node `^22.12.0 \|\| ^24.0.0 \|\| >=26.0.0`) | **[V]** instalados en `packages/engine` |
+| Express | 5.x es la línea por defecto en npm desde 5.1.0 (31/03/2025); exige Node ≥ 18. La última 5.x actual no se ha confirmado | **[V]** línea 5.x · **[S]** subversión ([expressjs.com/changelog](https://expressjs.com/en/changelog)) |
+| PostgreSQL | Cada mayor tiene 5 años de soporte; versión actual sin confirmar | **[S]** ([postgresql.org/support/versioning](https://www.postgresql.org/support/versioning/)) |
+
+Regla: no se fija ninguna versión en `package.json`/Docker hasta cerrar estos [S].
+
+## 3. Decisiones (ADR resumidos)
+
+### ADR-1 · Angular 22 SPA como cliente único — [D]
+Una SPA con dos áreas de rutas: `/` (pública, solo lectura) y `/org/**` (protegida por guard). El prototipo es referencia de reglas, no de interfaz (UX libre).
+**Consecuencia**: Angular escapa por defecto los datos en plantillas, lo que cierra H2 si no se usa `[innerHTML]` con datos de usuario (prohibirlo por lint [S]).
+
+### ADR-2 · Express + TypeScript como API REST — [D]
+Se evaluó Spring Boot y se descartó por decisión del usuario (motor reutilizable en TS, arranque más simple).
+| Aspecto | Express | Spring Boot (descartado) |
+|---|---|---|
+| Motor del prototipo | Se porta a TS casi tal cual | Reescritura en Java |
+| Estructura | Hay que imponerla a mano | Viene dada |
+| Validación/auth | Librerías a elegir | Integradas |
+| Coste de ejecución | Bajo | Más RAM |
+
+**Consecuencias / mitigaciones** (Express no impone orden):
+- Capas fijas: `routes → controllers → services → repositories`; el motor no depende de Express ni de la BD.
+- Validación de toda entrada con esquema (p. ej. Zod) [S: librería a confirmar].
+- Contrato **OpenAPI** como frontera front/back; el cliente Angular se genera de él [S].
+- Migraciones **SQL planas** versionadas, para no atar el esquema a un ORM.
+- Estas medidas también abaratan una migración futura a otro backend, pero **no se diseña para ella**.
+
+### ADR-3 · PostgreSQL — [D]
+Relacional, con restricciones de integridad (H5: un jugador en dos mesas, jugar contra sí mismo) expresadas como `UNIQUE`/`CHECK` además de en el servicio. Herramienta de migraciones y acceso a datos (ORM vs. SQL con query builder): **pendiente de elegir** (§9).
+
+### ADR-4 · El motor es un paquete TypeScript puro — [S]
+`packages/engine`: sin Express, sin DOM, sin I/O; `rng` inyectable; funciones puras (AF §4). El **servidor es la autoridad**: calcula emparejamientos y clasificación y los persiste.
+Opción a decidir: que Angular importe el mismo paquete para previsualizar. Recomendación [S]: **no** al principio (una sola ruta de cálculo, la del servidor); se reevalúa si la latencia molesta.
+Reglas de negocio con decisión cerrada que el motor debe incorporar: desempate del Excel (con T **abierto**, ver §8), abandono = derrota 0 pts, rechazo de duplicados por nombre normalizado, topes 16/15. Cualquier otro cambio respecto al prototipo se marca como decisión pendiente.
+
+### ADR-5 · Contenedores Docker, destino abierto — [D parcial]
+Imágenes Docker de backend, frontend estático y PostgreSQL con `docker-compose` para desarrollo; el destino (VPS, PaaS, servidor CIC) no se fija (§8).
+
+## 4. Estructura del repositorio [S]
+
+```
+frontend/          Angular 22 (SPA)
+backend/           Express + TS (routes, controllers, services, repositories)
+packages/engine/   Motor puro + tests de caracterización
+db/migrations/     SQL versionado
+docs/              análisis, arquitectura, ADRs
+```
+Monorepo con workspaces (gestor de paquetes a elegir). Sin código hasta aprobar este documento.
+
+## 5. Modelo relacional (derivado de AF §3) [S]
+
+```mermaid
+erDiagram
+  ORGANIZADOR ||--o{ TORNEO : crea
+  JUGADOR ||--o{ PARTICIPANTE : "es"
+  TORNEO ||--o{ PARTICIPANTE : inscribe
+  TORNEO ||--o{ RONDA : tiene
+  RONDA ||--o{ MESA : contiene
+  PARTICIPANTE ||--o{ MESA : "juega (a/b)"
+  MISION ||--o{ ESCENARIO_RONDA : origen
+  RONDA ||--o| ESCENARIO_RONDA : usa
+  TORNEO ||--o{ VOTO : recibe
+  TORNEO ||--o| TORNEO_ARCHIVO : "se archiva en"
+```
+
+| Tabla | Notas |
+|---|---|
+| `jugador` | `id` propio (cierra H4); `nombre`, `nombre_norm` **único** (criterio «ya existe»). Persistente entre torneos para el palmarés |
+| `torneo` | nombre, fecha, `activo` (**índice único parcial: solo uno `true`**), ajustes de puntos (`ptsWin/Draw/Loss/Sec`, `byePts`), `avoidClubLater`, clubes exentos, datos de hoja |
+| `participante` | `torneo_id`, `jugador_id`, club, nación, `baja`, lista de ejército (10 campos). `UNIQUE(torneo_id, jugador_id)`; tope 16 por torneo en servicio |
+| `ronda` | `torneo_id`, `numero` (1–15, `CHECK`), fijados (`locks`) |
+| `mesa` | `ronda_id`, `a_id`, `b_id` (nulo = BYE), `res` ∈ {A,B,E,**ABANDONO**}, dados, secundario, oficiales, blindados, FUBAR. `CHECK(a_id <> b_id)`; un participante una vez por ronda |
+| `mision` | 17 columnas de AF §3; clave `sistema+num` |
+| `escenario_ronda` | misión, zona, tiradas, objetivo, flags de revelado |
+| `voto` | votante, candidato, categoría (deportividad/pintura), nota 0–10; los teclea el organizador |
+| `config_premios` | activables y selecciones manuales |
+| `torneo_archivo` | instantánea desnormalizada (como AF §4.7) para el histórico |
+
+Punto de diseño pendiente: cómo se codifica «quién abandona» en `mesa` (¿`ABANDONO_A` / `ABANDONO_B`?). Y qué puntúa el rival y si dados/secundario cuentan (ver AF §10, 3.ª tanda).
+
+## 6. API [S]
+
+Convenciones: JSON, prefijo `/api/v1`, errores con código y mensaje, validación por esquema en cada entrada.
+
+| Zona | Recurso | Acceso |
+|---|---|---|
+| Pública | `GET /public/torneo-activo` (datos de emparejamientos, resultados y clasificación) | Sin login, solo lectura |
+| Organizador | `POST /auth/login`, `POST /auth/logout` | Método **sin decidir** |
+| Organizador | `/jugadores`, `/torneos`, `/torneos/:id/participantes` (+ `POST …/importar-csv`), `/torneos/:id/rondas` (+ `POST …/generar`), `/mesas/:id`, `/torneos/:id/clasificacion`, `/torneos/:id/escenarios`, `/torneos/:id/premios`, `/torneos/:id/votos`, `/misiones` (+ CSV), `/historico` | Sesión |
+
+Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualquier dato nuevo allí requiere confirmación**. Esta propuesta expone solo lo ya decidido (todos los datos de emparejamientos: mesas, jugadores, resultados) y la clasificación; **no** expone listas de ejército detalladas ni datos de contacto [S: confirmar].
+
+## 7. Estrategia de tests del motor
+
+1. **Caracterización primero** (regla del proyecto): se ejecuta el motor JS del prototipo (`gestor_torneos_prototipo_9.html`, bloque MOTOR L2437–L2867) con `rng` determinista y **datos sintéticos**, y se guardan entradas/salidas como **ficheros JSON (golden files)**. Deben pasar contra el prototipo antes de portar.
+2. El port a TypeScript debe pasar los mismos golden files.
+3. Las divergencias decididas (desempate Excel, abandono, duplicados, topes 16/15) van en **casos separados y marcados**, con valor esperado calculado a mano en el propio documento de casos.
+4. Casos mínimos: 16 jugadores, impar con BYE, ronda 1 con mismo club, repetición de rival, truncado por tope de 400 000 nodos (comprobar que con 16 no se alcanza, H8), empates totales (H11).
+5. Constantes del prototipo a conservar: 3/1/0, secundario +1, BYE 3, repetición `1e6`, mismo club `5000`, tope `400000`.
+6. Los tests no se modifican para hacerlos pasar: si un test discrepa, se para y se reporta.
+
+## 8. Seguridad y despliegue
+
+- **H2**: render con escape por defecto (Angular); sin HTML de usuario. **H3**: CSV/JSON validados con esquema en servidor, con versión de formato. **H5**: integridad de mesas en BD y servicio. **H9/H10**: cartel y diplomas como ficheros, no en la BD; copia de seguridad de PostgreSQL (política por decidir).
+- Secretos solo por variables de entorno; nada de credenciales en el repo.
+- Sesión del organizador: cookie `HttpOnly` + `SameSite` [S] — depende del método de auth (§9).
+- Despliegue — opciones, **sin elegir**:
+
+| Opción | Pros | Contras |
+|---|---|---|
+| VPS + Docker Compose | Control y coste fijo bajo | Administración y parches a mano |
+| PaaS con contenedor + Postgres gestionado | Poco mantenimiento | Coste recurrente, dependencia del proveedor |
+| Servidor de CIC / club | Puede ser gratis o ya existente | Depende de sus restricciones |
+
+## 9. Pendientes
+
+| # | Tema | Estado |
+|---|---|---|
+| 1 | Autenticación del organizador (cuentas propias, Google u otra; nº de organizadores) | Abierta |
+| 2 | Posición usada para T y valores extremos del COEF (requiere el `.ods`) | Abierta a propósito |
+| 3 | Qué puntúa el rival y qué estadísticas cuentan en un abandono | Abierta |
+| 4 | Migración de JSON/histórico actuales y nº de torneos existentes | Abierta |
+| 5 | Despliegue y presupuesto | Abierta |
+| 6 | Herramienta de migraciones y acceso a datos (ORM / query builder) | A proponer |
+| 7 | Versiones exactas (Angular, Node, Express, PostgreSQL) | **[S]** §2 |
+| 8 | Licencias de misiones, diplomas, logo, fuentes y banderas (AF §9) | Abierta; no copiar nada hasta aclararlas |
+| 9 | Datos exactos de la vista pública | Confirmar §6 |
+| 10 | ¿El front importa el motor para previsualizar? | Recomendado no (ADR-4) |
+
+## 10. Siguiente paso
+
+Paso 4: tests de caracterización del motor (golden files, §7), **antes** de portar nada. No se inicia sin confirmación.
+
+Fuentes de las versiones: [Netlify: Angular v22](https://www.netlify.com/changelog/2026-06-01-support-for-angular-v22/), [Ninja Squad: Angular 22](https://blog.ninja-squad.com/2026/06/03/what-is-new-angular-22.0), [nodejs.org: releases](https://nodejs.org/en/about/releases/), [Express 5.1](https://expressjs.com/en/blog/2025-03-31-v5-1-latest-release), [PostgreSQL: versioning](https://www.postgresql.org/support/versioning).
