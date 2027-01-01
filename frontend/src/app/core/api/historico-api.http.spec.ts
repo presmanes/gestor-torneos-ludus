@@ -101,11 +101,64 @@ describe('HistoricoApiHttp', () => {
     expect(await Promise.all([e, b, n])).toEqual([{ ok: false, error: SIN_SERVIDOR }, { ok: false, error: SIN_SERVIDOR }, { ok: false, error: SIN_SERVIDOR }]);
   });
 
+  describe('exportar', () => {
+    it('GET /historico/exportar como texto; el nombre sale de Content-Disposition', async () => {
+      const p = firstValueFrom(api.exportar());
+      const r = http.expectOne('/api/v1/historico/exportar');
+      expect([r.request.method, r.request.responseType]).toEqual(['GET', 'text']);
+      r.flush('{"torneos":[]}', { headers: { 'Content-Disposition': 'attachment; filename="historico_torneos_2027-05-01.json"' } });
+      expect(await p).toEqual({ ok: true, valor: { nombre: 'historico_torneos_2027-05-01.json', contenido: '{"torneos":[]}' } });
+    });
+
+    it('sin cabecera (o con un nombre raro) usa un nombre por defecto', async () => {
+      const a = firstValueFrom(api.exportar());
+      http.expectOne('/api/v1/historico/exportar').flush('[]');
+      expect(await a).toMatchObject({ ok: true, valor: { nombre: 'historico_torneos.json' } });
+      const b = firstValueFrom(api.exportar());
+      http.expectOne('/api/v1/historico/exportar').flush('[]', { headers: { 'Content-Disposition': 'attachment; filename="../../x.json"' } });
+      expect(await b).toMatchObject({ ok: true, valor: { nombre: 'historico_torneos.json' } });
+    });
+
+    it.each([[0], [500]])('ante %i da «sin servidor»', async status => {
+      const p = firstValueFrom(api.exportar());
+      http.expectOne('/api/v1/historico/exportar').flush('x', { status, statusText: 'Error' });
+      expect(await p).toEqual({ ok: false, error: SIN_SERVIDOR });
+    });
+  });
+
+  describe('importar', () => {
+    it('POST /historico/importar con el contenido; 200 → ok con el resumen', async () => {
+      const archivo = { app: 'gestor-torneos', version: 1, torneos: [] };
+      const p = firstValueFrom(api.importar(archivo));
+      const r = http.expectOne('/api/v1/historico/importar');
+      expect([r.request.method, r.request.body]).toEqual(['POST', archivo]);
+      r.flush({ leidos: 2, nuevos: 1, actualizados: 1 });
+      expect(await p).toEqual({ ok: true, valor: { leidos: 2, nuevos: 1, actualizados: 1 } });
+    });
+
+    it('400 con detalles: el mensaje incluye los primeros campos con fallo y cuántos más hay', async () => {
+      const detalles = [1, 2, 3, 4, 5].map(i => ({ campo: `torneos.${i}.date`, mensaje: `Fecha ${i} mal.` }));
+      const p = firstValueFrom(api.importar([]));
+      http.expectOne('/api/v1/historico/importar').flush({ error: { codigo: 'VALIDACION', mensaje: 'Datos no válidos.', detalles } }, { status: 400, statusText: 'x' });
+      expect(await p).toEqual({ ok: false, error: 'Datos no válidos. torneos.1.date: Fecha 1 mal.; torneos.2.date: Fecha 2 mal.; torneos.3.date: Fecha 3 mal.; y 2 más.' });
+    });
+
+    it('400 sin detalles usa solo el mensaje; red y 5xx dan «sin servidor»', async () => {
+      const a = firstValueFrom(api.importar([]));
+      http.expectOne('/api/v1/historico/importar').flush(errorApi('VALIDACION', 'El cuerpo de la petición no es JSON válido.'), { status: 400, statusText: 'x' });
+      expect(await a).toEqual({ ok: false, error: 'El cuerpo de la petición no es JSON válido.' });
+      const b = firstValueFrom(api.importar([]));
+      http.expectOne('/api/v1/historico/importar').flush('x', { status: 502, statusText: 'Error' });
+      expect(await b).toEqual({ ok: false, error: SIN_SERVIDOR });
+    });
+  });
+
   it('todas las llamadas llevan la marca de «sin aviso global» (la pantalla muestra el error)', () => {
     const llamadas: Array<[() => unknown, string]> = [
       [() => api.listar(), '/api/v1/historico'], [() => api.estadisticas(), '/api/v1/historico/estadisticas'], [() => api.detalle('h1'), '/api/v1/historico/h1'],
       [() => api.editar('h1', { nombre: 'x', fecha: '' }), '/api/v1/historico/h1'], [() => api.borrar('h1'), '/api/v1/historico/h1'],
       [() => api.nuevoTorneo({ archivar: false, confirmarDescarte: true }), '/api/v1/torneo/nuevo'],
+      [() => api.exportar(), '/api/v1/historico/exportar'], [() => api.importar([]), '/api/v1/historico/importar'],
     ];
     for (const [llamar, url] of llamadas) {
       (llamar() as { subscribe: (f: () => void) => void }).subscribe(() => undefined);

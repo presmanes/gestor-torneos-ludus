@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
-import { DetalleRegistro, EstadisticasHistorico, OpcionesNuevoTorneo, ResumenRegistro } from '../models/historico';
+import { ArchivoExportado, DetalleRegistro, EstadisticasHistorico, OpcionesNuevoTorneo, ResumenImportacion, ResumenRegistro } from '../models/historico';
 import { HistoricoApi, ResultadoHistorico } from './historico-api';
 
 export const ESTADISTICAS_VACIAS: EstadisticasHistorico = {
@@ -20,6 +20,10 @@ export class HistoricoApiMemoria extends HistoricoApi {
   ediciones: Array<{ id: string; nombre: string; fecha: string }> = [];
   borrados: string[] = [];
   nuevos: OpcionesNuevoTorneo[] = [];
+  archivoExportado: ArchivoExportado = { nombre: 'historico_torneos_2027-05-01.json', contenido: '{"torneos":[]}' };
+  resumenImportacion: ResumenImportacion = { leidos: 0, nuevos: 0, actualizados: 0 };
+  importaciones: unknown[] = [];
+  exportaciones = 0;
 
   override listar(anio?: string): Observable<ResumenRegistro[]> {
     this.consultas.push({ que: 'listar', anio });
@@ -52,6 +56,18 @@ export class HistoricoApiMemoria extends HistoricoApi {
     if (mal) return of({ ok: false, error: mal });
     this.registros = this.registros.filter(r => r.id !== id);
     return of({ ok: true });
+  }
+
+  override exportar(): Observable<ResultadoHistorico<ArchivoExportado>> {
+    this.exportaciones++;
+    const mal = this.#rechazar();
+    return of(mal ? { ok: false, error: mal } : { ok: true, valor: { ...this.archivoExportado } });
+  }
+
+  override importar(archivo: unknown): Observable<ResultadoHistorico<ResumenImportacion>> {
+    this.importaciones.push(archivo);
+    const mal = this.#rechazar();
+    return of(mal ? { ok: false, error: mal } : { ok: true, valor: { ...this.resumenImportacion } });
   }
 
   override nuevoTorneo(opciones: OpcionesNuevoTorneo): Observable<ResultadoHistorico> {

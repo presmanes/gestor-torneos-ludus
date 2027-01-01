@@ -37,4 +37,9 @@ export interface DetalleRegistro {
   standings: Array<{ rank: number; name: string; club: string; nacion: string; bando: string; baja: boolean; pts: number; w: number; d: number; l: number; diff: number }>;
 }
 
+/** Resultado de importar un archivo: cuántos registros traía y cuántos se crearon o reemplazaron. */
+export interface ResumenImportacion { leidos: number; nuevos: number; actualizados: number }
+
+export interface ArchivoExportado { nombre: string; contenido: string }
+
 export interface OpcionesNuevoTorneo { archivar: boolean; confirmarDescarte: boolean }

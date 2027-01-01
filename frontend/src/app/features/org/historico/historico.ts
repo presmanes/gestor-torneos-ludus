@@ -3,6 +3,7 @@ import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { forkJoin } from 'rxjs';
 import { HistoricoApi } from '../../../core/api/historico-api';
+import { ArchivosLocales } from '../../../core/archivos-locales';
 import { DetalleRegistro, EstadisticasHistorico, ResumenRegistro } from '../../../core/models/historico';
 import { ConfirmarDialogo, DatosConfirmacion } from '../rondas/confirmar-dialogo';
 import { DatosEditarRegistro, EditarRegistroDialogo } from './editar-registro-dialogo';
@@ -24,6 +25,12 @@ import { DatosEditarRegistro, EditarRegistroDialogo } from './editar-registro-di
       @if (errorAccion()) {
         <p class="error" role="alert">{{ errorAccion() }}</p>
       }
+
+      <p class="herramientas">
+        <button mat-stroked-button type="button" [disabled]="!e.anios.length || ocupado()" (click)="exportar()">Exportar</button>
+        <button mat-stroked-button type="button" [disabled]="ocupado()" (click)="archivo.click()">Importar histórico</button>
+        <input #archivo type="file" name="archivo" accept=".json,application/json" class="visually-hidden" tabindex="-1" aria-label="Archivo de histórico a importar" (change)="importar($event)" />
+      </p>
 
       @if (e.anios.length) {
         <p class="filtro">
@@ -161,6 +168,7 @@ import { DatosEditarRegistro, EditarRegistroDialogo } from './editar-registro-di
 export class HistoricoPagina implements OnInit {
   readonly #api = inject(HistoricoApi);
   readonly #dialogo = inject(MatDialog);
+  readonly #archivos = inject(ArchivosLocales);
 
   protected readonly estadisticas = signal<EstadisticasHistorico | null>(null);
   protected readonly lista = signal<ResumenRegistro[]>([]);
@@ -170,6 +178,7 @@ export class HistoricoPagina implements OnInit {
   protected readonly aviso = signal('');
   protected readonly detalle = signal<DetalleRegistro | null>(null);
   protected readonly errorDetalle = signal(false);
+  protected readonly ocupado = signal(false);
 
   ngOnInit(): void {
     this.#cargar();
@@ -191,6 +200,46 @@ export class HistoricoPagina implements OnInit {
     this.#api.detalle(r.id).subscribe({
       next: d => this.detalle.set(d),
       error: () => this.errorDetalle.set(true),
+    });
+  }
+
+  protected exportar(): void {
+    this.ocupado.set(true);
+    this.#api.exportar().subscribe(r => {
+      this.ocupado.set(false);
+      if (r.ok) {
+        this.errorAccion.set('');
+        this.#archivos.descargar(r.valor.nombre, r.valor.contenido);
+      } else {
+        this.aviso.set('');
+        this.errorAccion.set(r.error);
+      }
+    });
+  }
+
+  protected async importar(evento: Event): Promise<void> {
+    const entrada = evento.target as HTMLInputElement;
+    const fichero = entrada.files?.[0];
+    entrada.value = '';
+    if (!fichero) return;
+    this.aviso.set('');
+    this.errorAccion.set('');
+    let contenido: unknown;
+    try {
+      contenido = JSON.parse(await this.#archivos.leerTexto(fichero));
+    } catch (e) {
+      this.errorAccion.set(e instanceof SyntaxError ? 'El archivo no es un JSON válido.' : 'No se pudo leer el archivo.');
+      return;
+    }
+    this.ocupado.set(true);
+    this.#api.importar(contenido).subscribe(r => {
+      this.ocupado.set(false);
+      if (!r.ok) {
+        this.errorAccion.set(r.error);
+        return;
+      }
+      const { leidos, nuevos, actualizados } = r.valor;
+      this.#tras(`Importación terminada: ${leidos} leídos, ${nuevos} nuevos y ${actualizados} actualizados.`);
     });
   }
 

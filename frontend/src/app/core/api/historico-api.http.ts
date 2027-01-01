@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 import { OPCIONES_SIN_AVISO } from '../avisos/interceptor-errores';
-import { DetalleRegistro, EstadisticasHistorico, OpcionesNuevoTorneo, ResumenRegistro } from '../models/historico';
+import { ArchivoExportado, DetalleRegistro, EstadisticasHistorico, OpcionesNuevoTorneo, ResumenImportacion, ResumenRegistro } from '../models/historico';
 import { HistoricoApi, ResultadoHistorico } from './historico-api';
 
 const URL = '/api/v1/historico';
@@ -15,6 +15,22 @@ function rechazo(e: unknown): string {
     if (typeof mensaje === 'string' && mensaje) return mensaje;
   }
   return SIN_SERVIDOR;
+}
+
+/** Como `rechazo`, pero añade los primeros campos con fallo de la validación (un archivo importado puede fallar en muchos sitios). */
+function rechazoImportacion(e: unknown): string {
+  const base = rechazo(e);
+  const detalles: unknown = e instanceof HttpErrorResponse && e.status === 400 ? e.error?.error?.detalles : undefined;
+  if (base === SIN_SERVIDOR || !Array.isArray(detalles) || !detalles.length) return base;
+  const lineas = detalles.slice(0, 3).map((d: { campo?: unknown; mensaje?: unknown }) => `${String(d.campo ?? '')}: ${String(d.mensaje ?? '')}`);
+  const resto = detalles.length - lineas.length;
+  return `${base} ${lineas.join('; ')}${resto > 0 ? `; y ${resto} más` : ''}.`;
+}
+
+/** Solo un nombre sencillo: el de la cabecera no se fía tal cual para guardar un archivo. */
+function nombreDescarga(cabecera: string | null): string {
+  const n = /filename="?([^";]+)"?/.exec(cabecera ?? '')?.[1];
+  return n && /^[\w.-]+$/.test(n) && !n.includes('..') ? n : 'historico_torneos.json';
 }
 
 const conAnio = (anio?: string) => ({ ...OPCIONES_SIN_AVISO, ...(anio && { params: new HttpParams().set('anio', anio) }) });
@@ -47,6 +63,20 @@ export class HistoricoApiHttp extends HistoricoApi {
     return this.#http.delete<void>(`${URL}/${encodeURIComponent(id)}`, OPCIONES_SIN_AVISO).pipe(
       map((): ResultadoHistorico => ({ ok: true })),
       catchError(e => fallo<void>(e)),
+    );
+  }
+
+  override exportar(): Observable<ResultadoHistorico<ArchivoExportado>> {
+    return this.#http.get(`${URL}/exportar`, { ...OPCIONES_SIN_AVISO, responseType: 'text', observe: 'response' }).pipe(
+      map((r): ResultadoHistorico<ArchivoExportado> => ({ ok: true, valor: { nombre: nombreDescarga(r.headers.get('Content-Disposition')), contenido: r.body ?? '' } })),
+      catchError(e => fallo<ArchivoExportado>(e)),
+    );
+  }
+
+  override importar(archivo: unknown): Observable<ResultadoHistorico<ResumenImportacion>> {
+    return this.#http.post<ResumenImportacion>(`${URL}/importar`, archivo, OPCIONES_SIN_AVISO).pipe(
+      map((valor): ResultadoHistorico<ResumenImportacion> => ({ ok: true, valor })),
+      catchError(e => of<ResultadoHistorico<ResumenImportacion>>({ ok: false, error: rechazoImportacion(e) })),
     );
   }
 

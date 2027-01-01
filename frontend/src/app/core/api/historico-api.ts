@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { DetalleRegistro, EstadisticasHistorico, OpcionesNuevoTorneo, ResumenRegistro } from '../models/historico';
+import { ArchivoExportado, DetalleRegistro, EstadisticasHistorico, OpcionesNuevoTorneo, ResumenImportacion, ResumenRegistro } from '../models/historico';
 
 /** Las operaciones que cambian datos devuelven el rechazo de negocio como valor (nunca lanzan por 400, 404 o 409). */
 export type ResultadoHistorico<T = void> = ({ ok: true } & (T extends void ? object : { valor: T })) | { ok: false; error: string };
@@ -12,5 +12,9 @@ export abstract class HistoricoApi {
   abstract detalle(id: string): Observable<DetalleRegistro>;
   abstract editar(id: string, datos: { nombre: string; fecha: string }): Observable<ResultadoHistorico<ResumenRegistro>>;
   abstract borrar(id: string): Observable<ResultadoHistorico>;
+  /** Todo el histórico como archivo JSON (el contenido llega como texto, tal cual para guardarlo). */
+  abstract exportar(): Observable<ResultadoHistorico<ArchivoExportado>>;
+  /** `archivo` es el JSON ya leído (objeto o lista). Todo o nada: si algún registro no vale, no se importa ninguno. */
+  abstract importar(archivo: unknown): Observable<ResultadoHistorico<ResumenImportacion>>;
   abstract nuevoTorneo(opciones: OpcionesNuevoTorneo): Observable<ResultadoHistorico>;
 }
