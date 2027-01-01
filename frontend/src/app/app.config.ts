@@ -3,11 +3,13 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { TorneoApi } from './core/api/torneo-api';
-import { TorneoApiMemoria } from './core/api/torneo-api.memoria';
+import { TorneoApiHttp } from './core/api/torneo-api.http';
 import { JugadoresApi } from './core/api/jugadores-api';
 import { AuthApi } from './core/api/auth-api';
 import { AuthApiHttp } from './core/api/auth-api.http';
 import { JugadoresApiHttp } from './core/api/jugadores-api.http';
+import { ClasificacionApi } from './core/api/clasificacion-api';
+import { ClasificacionApiHttp } from './core/api/clasificacion-api.http';
 import { RondasApi } from './core/api/rondas-api';
 import { RondasApiHttp } from './core/api/rondas-api.http';
 import { PreferenciasApi } from './core/api/preferencias-api';
@@ -20,11 +22,12 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([interceptorSesion])),
     // Provisional: la vista pública usa datos de ejemplo hasta que exista su endpoint (requiere confirmar qué datos se publican).
-    { provide: TorneoApi, useClass: TorneoApiMemoria },
+    { provide: TorneoApi, useClass: TorneoApiHttp },
     // La zona de organizador habla con la API real (`/api/v1`; en desarrollo, vía proxy.conf.json).
     { provide: JugadoresApi, useClass: JugadoresApiHttp },
     { provide: PreferenciasApi, useClass: PreferenciasApiHttp },
     { provide: RondasApi, useClass: RondasApiHttp },
+    { provide: ClasificacionApi, useClass: ClasificacionApiHttp },
     { provide: AuthApi, useClass: AuthApiHttp },
   ]
 };

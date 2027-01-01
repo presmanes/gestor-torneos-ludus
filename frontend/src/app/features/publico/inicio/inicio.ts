@@ -22,7 +22,7 @@ import { MesasTabla } from '../mesas-tabla/mesas-tabla';
     } @else {
       @let d = e.datos;
       <p class="resumen">
-        <strong>{{ d.torneo.nombre }}</strong> · {{ fecha() }} · Ronda {{ d.torneo.rondaActual }} de {{ d.torneo.totalRondas }}
+        <strong>{{ d.torneo.nombre }}</strong> · {{ fecha() }} · Ronda {{ d.torneo.rondaActual }}
       </p>
 
       @if (d.rondas.length) {

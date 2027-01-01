@@ -7,11 +7,9 @@ export type Bando = 'Aliados' | 'Eje';
 export type ResultadoMesa = '' | 'A' | 'B' | 'E';
 
 export interface TorneoResumen {
-  id: string;
   nombre: string;
   /** Fecha ISO (AAAA-MM-DD). */
   fecha: string;
-  totalRondas: number;
   /** Última ronda generada (0 si aún no hay ninguna). */
   rondaActual: number;
 }

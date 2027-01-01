@@ -42,6 +42,7 @@ describe('MenuLateral', () => {
       ['Acceso de organizador', '/org'],
       ['Jugadores', '/org/jugadores'],
       ['Rondas', '/org/rondas'],
+      ['Clasificación completa', '/org/clasificacion'],
       ['Estadísticas de inicio', '/org/estadisticas'],
       ['Hoja de inicio', '/org/hoja-inicio'],
       ['Final', '/org/final'],
@@ -88,13 +89,13 @@ describe('MenuLateral', () => {
   it('si falla la carga, el menú sigue ofreciendo Clasificación y organizador, sin rondas', async () => {
     const { el } = await crear({ torneoActivo: () => throwError(() => new Error('fallo')) });
     expect(enlaces(el).filter(([, h]) => h?.startsWith('/rondas'))).toEqual([]);
-    expect(enlaces(el).length).toBe(14);
+    expect(enlaces(el).length).toBe(15);
   });
 
   it('cada opción lleva un icono decorativo (oculto a lectores de pantalla)', async () => {
     const { el } = await crear();
     const enl = Array.from(el.querySelectorAll('nav a'));
-    expect(enl.length).toBe(17);
+    expect(enl.length).toBe(18);
     for (const a of enl) {
       const icono = a.querySelector('svg');
       expect(icono, a.textContent ?? '').not.toBeNull();

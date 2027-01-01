@@ -25,7 +25,7 @@ const sinResultado = (r: Ronda): boolean => r.matches.some(m => m.b !== BYE && !
 const conResultado = (r: Ronda): boolean => r.matches.some(m => m.b !== BYE && !!m.res);
 
 /** Valor tecleado del motor (`''`, número o texto numérico) → número o `null`. */
-const numeroODefecto = (v: Num): number | null => {
+export const numeroODefecto = (v: Num): number | null => {
   if (v === '' || v === null || v === undefined) return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;

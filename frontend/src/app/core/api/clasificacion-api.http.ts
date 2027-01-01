@@ -1,0 +1,14 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { FilaClasificacion } from '../models/clasificacion';
+import { ClasificacionApi } from './clasificacion-api';
+
+@Injectable()
+export class ClasificacionApiHttp extends ClasificacionApi {
+  readonly #http = inject(HttpClient);
+
+  override cargar(): Observable<FilaClasificacion[]> {
+    return this.#http.get<FilaClasificacion[]>('/api/v1/torneo/clasificacion');
+  }
+}

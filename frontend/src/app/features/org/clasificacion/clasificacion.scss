@@ -1,0 +1,9 @@
+:host { display: block; max-width: 64rem; }
+.tabla-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--mat-sys-outline-variant, #c4c7c5); }
+td:nth-child(n + 5) { text-align: right; font-variant-numeric: tabular-nums; }
+th:nth-child(n + 5) { text-align: right; }
+.baja td { color: var(--mat-sys-on-surface-variant, inherit); }
+.mut { margin: 0.5rem 0; }
+.error { margin: 0.75rem 0; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--mat-sys-error, #b3261e); background: var(--mat-sys-error-container, transparent); color: var(--mat-sys-on-error-container, inherit); }

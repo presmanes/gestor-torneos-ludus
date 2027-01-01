@@ -16,7 +16,6 @@ describe('TorneoApiMemoria', () => {
 
   it('devuelve un torneo activo con 9 jugadores y 3 rondas generadas', () => {
     expect(datos.torneo.rondaActual).toBe(3);
-    expect(datos.torneo.totalRondas).toBeGreaterThanOrEqual(datos.torneo.rondaActual);
     expect(datos.jugadores.length).toBe(9);
     expect(datos.rondas.map(r => r.numero)).toEqual([1, 2, 3]);
     expect(datos.clasificacion.length).toBe(9);

@@ -4,7 +4,7 @@
 import { TorneoPublico } from '../models/torneo-publico';
 
 export const TORNEO_EJEMPLO: TorneoPublico = {
-  torneo: { id: 'ejemplo-1', nombre: 'Torneo de ejemplo', fecha: '2026-01-17', totalRondas: 5, rondaActual: 3 },
+  torneo: { nombre: 'Torneo de ejemplo', fecha: '2026-01-17', rondaActual: 3 },
   jugadores: [
     { id: 'j1', nombre: 'Aldo Pruebas', club: 'Club Alfa', ejercito: 'Alemania', bando: 'Eje' },
     { id: 'j2', nombre: 'Berta Ficticio', club: 'Club Beta', ejercito: 'USA', bando: 'Aliados' },

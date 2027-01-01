@@ -19,7 +19,7 @@ describe('Inicio (vista pública)', () => {
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Torneo activo');
     expect(el.textContent).toContain('Torneo de ejemplo');
     expect(el.textContent).toContain('17 de enero de 2026');
-    expect(el.textContent).toContain('Ronda 3 de 5');
+    expect(el.querySelector('p.resumen')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Torneo de ejemplo · 17 de enero de 2026 · Ronda 3');
   });
 
   it('muestra los emparejamientos de la ronda actual con enlace a su página', async () => {

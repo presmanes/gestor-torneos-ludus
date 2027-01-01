@@ -6,6 +6,8 @@ import { TorneoApi } from './core/api/torneo-api';
 import { TorneoApiMemoria } from './core/api/torneo-api.memoria';
 import { JugadoresApi } from './core/api/jugadores-api';
 import { JugadoresApiMemoria } from './core/api/jugadores-api.memoria';
+import { ClasificacionApi } from './core/api/clasificacion-api';
+import { ClasificacionApiMemoria } from './core/api/clasificacion-api.memoria';
 import { RondasApi } from './core/api/rondas-api';
 import { RondasApiMemoria } from './core/api/rondas-api.memoria';
 import { PreferenciasApi } from './core/api/preferencias-api';
@@ -18,7 +20,7 @@ describe('rutas', () => {
   let harness: RouterTestingHarness;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }, { provide: PreferenciasApi, useClass: PreferenciasApiMemoria }, { provide: RondasApi, useClass: RondasApiMemoria }, { provide: AuthApi, useClass: AuthApiMemoria }] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }, { provide: PreferenciasApi, useClass: PreferenciasApiMemoria }, { provide: RondasApi, useClass: RondasApiMemoria }, { provide: ClasificacionApi, useClass: ClasificacionApiMemoria }, { provide: AuthApi, useClass: AuthApiMemoria }] });
     (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = 'organizador';   // la mayoría de las rutas de este bloque son de organizador
     harness = await RouterTestingHarness.create();
   });
@@ -69,6 +71,12 @@ describe('rutas', () => {
   it('/org/hoja-inicio es la hoja de inicio del organizador (no un «Próximamente»)', async () => {
     await harness.navigateByUrl('/org/hoja-inicio');
     expect(h1()).toBe('Hoja de inicio');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
+  });
+
+  it('/org/clasificacion es la clasificación completa del organizador (no un «Próximamente»)', async () => {
+    await harness.navigateByUrl('/org/clasificacion');
+    expect(h1()).toBe('Clasificación completa');
     expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
   });
 

@@ -17,6 +17,7 @@ export interface OpcionesApp {
   preferencias?: RepositorioPreferencias;
   organizadores?: RepositorioOrganizadores;
   limiteLogin?: { max: number; ventanaMs: number };
+  limitePublico?: { max: number; ventanaMs: number };
   /** Generador aleatorio del sorteo de rondas (determinista en los tests). */
   rng?: () => number;
 }
@@ -36,6 +37,7 @@ export async function crearAppDePrueba(opciones: OpcionesApp = {}) {
       cookieSegura: false,
       ...(opciones.limiteLogin && { limiteLogin: opciones.limiteLogin }),
     },
+    ...(opciones.limitePublico && { limitePublico: opciones.limitePublico }),
   };
   return crearApp(dependencias);
 }
