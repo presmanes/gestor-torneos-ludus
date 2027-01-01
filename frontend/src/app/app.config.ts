@@ -8,6 +8,8 @@ import { JugadoresApi } from './core/api/jugadores-api';
 import { AuthApi } from './core/api/auth-api';
 import { AuthApiHttp } from './core/api/auth-api.http';
 import { JugadoresApiHttp } from './core/api/jugadores-api.http';
+import { RondasApi } from './core/api/rondas-api';
+import { RondasApiHttp } from './core/api/rondas-api.http';
 import { PreferenciasApi } from './core/api/preferencias-api';
 import { PreferenciasApiHttp } from './core/api/preferencias-api.http';
 import { interceptorSesion } from './core/auth/interceptor-sesion';
@@ -22,6 +24,7 @@ export const appConfig: ApplicationConfig = {
     // La zona de organizador habla con la API real (`/api/v1`; en desarrollo, vía proxy.conf.json).
     { provide: JugadoresApi, useClass: JugadoresApiHttp },
     { provide: PreferenciasApi, useClass: PreferenciasApiHttp },
+    { provide: RondasApi, useClass: RondasApiHttp },
     { provide: AuthApi, useClass: AuthApiHttp },
   ]
 };

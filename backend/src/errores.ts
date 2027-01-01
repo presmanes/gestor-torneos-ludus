@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
 
-export type CodigoError = 'VALIDACION' | 'REGLA_NEGOCIO' | 'NO_ENCONTRADO' | 'INTERNO' | 'CREDENCIALES' | 'NO_AUTENTICADO' | 'DEMASIADOS_INTENTOS';
+export type CodigoError = 'VALIDACION' | 'REGLA_NEGOCIO' | 'NO_ENCONTRADO' | 'INTERNO' | 'CREDENCIALES' | 'NO_AUTENTICADO' | 'DEMASIADOS_INTENTOS' | 'RONDA_ANTERIOR_SIN_RESULTADOS';
 
 /** Error esperado: se traduce a una respuesta HTTP con la forma `{error:{codigo, mensaje, detalles?}}`. */
 export class ErrorApi extends Error {

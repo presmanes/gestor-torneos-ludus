@@ -129,6 +129,12 @@ Convenciones: JSON, prefijo `/api/v1`, errores con código y mensaje, validació
 | Importar CSV | `POST /jugadores/importar-csv` `{texto}` | 200 `{anadidos,omitidas,rechazadas[],sinReconocer[]}` | 400 (CSV vacío o sin columna de nombre) |
 | Preferencias | `GET /torneo/preferencias` | 200 `Preferencias` (valores por defecto si no hay nada guardado) | |
 | Preferencias | `PUT /torneo/preferencias` (objeto completo) | 200 con lo guardado | 400 (puntos enteros 0–20; textos ≤100; ≤20 condiciones y ≤20 clubes; fecha ISO real o vacía) |
+| Rondas | `GET /torneo/rondas` | 200 `Ronda[]` (`{numero, mesas:[{mesa, a:{id,nombre}, b:{id,nombre}\|null, forzada}]}`; `b: null` = descanso) | |
+| Rondas | `POST /torneo/rondas` `{fijados?, confirmarSinResultados?}` | 201 `{ronda, avisos[]}` | 400 esquema (≤8 fijados `[idA, idB\|null]`); 409 `REGLA_NEGOCIO` (menos de 2 activos, máximo de 15 rondas); 409 `RONDA_ANTERIOR_SIN_RESULTADOS` salvo confirmación |
+| Rondas | `POST /torneo/rondas/ultima/resorteo` | 200 `{ronda, avisos[]}` (conserva los fijados) | 404 sin rondas; 409 si tiene resultados |
+| Rondas | `DELETE /torneo/rondas/ultima` | 204 | 404 sin rondas; 409 si tiene resultados |
+
+**Rondas** (U7a, 01/01/2027): el servicio compone el `TorneoMotor` con jugadores, rondas y las preferencias (`puntos` → `ptsWin`…, `evitarMismoClubEnSiguientes` → `avoidClubLater`, `clubesExentos` → `clubExceptions`) y llama a `generateRound`; no reimplementa reglas. Las rondas se guardan en `ronda.datos` (sin migración). Una ronda que no cubre a todos los jugadores activos no se guarda (409 con el aviso del motor). Los avisos del sorteo son transitorios: se devuelven y no se guardan. `rng` es inyectable en `crearApp` (`Math.random` por defecto). Solo se puede volver a sortear o borrar la última ronda, y solo sin resultados. Fuera de esta fase: introducir resultados, editar mesas a mano (hallazgo H5), misiones por ronda y la vista pública de rondas (#12).
 
 **Preferencias** (U6a, 01/01/2027): nombre y fecha del torneo, los 5 puntos (victoria, empate, derrota, secundario, descanso), `evitarMismoClubEnSiguientes`, `clubesExentos` y datos de la hoja de inicio (`fechaLugar`, `organizador`, `lema`, `condiciones[]`). Se guardan en la fila del torneo activo (migración `003`: `fecha`, `ajustes`, `clubes_exentos`, `hoja`), con un repositorio aparte que comparte esa fila con el de jugadores y rondas. Valores por defecto: nombre vacío, 3/1/0, secundario 1, descanso 3 y sin clubes exentos (nada específico de un club, hallazgo H1). Se permite cambiar los puntos con rondas ya generadas: la clasificación se recalcula con los puntos actuales (el front debe avisarlo). Fuera de esta fase: misiones, formulario de inscripción y QR, premios y estadísticas opcionales, logo y título.
 
@@ -177,6 +183,7 @@ Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualq
 | 12 | Endpoint público y `TorneoApi` por HTTP | Pendiente; requiere confirmar los datos de la vista pública (#9) |
 | 13 | Preferencias del torneo (nombre, fecha, puntos, clubes exentos, datos de la hoja) | **Hecho** 01/01/2027: backend (U6a, migración 003, `GET/PUT /torneo/preferencias`) y front (U6b, pantalla `/org/preferencias`). Fuera de esta fase: misiones y escenarios, formulario de inscripción y QR, premios y estadísticas opcionales, logo y título |
 | 14 | Texto de desempate que imprime la hoja de inicio | Pendiente. El prototipo imprime «diferencia de dados; luego haber vencido a mejores clasificados», que no coincide con el desempate decidido (Excel, con la posición de T aún abierta). Decidir en la unidad de la hoja |
+| 15 | Rondas del torneo (sorteo, resorteo y borrado de la última) | **Hecho** 01/01/2027: backend (U7a, `/torneo/rondas`) y front (U7b, pantalla `/org/rondas` y opción «Rondas» en el menú). Pendiente: resultados y edición manual de mesas (H5), misiones por ronda, vista pública de rondas (#12) y exponer en la API si la ronda tiene resultados para desactivar «Volver a sortear» y «Borrar ronda» |
 
 ## 10. Siguiente paso
 

@@ -17,6 +17,8 @@ export interface OpcionesApp {
   preferencias?: RepositorioPreferencias;
   organizadores?: RepositorioOrganizadores;
   limiteLogin?: { max: number; ventanaMs: number };
+  /** Generador aleatorio del sorteo de rondas (determinista en los tests). */
+  rng?: () => number;
 }
 
 /** App completa con organizador de prueba dado de alta y sesiones en memoria. */
@@ -26,6 +28,7 @@ export async function crearAppDePrueba(opciones: OpcionesApp = {}) {
   const dependencias: Dependencias = {
     repositorio: opciones.repositorio ?? crearRepositorioMemoria(),
     preferencias: opciones.preferencias ?? crearRepositorioPreferenciasMemoria(),
+    ...(opciones.rng && { rng: opciones.rng }),
     autenticacion: {
       organizadores,
       almacenSesiones: new session.MemoryStore(),

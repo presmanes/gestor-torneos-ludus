@@ -12,6 +12,7 @@ export const SECCIONES_PUBLICAS: readonly Seccion[] = [
 
 export const SECCIONES_ORGANIZADOR: readonly Seccion[] = [
   { ruta: 'org/jugadores', titulo: 'Jugadores' },
+  { ruta: 'org/rondas', titulo: 'Rondas' },
   { ruta: 'org/estadisticas', titulo: 'Estadísticas de inicio' },
   { ruta: 'org/hoja-inicio', titulo: 'Hoja de inicio' },
   { ruta: 'org/final', titulo: 'Final' },

@@ -24,6 +24,7 @@ const PUBLICAS: Opcion[] = [
 const ORGANIZADOR: Opcion[] = [
   { texto: 'Acceso de organizador', ruta: '/org', icono: 'organizador' },
   { texto: 'Jugadores', ruta: '/org/jugadores', icono: 'jugadores' },
+  { texto: 'Rondas', ruta: '/org/rondas', icono: 'ronda' },
   { texto: 'Estadísticas de inicio', ruta: '/org/estadisticas', icono: 'estadisticas' },
   { texto: 'Hoja de inicio', ruta: '/org/hoja-inicio', icono: 'hoja' },
   { texto: 'Final', ruta: '/org/final', icono: 'final' },

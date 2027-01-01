@@ -9,6 +9,8 @@ import type { RepositorioPreferencias } from './preferencias/preferencias.reposi
 import { crearRutasJugadores } from './jugadores/jugadores.routes';
 import type { RepositorioTorneo } from './jugadores/jugadores.repositorio';
 import { crearServicioJugadores } from './jugadores/jugadores.service';
+import { crearRutasRondas } from './rondas/rondas.routes';
+import { crearServicioRondas } from './rondas/rondas.service';
 import { crearRutasTorneo } from './torneo/torneo.routes';
 
 export interface Autenticacion {
@@ -24,9 +26,11 @@ export interface Dependencias {
   repositorio: RepositorioTorneo;
   preferencias: RepositorioPreferencias;
   autenticacion: Autenticacion;
+  /** Generador aleatorio del sorteo de rondas (`Math.random` por defecto; determinista en los tests). */
+  rng?: () => number;
 }
 
-export function crearApp({ repositorio, preferencias, autenticacion }: Dependencias): express.Express {
+export function crearApp({ repositorio, preferencias, autenticacion, rng = Math.random }: Dependencias): express.Express {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '100kb' }));
@@ -48,6 +52,7 @@ export function crearApp({ repositorio, preferencias, autenticacion }: Dependenc
   const guard = requiereSesion(autenticacion.organizadores);
   api.use('/jugadores', guard, crearRutasJugadores(crearServicioJugadores(repositorio)));
   api.use('/torneo/preferencias', guard, crearRutasPreferencias(preferencias));
+  api.use('/torneo/rondas', guard, crearRutasRondas(crearServicioRondas(repositorio, preferencias, rng)));
   api.use('/torneo', guard, crearRutasTorneo(repositorio));
   app.use('/api/v1', api);
 
