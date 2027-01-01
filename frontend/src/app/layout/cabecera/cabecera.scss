@@ -9,11 +9,11 @@ mat-toolbar {
   padding-block: 0.5rem;
   height: auto;
   min-height: 4rem;
-  border-bottom: 1px solid rgba(243, 239, 226, 0.2);
+  border-bottom: 1px solid rgba(244, 241, 228, 0.2);
 }
 .marca { display: flex; align-items: center; gap: 0.75rem; color: inherit; text-decoration: none; }
 .marca:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.logo { height: 2.5rem; width: 2.5rem; object-fit: contain; border-radius: 50%; background: #f3efe2; }
+.logo { height: 2.5rem; width: 2.5rem; object-fit: contain; border-radius: 50%; background: var(--app-lateral-activo-fondo); }
 .textos { display: flex; flex-direction: column; line-height: 1.15; }
 .titulo { font: var(--mat-sys-headline-small); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .subtitulo { font: var(--mat-sys-label-medium); color: var(--app-lateral-texto-suave); }

@@ -14,7 +14,7 @@ export interface DatosEditarRegistro { registro: ResumenRegistro }
   selector: 'app-editar-registro-dialogo',
   imports: [ReactiveFormsModule, MatDialogTitle, MatDialogContent, MatDialogActions, MatFormFieldModule, MatInput, MatButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `mat-dialog-content { display: flex; flex-direction: column; min-width: min(24rem, 80vw); } .error { margin: 0; color: var(--mat-sys-error, #b3261e); }`,
+  styles: `mat-dialog-content { display: flex; flex-direction: column; min-width: min(24rem, 80vw); } .error { margin: 0; color: var(--app-error-borde); }`,
   template: `
     <h2 mat-dialog-title>Editar registro</h2>
     <form [formGroup]="form" (ngSubmit)="guardar()">

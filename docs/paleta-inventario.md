@@ -1,5 +1,7 @@
 # Inventario de colores (01/01/2027)
 
+> **Actualización 01/01/2027: aplicada la paleta «A · Oliva sobrio»** (elegida por el usuario entre tres maquetas). Los valores de las secciones 1–3 son los **anteriores**; los vigentes están en `frontend/src/styles.scss`. Cambios: un solo oliva `#34421a` (barra, menú, botones y acentos; antes `#3f4e1f`, `#2f3a1b` y `#4b5a2a`); borde de tarjeta `#7f8a5c` (3,69:1 sobre blanco; antes 1,92:1) y separadores `#c9cfb0`; Aliados `#1b4b80` y Eje `#6b4307` **iguales en pantalla y en las hojas A4** (antes el Eje era rojo en la hoja); podio unificado; tokens nuevos `--app-error-*`, `--app-ok-*` y `--app-hoja-*` en lugar de los `#b3261e` y `#4b5a2a` sueltos. Contrastes calculados (texto ≥ 4,5:1, bordes ≥ 3:1); sin ver la aplicación en pantalla.
+
 Punto de partida para revisar la paleta (pendiente #20 de `arquitectura.md`). **Solo describe lo que hay**: no propone colores todavía. Desde esta fecha la aplicación solo tiene **tema claro** (se quitó el oscuro a petición del usuario).
 
 Los contrastes son cálculos WCAG 2.x sobre los valores hexadecimales escritos en el código; no he mirado la aplicación en pantalla.

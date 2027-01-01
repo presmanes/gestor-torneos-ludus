@@ -6,9 +6,9 @@ section { margin-bottom: 1.5rem; }
 .fila-fijar label { display: flex; flex-direction: column; gap: 0.2rem; }
 select { font: inherit; min-height: 2.5rem; padding: 0 0.5rem; font: inherit; }
 .fijados { list-style: none; padding: 0; margin: 0.75rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.fijados li { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.25rem 0.15rem 0.75rem; border-radius: 1rem; background: var(--mat-sys-secondary-container, #e8def8); }
+.fijados li { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.25rem 0.15rem 0.75rem; border-radius: 1rem; background: var(--mat-sys-secondary-container); }
 .fijados li button { border: 0; background: transparent; cursor: pointer; font: inherit; min-width: 2rem; min-height: 2rem; }
-.error { margin: 0.75rem 0; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--mat-sys-error, #b3261e); background: var(--mat-sys-error-container, transparent); color: var(--mat-sys-on-error-container, inherit); }
+.error { margin: 0.75rem 0; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--app-error-borde); background: var(--app-error-fondo); color: var(--app-error-texto); }
 .avisos { margin: 0 0 1rem; }
 .avisos h2 { font-size: 1rem; margin: 0 0 0.25rem; }
 .avisos ul { margin: 0; padding-left: 1.25rem; }

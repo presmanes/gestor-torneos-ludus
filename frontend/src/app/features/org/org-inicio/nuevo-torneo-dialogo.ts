@@ -11,7 +11,7 @@ export type ResultadoNuevoTorneo = 'archivado' | 'descartado';
   selector: 'app-nuevo-torneo-dialogo',
   imports: [MatDialogTitle, MatDialogContent, MatDialogActions, MatButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `mat-dialog-content { min-width: min(26rem, 80vw); } p { margin: 0 0 0.5rem; } .error { color: var(--mat-sys-error, #b3261e); }`,
+  styles: `mat-dialog-content { min-width: min(26rem, 80vw); } p { margin: 0 0 0.5rem; } .error { color: var(--app-error-borde); }`,
   template: `
     <h2 mat-dialog-title>Nuevo torneo</h2>
     <mat-dialog-content>

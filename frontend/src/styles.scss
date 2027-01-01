@@ -30,10 +30,10 @@ html {
   // Cada valor es claro. Sin logos ni colores de marca (licencias sin verificar).
   @include mat.theme-overrides(
     (
-      primary: #3f4e1f,
+      primary: #34421a,
       on-primary: #ffffff,
-      primary-container: #d4e3ae,
-      on-primary-container: #141d00,
+      primary-container: #dfe6c6,
+      on-primary-container: #1a2209,
       secondary: #6b5e3c,
       on-secondary: #ffffff,
       secondary-container: #f0e2b8,
@@ -41,20 +41,20 @@ html {
       surface: #ffffff,
       background: #ffffff,
       on-surface: #1b1c15,
-      on-surface-variant: #46483a,
+      on-surface-variant: #474a3a,
       surface-container-low: #ffffff,
-      surface-container: #e8edd6,
-      surface-container-high: #dde4c5,
-      outline: #76786a,
-      outline-variant: #b6c092,
+      surface-container: #eff2e2,
+      surface-container-high: #e3e8cf,
+      outline: #6a6e5a,
+      outline-variant: #c9cfb0,
       body-medium-size: 1rem,
     )
   );
 
   // Colores de la aplicación (siempre acompañados de texto; nunca la única señal).
-  --app-bando-aliados-fondo: #dbe8f4;
-  --app-bando-aliados-texto: #1f4e79;
-  --app-bando-eje-fondo: #f3e1c4;
+  --app-bando-aliados-fondo: #dce9f7;
+  --app-bando-aliados-texto: #1b4b80;
+  --app-bando-eje-fondo: #f5e2c8;
   --app-bando-eje-texto: #6b4307;
   --app-podio-1: #f3e6a8;
   --app-podio-2: #e3e5e8;
@@ -66,18 +66,28 @@ html {
   --app-res-neutro-texto: var(--mat-sys-on-surface-variant);
 
   // Columna lateral (tono oliva) y tarjetas «cartón» de la dirección de diseño A.
-  --app-lateral-fondo: #2f3a1b;
-  --app-lateral-texto: #f3efe2;
-  --app-lateral-texto-suave: #d9d3bd;
-  --app-lateral-activo-fondo: #f3efe2;
-  --app-lateral-activo-texto: #2f3a1b;
+  --app-lateral-fondo: #34421a;
+  --app-lateral-texto: #f4f1e4;
+  --app-lateral-texto-suave: #d4d8bb;
+  --app-lateral-activo-fondo: #f4f1e4;
+  --app-lateral-activo-texto: #34421a;
   // Paneles de información (no son errores ni avisos emergentes): azul suave con icono «i».
-  --app-info-fondo: #e3edf8;
-  --app-info-borde: #9fbfdc;
-  --app-info-texto: #17436b;
+  --app-info-fondo: #e6eff8;
+  --app-info-borde: #8fb1d1;
+  --app-info-texto: #163f66;
   --app-tarjeta-fondo: var(--mat-sys-surface-container-low);
-  --app-tarjeta-borde: var(--mat-sys-outline-variant);
-  --app-tarjeta-sombra: 0 3px 0 #a9b585;
+  --app-tarjeta-borde: #7f8a5c;
+  --app-tarjeta-sombra: 0 3px 0 #b6be98;
+  // Mensajes de error y de éxito (siempre con texto).
+  --app-error-fondo: #fbe3e0;
+  --app-error-borde: #b3261e;
+  --app-error-texto: #6b1410;
+  --app-ok-fondo: #e2f1dc;
+  --app-ok-borde: #4d7c36;
+  --app-ok-texto: #1d4a16;
+  // Colores fijos de las hojas A4 (se ven y se imprimen igual).
+  --app-hoja-oliva: #34421a;
+  --app-hoja-linea: #c9cfb0;
 }
 
 body {
