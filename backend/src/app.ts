@@ -20,6 +20,7 @@ import { crearRutasRondas } from './rondas/rondas.routes';
 import { crearServicioRondas } from './rondas/rondas.service';
 import { crearRutasPublico, LIMITE_PUBLICO_POR_DEFECTO, type OpcionesLimitePublico } from './publico/publico.routes';
 import { crearServicioPublico } from './publico/publico.service';
+import { servirFrontend } from './frontend-estatico';
 import { crearRutasTorneo } from './torneo/torneo.routes';
 
 export interface Autenticacion {
@@ -42,11 +43,16 @@ export interface Dependencias {
   limitePublico?: OpcionesLimitePublico;
   /** Reloj del archivado en el histórico (determinista en los tests). */
   ahora?: () => Date;
+  /** Proxies de confianza delante de la API (0 = ninguno; ver `proxy.ts`). */
+  proxiesDeConfianza?: number;
+  /** Carpeta de la aplicación Angular compilada: si se indica, se sirve desde el mismo origen (ver `frontend-estatico.ts`). */
+  carpetaFrontend?: string;
 }
 
-export function crearApp({ repositorio, preferencias, historico, autenticacion, rng = Math.random, limitePublico = LIMITE_PUBLICO_POR_DEFECTO, ahora = () => new Date() }: Dependencias): express.Express {
+export function crearApp({ repositorio, preferencias, historico, autenticacion, rng = Math.random, limitePublico = LIMITE_PUBLICO_POR_DEFECTO, ahora = () => new Date(), proxiesDeConfianza = 0, carpetaFrontend }: Dependencias): express.Express {
   const app = express();
   app.disable('x-powered-by');
+  if (proxiesDeConfianza > 0) app.set('trust proxy', proxiesDeConfianza);
   // Cuerpos JSON de hasta 100 kB. La importación del histórico lleva su propio límite (mayor) y se lee después de comprobar la sesión.
   const jsonPequeno = express.json({ limit: '100kb' });
   app.use((req, res, next) => (req.path === '/api/v1/historico/importar' ? next() : jsonPequeno(req, res, next)));
@@ -81,6 +87,7 @@ export function crearApp({ repositorio, preferencias, historico, autenticacion, 
   api.use('/torneo', guard, crearRutasTorneo(repositorio, servicioHistorico));
   api.use('/historico', guard, crearRutasHistorico(servicioHistorico));
   app.use('/api/v1', api);
+  if (carpetaFrontend) app.use(servirFrontend(carpetaFrontend));
 
   app.use(noEncontrado);
   app.use(manejarErrores);

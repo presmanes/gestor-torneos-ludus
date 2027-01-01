@@ -5,6 +5,10 @@
 ~$*
 .~lock.*
 
+# Copias de seguridad de la base de datos (contienen datos de jugadores)
+copias/
+*.dump
+
 # Secretos y configuración local
 .env
 .env.*

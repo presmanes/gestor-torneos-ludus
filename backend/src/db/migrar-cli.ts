@@ -1,5 +1,5 @@
-import { fileURLToPath } from 'node:url';
 import { Pool } from 'pg';
+import { carpetaMigraciones } from './carpeta-migraciones';
 import { migrar } from './migrar';
 
 const url = process.env['DATABASE_URL'];
@@ -10,7 +10,7 @@ if (!url) {
 
 const pool = new Pool({ connectionString: url });
 try {
-  const aplicadas = await migrar(pool, fileURLToPath(new URL('../../../db/migrations', import.meta.url)));
+  const aplicadas = await migrar(pool, carpetaMigraciones());
   console.log(aplicadas.length ? `Migraciones aplicadas: ${aplicadas.join(', ')}` : 'No hay migraciones pendientes.');
 } catch (e) {
   console.error(e instanceof Error ? e.message : e);

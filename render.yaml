@@ -1,0 +1,36 @@
+# Blueprint de Render: un servicio web Node (API + aplicación Angular, mismo origen) y PostgreSQL. Sin Docker.
+# Región fija para los dos (no se puede cambiar después): frankfurt, la más cercana y dentro de la UE (datos de jugadores).
+# Los planes `free` son para probar: la base de datos gratuita caduca a los 30 días y se borra 14 días después.
+databases:
+  - name: gestor-torneos-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: '18'
+
+services:
+  - type: web
+    name: gestor-torneos
+    runtime: node
+    plan: free
+    region: frankfurt
+    # Despliegue manual desde el panel de Render (nada se publica con cada push).
+    autoDeployTrigger: 'off'
+    # `--include=dev`: con NODE_ENV=production `npm ci` omitiría tsc, esbuild y Angular CLI, que el build necesita.
+    buildCommand: npm ci --include=dev --prefix frontend && npm run build --prefix frontend && npm ci --include=dev --prefix backend && npm run build --prefix backend
+    # Las migraciones (idempotentes) se aplican al arrancar: `preDeployCommand` no existe en el plan gratuito.
+    startCommand: npm run migrar:produccion --prefix backend && npm start --prefix backend
+    healthCheckPath: /api/v1/salud
+    envVars:
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: NODE_ENV
+        value: production
+      # Un proxy de Render delante: la cookie `Secure` y el límite por IP dependen de esto. Comprobar tras el primer despliegue.
+      - key: TRUST_PROXY
+        value: '1'
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gestor-torneos-db
+          property: connectionString

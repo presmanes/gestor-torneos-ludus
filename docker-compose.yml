@@ -2,7 +2,7 @@
 # La contraseña sale de `.env` (no versionado): copia `.env.example` a `.env` y cámbiala.
 services:
   postgres:
-    image: postgres:18
+    image: postgres:18.7
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-gestor}

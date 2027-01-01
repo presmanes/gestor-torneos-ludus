@@ -1,5 +1,5 @@
-import { fileURLToPath } from 'node:url';
 import { Pool } from 'pg';
+import { carpetaMigraciones } from '../db/carpeta-migraciones';
 import { migracionesPendientes } from '../db/migrar';
 import { crearOrganizador } from './crear-organizador';
 import { crearRepositorioOrganizadoresPostgres } from './organizadores.repositorio.postgres';
@@ -44,7 +44,7 @@ if (!process.stdin.isTTY) {
 
 const pool = new Pool({ connectionString: url });
 try {
-  const pendientes = await migracionesPendientes(pool, fileURLToPath(new URL('../../../db/migrations', import.meta.url)));
+  const pendientes = await migracionesPendientes(pool, carpetaMigraciones());
   if (pendientes.length > 0) throw new Error(`Faltan migraciones: ${pendientes.join(', ')}. Ejecuta \`npm run migrar\`.`);
   const usuario = await leer('Usuario: ', false);
   const contrasena = await leer('Contraseña (mínimo 8 caracteres): ', true);
