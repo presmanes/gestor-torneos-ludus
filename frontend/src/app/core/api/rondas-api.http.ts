@@ -1,8 +1,8 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
-import { OpcionesSorteo, Ronda } from '../models/ronda';
-import { ResultadoBorradoRonda, ResultadoSorteo, RondasApi } from './rondas-api';
+import { DatosMesa, MesaRonda, OpcionesSorteo, Ronda } from '../models/ronda';
+import { ResultadoBorradoRonda, ResultadoGuardarMesa, ResultadoSorteo, RondasApi } from './rondas-api';
 
 const URL = '/api/v1/torneo/rondas';
 const SIN_SERVIDOR = 'No se pudo contactar con el servidor. Inténtalo de nuevo.';
@@ -45,6 +45,13 @@ export class RondasApiHttp extends RondasApi {
     return this.#http.delete<void>(`${URL}/ultima`).pipe(
       map((): ResultadoBorradoRonda => ({ ok: true })),
       catchError(e => of<ResultadoBorradoRonda>({ ok: false, error: rechazo(e).error })),
+    );
+  }
+
+  override guardarMesa(ronda: number, mesa: number, datos: DatosMesa): Observable<ResultadoGuardarMesa> {
+    return this.#http.put<MesaRonda>(`${URL}/${ronda}/mesas/${mesa}`, datos).pipe(
+      map((m): ResultadoGuardarMesa => ({ ok: true, mesa: m })),
+      catchError(e => of<ResultadoGuardarMesa>({ ok: false, error: rechazo(e).error })),
     );
   }
 }

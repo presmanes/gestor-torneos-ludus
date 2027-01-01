@@ -49,4 +49,32 @@ describe('rondas sobre PostgreSQL', () => {
       // Los jugadores siguen ahí (borrar la ronda no toca a los participantes).
       expect((await api().get('/api/v1/jugadores').set('Cookie', cookie)).body).toHaveLength(4);
     }));
+
+  it('los resultados de las mesas persisten entre «reinicios» y se pueden corregir o quitar', () =>
+    conEsquemaMigrado(async pool => {
+      await crearOrganizador(crearRepositorioOrganizadoresPostgres(pool), USUARIO, CONTRASENA, COSTE_TEST);
+      const entrada = await request(nuevaApp(pool)).post('/api/v1/auth/login').send({ usuario: USUARIO, contrasena: CONTRASENA });
+      const cookie = (entrada.headers['set-cookie'] as unknown as string[]).map(c => c.split(';')[0]!).join('; ');
+      const api = () => request(nuevaApp(pool));
+      for (const [nombre, club] of [['Ana Prueba', 'Club A'], ['Berta Prueba', 'Club B'], ['Carla Prueba', 'Club C']]) {
+        await api().post('/api/v1/jugadores').set('Cookie', cookie).send({ nombre, club, ejercito: '' });
+      }
+      const sorteo = await api().post('/api/v1/torneo/rondas').set('Cookie', cookie).send({});
+      const conRival = sorteo.body.ronda.mesas.find((m: { b: unknown }) => m.b !== null).mesa;
+      const descanso = sorteo.body.ronda.mesas.find((m: { b: unknown }) => m.b === null).mesa;
+
+      const cuerpo = { resultado: 'E', dados: { a: 10, b: 10 }, secundario: { a: false, b: true } };
+      expect((await api().put(`/api/v1/torneo/rondas/1/mesas/${conRival}`).set('Cookie', cookie).send(cuerpo)).status).toBe(200);
+      const leida = (await api().get('/api/v1/torneo/rondas').set('Cookie', cookie)).body[0].mesas[conRival - 1];
+      expect([leida.resultado, leida.dados, leida.secundario]).toEqual(['E', { a: 10, b: 10 }, { a: false, b: true }]);
+
+      expect((await api().put(`/api/v1/torneo/rondas/1/mesas/${descanso}`).set('Cookie', cookie).send(cuerpo)).status).toBe(409);
+      expect((await api().post('/api/v1/torneo/rondas/ultima/resorteo').set('Cookie', cookie)).status).toBe(409);
+
+      await api().put(`/api/v1/torneo/rondas/1/mesas/${conRival}`).set('Cookie', cookie)
+        .send({ resultado: '', dados: { a: null, b: null }, secundario: { a: false, b: false } });
+      const vaciada = (await api().get('/api/v1/torneo/rondas').set('Cookie', cookie)).body[0].mesas[conRival - 1];
+      expect([vaciada.resultado, vaciada.dados]).toEqual(['', { a: null, b: null }]);
+      expect((await api().post('/api/v1/torneo/rondas/ultima/resorteo').set('Cookie', cookie)).status).toBe(200);
+    }));
 });

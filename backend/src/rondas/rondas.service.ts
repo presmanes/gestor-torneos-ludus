@@ -1,9 +1,9 @@
-import { BYE, generateRound, type Ronda, type TorneoMotor } from '@gestor-torneos/engine';
+import { BYE, generateRound, type Mesa, type Num, type Resultado, type Ronda, type TorneoMotor } from '@gestor-torneos/engine';
 import { ErrorApi } from '../errores';
 import type { RepositorioTorneo, TorneoActivo } from '../jugadores/jugadores.repositorio';
 import type { Preferencias } from '../preferencias/preferencias';
 import type { RepositorioPreferencias } from '../preferencias/preferencias.repositorio';
-import type { SorteoEntrada } from './rondas.esquemas';
+import type { MesaEntrada, SorteoEntrada } from './rondas.esquemas';
 
 export interface MesaDto {
   mesa: number;
@@ -11,6 +11,11 @@ export interface MesaDto {
   /** `null` = descanso (BYE). */
   b: { id: string; nombre: string } | null;
   forzada: boolean;
+  /** `''` = sin resultado. */
+  resultado: Resultado;
+  /** `null` = sin introducir. */
+  dados: { a: number | null; b: number | null };
+  secundario: { a: boolean; b: boolean };
 }
 export interface RondaDto { numero: number; mesas: MesaDto[] }
 export interface ResultadoSorteo { ronda: RondaDto; avisos: string[] }
@@ -30,18 +35,27 @@ const motorDe = (t: TorneoActivo, p: Preferencias, rounds: Ronda[]): TorneoMotor
   clubExceptions: p.clubesExentos,
 });
 
-const aDto = (t: TorneoActivo, r: Ronda, numero: number): RondaDto => {
+/** Valor tecleado del motor (`''`, número o texto numérico) → número o `null`. */
+const numeroODefecto = (v: Num): number | null => {
+  if (v === '' || v === null || v === undefined) return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+};
+
+const mesaADto = (t: TorneoActivo, m: Mesa, i: number): MesaDto => {
   const nombre = (id: string): string => t.players.find(p => p.id === id)?.name ?? '';
   return {
-    numero,
-    mesas: r.matches.map((m, i): MesaDto => ({
-      mesa: i + 1,
-      a: { id: m.a, nombre: nombre(m.a) },
-      b: m.b === BYE ? null : { id: m.b, nombre: nombre(m.b) },
-      forzada: !!m.forced,
-    })),
+    mesa: i + 1,
+    a: { id: m.a, nombre: nombre(m.a) },
+    b: m.b === BYE ? null : { id: m.b, nombre: nombre(m.b) },
+    forzada: !!m.forced,
+    resultado: m.res,
+    dados: { a: numeroODefecto(m.da), b: numeroODefecto(m.db) },
+    secundario: { a: !!m.sa, b: !!m.sb },
   };
 };
+
+const aDto = (t: TorneoActivo, r: Ronda, numero: number): RondaDto => ({ numero, mesas: r.matches.map((m, i) => mesaADto(t, m, i)) });
 
 const sinRondas = (): ErrorApi => new ErrorApi(404, 'NO_ENCONTRADO', 'No hay rondas generadas.');
 
@@ -86,6 +100,23 @@ export function crearServicioRondas(repo: RepositorioTorneo, preferencias: Repos
       torneo.rounds = [...previas, ronda];
       await repo.guardar(torneo);
       return { ronda: aDto(torneo, ronda, torneo.rounds.length), avisos };
+    },
+
+    /** Guarda el resultado de una mesa (reemplazo completo). Cualquier ronda es editable; un descanso no tiene resultado. */
+    async guardarMesa(numero: number, mesa: number, entrada: MesaEntrada): Promise<MesaDto> {
+      const torneo = await repo.cargar();
+      const ronda = torneo.rounds[numero - 1];
+      if (!ronda) throw new ErrorApi(404, 'NO_ENCONTRADO', 'La ronda no existe.');
+      const m = ronda.matches[mesa - 1];
+      if (!m) throw new ErrorApi(404, 'NO_ENCONTRADO', 'La mesa no existe.');
+      if (m.b === BYE) throw new ErrorApi(409, 'REGLA_NEGOCIO', 'Un descanso no tiene resultado.');
+      m.res = entrada.resultado;
+      m.da = entrada.dados.a ?? '';
+      m.db = entrada.dados.b ?? '';
+      m.sa = entrada.secundario.a;
+      m.sb = entrada.secundario.b;
+      await repo.guardar(torneo);
+      return mesaADto(torneo, m, mesa - 1);
     },
 
     async borrarUltima(): Promise<void> {

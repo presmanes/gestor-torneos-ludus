@@ -8,7 +8,7 @@ import { RondasApi } from '../../../core/api/rondas-api';
 import { RondasApiMemoria } from '../../../core/api/rondas-api.memoria';
 import { JugadorOrg } from '../../../core/models/jugador-org';
 import { Preferencias } from '../../../core/models/preferencias';
-import { Ronda } from '../../../core/models/ronda';
+import { Ronda, SIN_RESULTADO } from '../../../core/models/ronda';
 import { HojaInicioPagina } from './hoja-inicio';
 
 const PREFERENCIAS: Preferencias = {
@@ -27,8 +27,8 @@ describe('HojaInicioPagina', () => {
   const ronda1 = (todos: JugadorOrg[]): Ronda => ({
     numero: 1,
     mesas: [
-      { mesa: 1, a: { id: todos[0]!.id, nombre: todos[0]!.nombre }, b: { id: todos[1]!.id, nombre: todos[1]!.nombre }, forzada: false },
-      { mesa: 2, a: { id: todos[2]!.id, nombre: todos[2]!.nombre }, b: null, forzada: false },
+      { mesa: 1, a: { id: todos[0]!.id, nombre: todos[0]!.nombre }, b: { id: todos[1]!.id, nombre: todos[1]!.nombre }, forzada: false, ...SIN_RESULTADO },
+      { mesa: 2, a: { id: todos[2]!.id, nombre: todos[2]!.nombre }, b: null, forzada: false, ...SIN_RESULTADO },
     ],
   });
 
@@ -141,7 +141,7 @@ describe('HojaInicioPagina', () => {
   it('solo muestra la ronda 1 aunque haya más rondas', async () => {
     const { hoja, texto, todos } = await abrir({
       conRonda: true,
-      antes: () => { rondas.rondas.push({ numero: 2, mesas: [{ mesa: 1, a: { id: 'x1', nombre: 'Solo Ronda Dos' }, b: { id: 'x2', nombre: 'Otro Ronda Dos' }, forzada: false }] }); },
+      antes: () => { rondas.rondas.push({ numero: 2, mesas: [{ mesa: 1, a: { id: 'x1', nombre: 'Solo Ronda Dos' }, b: { id: 'x2', nombre: 'Otro Ronda Dos' }, forzada: false, ...SIN_RESULTADO }] }); },
     });
     expect(texto(hoja()!.querySelector('.emparejamientos h3'))).toBe('Emparejamientos · Ronda 1');
     expect(hoja()!.textContent).not.toContain('Solo Ronda Dos');

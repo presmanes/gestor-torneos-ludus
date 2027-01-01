@@ -6,19 +6,19 @@ import { JugadoresApi } from '../../../core/api/jugadores-api';
 import { JugadoresApiMemoria } from '../../../core/api/jugadores-api.memoria';
 import { ResultadoSorteo, RondasApi } from '../../../core/api/rondas-api';
 import { RondasApiMemoria } from '../../../core/api/rondas-api.memoria';
-import { Ronda } from '../../../core/models/ronda';
+import { Ronda, SIN_RESULTADO } from '../../../core/models/ronda';
 import { RondasPagina } from './rondas';
 
 const n = (id: string, nombre: string) => ({ id, nombre });
 const RONDA_1: Ronda = {
   numero: 1,
   mesas: [
-    { mesa: 1, a: n('j1', 'Aldo Pruebas'), b: n('j2', 'Berta Pruebas'), forzada: true },
-    { mesa: 2, a: n('j3', 'Carlos Pruebas'), b: n('j4', 'Diana Pruebas'), forzada: false },
-    { mesa: 3, a: n('j5', 'Elena Pruebas'), b: null, forzada: false },
+    { mesa: 1, a: n('j1', 'Aldo Pruebas'), b: n('j2', 'Berta Pruebas'), forzada: true, ...SIN_RESULTADO },
+    { mesa: 2, a: n('j3', 'Carlos Pruebas'), b: n('j4', 'Diana Pruebas'), forzada: false, ...SIN_RESULTADO },
+    { mesa: 3, a: n('j5', 'Elena Pruebas'), b: null, forzada: false, ...SIN_RESULTADO },
   ],
 };
-const RONDA_2: Ronda = { numero: 2, mesas: [{ mesa: 1, a: n('j2', 'Berta Pruebas'), b: n('j3', 'Carlos Pruebas'), forzada: false }] };
+const RONDA_2: Ronda = { numero: 2, mesas: [{ mesa: 1, a: n('j2', 'Berta Pruebas'), b: n('j3', 'Carlos Pruebas'), forzada: false, ...SIN_RESULTADO }] };
 
 describe('RondasPagina', () => {
   let rondas: RondasApiMemoria;
@@ -75,17 +75,20 @@ describe('RondasPagina', () => {
     const { el, secciones } = await abrir({ rondas: [RONDA_1, RONDA_2] });
     expect(secciones().map(s => s.querySelector('h2')?.textContent?.trim())).toEqual(['Ronda 1', 'Ronda 2']);
     const filas = Array.from(secciones()[0]!.querySelectorAll('tbody tr')).map(f => Array.from(f.querySelectorAll('td')).map(c => c.textContent?.replace(/\s+/g, ' ').trim()));
-    expect(filas[0]).toEqual(['1 fijado', 'Aldo Pruebas', 'Berta Pruebas']);
-    expect(filas[1]).toEqual(['2', 'Carlos Pruebas', 'Diana Pruebas']);
+    // Las tres primeras celdas son el emparejamiento; el resto son los campos de resultado (ver rondas-resultados.spec.ts).
+    expect(filas[0]!.slice(0, 3)).toEqual(['1 fijado', 'Aldo Pruebas', 'Berta Pruebas']);
+    expect(filas[1]!.slice(0, 3)).toEqual(['2', 'Carlos Pruebas', 'Diana Pruebas']);
     expect(filas[2]![1]).toBe('Elena Pruebas');
     expect(filas[2]![2]).toContain('Descansa (BYE)');
+    expect(filas.map(f => f.length)).toEqual([9, 9, 4]);
     expect(secciones()[0]!.querySelectorAll('.fijado')).toHaveLength(1);
     expect(el.querySelector('h2.sorteo')?.textContent?.trim()).toBe('Generar ronda 3');
   });
 
   it('solo la última ronda ofrece «Volver a sortear» y «Borrar ronda»', async () => {
     const { secciones } = await abrir({ rondas: [RONDA_1, RONDA_2] });
-    const textos = (i: number) => Array.from(secciones()[i]!.querySelectorAll('button')).map(b => b.textContent?.trim());
+    // Solo los botones de la cabecera de la ronda: cada mesa con rival lleva además su «Guardar».
+    const textos = (i: number) => Array.from(secciones()[i]!.querySelectorAll('.cabecera-ronda button')).map(b => b.textContent?.trim());
     expect(textos(0)).toEqual([]);
     expect(textos(1)).toEqual(['Volver a sortear', 'Borrar ronda']);
   });

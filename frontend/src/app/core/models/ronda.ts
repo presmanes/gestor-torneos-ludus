@@ -1,7 +1,21 @@
 /** Rondas del torneo (zona de organizador). Misma forma que la API `/api/v1/torneo/rondas`. */
 export interface JugadorMesa { id: string; nombre: string }
 
-export interface MesaRonda {
+/** `''` = sin resultado. «A» y «B» son el jugador 1 y el jugador 2 de la mesa. El abandono no está contemplado todavía. */
+export type Resultado = '' | 'A' | 'B' | 'E';
+
+/** Lo que se anota de una mesa. `dados` a `null` = sin introducir. */
+export interface DatosMesa {
+  resultado: Resultado;
+  dados: { a: number | null; b: number | null };
+  secundario: { a: boolean; b: boolean };
+}
+
+export const SIN_RESULTADO: Readonly<DatosMesa> = { resultado: '', dados: { a: null, b: null }, secundario: { a: false, b: false } };
+/** Máximo de dados que acepta el servidor. */
+export const MAX_DADOS = 99;
+
+export interface MesaRonda extends DatosMesa {
   mesa: number;
   a: JugadorMesa;
   /** `null` = descanso (BYE). */

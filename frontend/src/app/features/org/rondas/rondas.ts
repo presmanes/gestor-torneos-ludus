@@ -6,14 +6,15 @@ import { forkJoin } from 'rxjs';
 import { JugadoresApi } from '../../../core/api/jugadores-api';
 import { ResultadoSorteo, RondasApi } from '../../../core/api/rondas-api';
 import { JugadorOrg } from '../../../core/models/jugador-org';
-import { Fijado, MAX_FIJADOS, MAX_RONDAS, Ronda } from '../../../core/models/ronda';
+import { Fijado, MAX_FIJADOS, MAX_RONDAS, MesaRonda, Ronda } from '../../../core/models/ronda';
 import { ConfirmarDialogo, DatosConfirmacion } from './confirmar-dialogo';
+import { MesaFila } from './mesa-fila';
 
 const DESCANSA = 'descansa';
 
 @Component({
   selector: 'app-rondas',
-  imports: [ReactiveFormsModule, MatButton],
+  imports: [ReactiveFormsModule, MatButton, MesaFila],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './rondas.scss',
   template: `
@@ -46,24 +47,27 @@ const DESCANSA = 'descansa';
           <h2 [id]="'ronda-' + r.numero">Ronda {{ r.numero }}</h2>
           @if (ultima) {
             <div class="acciones">
-              <button mat-stroked-button type="button" [disabled]="enviando()" (click)="resortear()">Volver a sortear</button>
-              <button mat-stroked-button type="button" aria-haspopup="dialog" [disabled]="enviando()" (click)="pedirBorrado(r)">Borrar ronda</button>
+              <button mat-stroked-button type="button" [disabled]="enviando() || tieneResultados(r)" (click)="resortear()">Volver a sortear</button>
+              <button mat-stroked-button type="button" aria-haspopup="dialog" [disabled]="enviando() || tieneResultados(r)" (click)="pedirBorrado(r)">Borrar ronda</button>
             </div>
           }
         </div>
+        @if (ultima && tieneResultados(r)) {
+          <p class="mut">Esta ronda ya tiene resultados: no se puede volver a sortear ni borrar.</p>
+        }
         <div class="tabla-scroll">
           <table>
             <caption class="visually-hidden">Emparejamientos de la ronda {{ r.numero }}</caption>
             <thead>
-              <tr><th scope="col">Mesa</th><th scope="col">Jugador 1</th><th scope="col">Jugador 2</th></tr>
+              <tr>
+                <th scope="col">Mesa</th><th scope="col">Jugador 1</th><th scope="col">Jugador 2</th>
+                <th scope="col">Resultado</th><th scope="col">Dados J1</th><th scope="col">Dados J2</th>
+                <th scope="col">Secundario J1</th><th scope="col">Secundario J2</th><th scope="col"><span class="visually-hidden">Guardar</span></th>
+              </tr>
             </thead>
             <tbody>
               @for (m of r.mesas; track m.mesa) {
-                <tr [class.bye]="!m.b">
-                  <td>{{ m.mesa }}@if (m.forzada) {&ngsp;<span class="fijado">fijado</span>}</td>
-                  <td>{{ m.a.nombre }}</td>
-                  <td>{{ m.b ? m.b.nombre : 'Descansa (BYE)' }}</td>
-                </tr>
+                <tr app-mesa-fila [ronda]="r.numero" [mesa]="m" (mesaGuardada)="reemplazarMesa(r.numero, $event)"></tr>
               }
             </tbody>
           </table>
@@ -192,6 +196,15 @@ export class RondasPagina implements OnInit {
       if (r.ok) { this.rondas.update(l => [...l.slice(0, -1), r.ronda]); this.avisos.set(r.avisos); }
       else this.error.set(r.error);
     });
+  }
+
+  /** Una mesa con rival y resultado. Dados y secundario sin resultado no cuentan (igual que en el servidor). */
+  protected tieneResultados(r: Ronda): boolean {
+    return r.mesas.some(m => m.b && m.resultado !== '');
+  }
+
+  protected reemplazarMesa(numero: number, mesa: MesaRonda): void {
+    this.rondas.update(l => l.map(r => (r.numero === numero ? { ...r, mesas: r.mesas.map(m => (m.mesa === mesa.mesa ? mesa : m)) } : r)));
   }
 
   protected pedirBorrado(r: Ronda): void {

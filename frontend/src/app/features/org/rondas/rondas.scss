@@ -18,3 +18,10 @@ select { min-height: 2.5rem; padding: 0 0.5rem; font: inherit; }
 .avisos h2 { font-size: 1rem; margin: 0 0 0.25rem; }
 .avisos ul { margin: 0; padding-left: 1.25rem; }
 .mut { margin: 0.5rem 0; }
+
+select, input.dados { font: inherit; }
+input.dados { width: 4.5rem; min-height: 2.5rem; padding: 0 0.5rem; }
+input[type='checkbox'] { width: 1.25rem; height: 1.25rem; }
+.accion { min-width: 8rem; }
+.accion .error { margin: 0.4rem 0 0; padding: 0.25rem 0.5rem; font-size: 0.85em; }
+.guardada { margin: 0.4rem 0 0; font-size: 0.85em; color: var(--mat-sys-primary); }

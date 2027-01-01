@@ -20,6 +20,8 @@ const jugador = (id: string, club: string, baja = false): Jugador => ({ id, name
 const jugadores = (...clubes: string[]): Jugador[] => clubes.map((c, i) => jugador(`p${i + 1}`, c));
 const mesa = (a: string, b: string, res: Mesa['res'] = ''): Mesa => ({ a, b, res });
 const BYE = '__BYE__';
+/** Una mesa sin resultados introducidos (U9: las mesas exponen resultado, dados y secundario). */
+const SIN_RESULTADO = { resultado: '', dados: { a: null, b: null }, secundario: { a: false, b: false } };
 const rondaCon = (...mesas: Mesa[]): Ronda => ({ matches: mesas });
 
 const abrir = (inicial: { players?: Jugador[]; rounds?: Ronda[] } = {}, extra: { semilla?: number } = {}) => {
@@ -55,8 +57,8 @@ describe('GET /torneo/rondas', () => {
     expect(r.body).toEqual([{
       numero: 1,
       mesas: [
-        { mesa: 1, a: { id: 'p1', nombre: 'Jugador p1' }, b: { id: 'p2', nombre: 'Jugador p2' }, forzada: true },
-        { mesa: 2, a: { id: 'p3', nombre: 'Jugador p3' }, b: null, forzada: false },
+        { mesa: 1, a: { id: 'p1', nombre: 'Jugador p1' }, b: { id: 'p2', nombre: 'Jugador p2' }, forzada: true, ...SIN_RESULTADO },
+        { mesa: 2, a: { id: 'p3', nombre: 'Jugador p3' }, b: null, forzada: false, ...SIN_RESULTADO },
       ],
     }]);
   });

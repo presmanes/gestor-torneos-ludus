@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { Ronda } from '../models/ronda';
+import { DatosMesa, MesaRonda, Ronda, SIN_RESULTADO } from '../models/ronda';
 import { RondasApi } from './rondas-api';
 import { RondasApiHttp } from './rondas-api.http';
 
@@ -11,8 +11,8 @@ const SIN_SERVIDOR = 'No se pudo contactar con el servidor. Inténtalo de nuevo.
 const ronda: Ronda = {
   numero: 1,
   mesas: [
-    { mesa: 1, a: { id: 'p1', nombre: 'Aldo Pruebas' }, b: { id: 'p2', nombre: 'Berta Pruebas' }, forzada: true },
-    { mesa: 2, a: { id: 'p3', nombre: 'Carlos Pruebas' }, b: null, forzada: false },
+    { mesa: 1, a: { id: 'p1', nombre: 'Aldo Pruebas' }, b: { id: 'p2', nombre: 'Berta Pruebas' }, forzada: true, ...SIN_RESULTADO },
+    { mesa: 2, a: { id: 'p3', nombre: 'Carlos Pruebas' }, b: null, forzada: false, ...SIN_RESULTADO },
   ],
 };
 const errorApi = (codigo: string, mensaje: string) => ({ error: { codigo, mensaje } });
@@ -119,5 +119,45 @@ describe('RondasApiHttp', () => {
       http.expectOne(url).flush('<html>proxy</html>', { status: 409, statusText: 'Conflict' });
       expect(await p3).toEqual({ ok: false, error: SIN_SERVIDOR });
     }
+  });
+
+  describe('guardarMesa', () => {
+    const datos: DatosMesa = { resultado: 'A', dados: { a: 12, b: null }, secundario: { a: true, b: false } };
+    const mesaGuardada: MesaRonda = { mesa: 1, a: { id: 'p1', nombre: 'Aldo Pruebas' }, b: { id: 'p2', nombre: 'Berta Pruebas' }, forzada: false, ...datos };
+    const URL_MESA = `${URL}/1/mesas/1`;
+
+    it('PUT /torneo/rondas/:n/mesas/:mesa con los datos completos; 200 → { ok: true, mesa }', async () => {
+      const p = firstValueFrom(api.guardarMesa(1, 1, datos));
+      const req = http.expectOne(URL_MESA);
+      expect(req.request.method).toBe('PUT');
+      expect(req.request.body).toEqual(datos);
+      req.flush(mesaGuardada);
+      expect(await p).toEqual({ ok: true, mesa: mesaGuardada });
+    });
+
+    it('usa el número de ronda y de mesa en la URL', async () => {
+      const p = firstValueFrom(api.guardarMesa(3, 7, datos));
+      http.expectOne(`${URL}/3/mesas/7`).flush(mesaGuardada);
+      await p;
+    });
+
+    it.each([[400, 'VALIDACION', 'Datos no válidos.'], [404, 'NO_ENCONTRADO', 'La mesa no existe.'], [409, 'REGLA_NEGOCIO', 'Un descanso no tiene resultado.']])(
+      '%s → { ok: false, error } con el mensaje del servidor', async (status, codigo, mensaje) => {
+        const p = firstValueFrom(api.guardarMesa(1, 1, datos));
+        http.expectOne(URL_MESA).flush(errorApi(codigo, mensaje), { status, statusText: 'Error' });
+        expect(await p).toEqual({ ok: false, error: mensaje });
+      });
+
+    it('500, sin red o un cuerpo inesperado → mensaje genérico', async () => {
+      const p1 = firstValueFrom(api.guardarMesa(1, 1, datos));
+      http.expectOne(URL_MESA).flush(errorApi('INTERNO', 'Error interno del servidor.'), { status: 500, statusText: 'Server Error' });
+      expect(await p1).toEqual({ ok: false, error: SIN_SERVIDOR });
+      const p2 = firstValueFrom(api.guardarMesa(1, 1, datos));
+      http.expectOne(URL_MESA).error(new ProgressEvent('error'));
+      expect(await p2).toEqual({ ok: false, error: SIN_SERVIDOR });
+      const p3 = firstValueFrom(api.guardarMesa(1, 1, datos));
+      http.expectOne(URL_MESA).flush('<html>proxy</html>', { status: 409, statusText: 'Conflict' });
+      expect(await p3).toEqual({ ok: false, error: SIN_SERVIDOR });
+    });
   });
 });
