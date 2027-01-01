@@ -47,7 +47,6 @@ describe('rutas', () => {
   ];
   const ORGANIZADOR: [string, string][] = [
     ['/org/estadisticas', 'Estadísticas de inicio'],
-    ['/org/hoja-inicio', 'Hoja de inicio'],
     ['/org/final', 'Final'],
     ['/org/diplomas', 'Diplomas'],
     ['/org/premios', 'Sorteo de premios y deportividad'],
@@ -65,6 +64,12 @@ describe('rutas', () => {
     expect(h1()).toBe('Jugadores');
     expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
     expect(harness.routeNativeElement?.querySelectorAll('tbody tr').length).toBe(5);
+  });
+
+  it('/org/hoja-inicio es la hoja de inicio del organizador (no un «Próximamente»)', async () => {
+    await harness.navigateByUrl('/org/hoja-inicio');
+    expect(h1()).toBe('Hoja de inicio');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
   });
 
   it('/org/rondas es la pantalla de rondas del organizador (no un «Próximamente»)', async () => {

@@ -5,7 +5,7 @@ import { guardOrganizador } from './core/auth/guard-organizador';
 import { SECCIONES_ORGANIZADOR, SECCIONES_PUBLICAS } from './core/navegacion/secciones';
 
 /** Secciones de organizador que ya tienen pantalla propia (el resto usa la página «Próximamente»). */
-const IMPLEMENTADAS: ReadonlySet<string> = new Set(['org/jugadores', 'org/rondas', 'org/preferencias']);
+const IMPLEMENTADAS: ReadonlySet<string> = new Set(['org/jugadores', 'org/rondas', 'org/hoja-inicio', 'org/preferencias']);
 
 const proximamente = () => import('./features/proximamente/proximamente').then(m => m.Proximamente);
 
@@ -23,6 +23,7 @@ export const routes: Routes = [
       { path: 'org', loadComponent: () => import('./features/org/org-inicio/org-inicio').then(m => m.OrgInicio) },
       { path: 'org/jugadores', loadComponent: () => import('./features/org/jugadores/jugadores').then(m => m.Jugadores) },
       { path: 'org/rondas', loadComponent: () => import('./features/org/rondas/rondas').then(m => m.RondasPagina) },
+      { path: 'org/hoja-inicio', loadComponent: () => import('./features/org/hoja-inicio/hoja-inicio').then(m => m.HojaInicioPagina) },
       { path: 'org/preferencias', loadComponent: () => import('./features/org/preferencias/preferencias').then(m => m.PreferenciasPagina) },
       ...SECCIONES_ORGANIZADOR.filter(s => !IMPLEMENTADAS.has(s.ruta)).map(s => ({ path: s.ruta, loadComponent: proximamente, data: { titulo: s.titulo } })),
     ],
