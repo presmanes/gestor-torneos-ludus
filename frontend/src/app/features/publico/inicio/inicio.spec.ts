@@ -26,14 +26,14 @@ describe('Inicio (vista pública)', () => {
     const el = await crear();
     const h2s = Array.from(el.querySelectorAll('h2')).map(h => h.textContent?.trim());
     expect(h2s).toContain('Emparejamientos de la ronda 3');
-    expect(el.querySelectorAll('app-mesas-tabla tbody tr').length).toBe(5);
+    expect(el.querySelectorAll('app-mesas-tabla ol > li').length).toBe(5);
     expect(el.querySelector('a[href="/rondas/3"]')).not.toBeNull();
   });
 
   it('muestra la clasificación completa', async () => {
     const el = await crear();
     expect(Array.from(el.querySelectorAll('h2')).map(h => h.textContent?.trim())).toContain('Clasificación');
-    expect(el.querySelectorAll('app-clasificacion-tabla tbody tr').length).toBe(9);
+    expect(el.querySelectorAll('app-clasificacion-tabla ol > li').length).toBe(9);
   });
 
   it('enlaza a las rondas ya generadas', async () => {

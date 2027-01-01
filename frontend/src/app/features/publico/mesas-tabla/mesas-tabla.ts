@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { MatTableModule } from '@angular/material/table';
 import { JugadorPublico, MesaPublica } from '../../../core/models/torneo-publico';
 
 interface FilaMesa {
@@ -15,45 +14,27 @@ const VACIO = '—';
 
 @Component({
   selector: 'app-mesas-tabla',
-  imports: [MatTableModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './mesas-tabla.scss',
   template: `
-    <div class="tabla-scroll">
-      <table mat-table [dataSource]="filas()">
-        <caption class="visually-hidden">Mesas de la ronda</caption>
-
-        <ng-container matColumnDef="mesa">
-          <th mat-header-cell *matHeaderCellDef scope="col" class="num">Mesa</th>
-          <td mat-cell *matCellDef="let f" class="num">{{ f.mesa }}</td>
-        </ng-container>
-        <ng-container matColumnDef="jugador1">
-          <th mat-header-cell *matHeaderCellDef scope="col">Jugador 1</th>
-          <td mat-cell *matCellDef="let f">{{ f.jugador1 }}</td>
-        </ng-container>
-        <ng-container matColumnDef="jugador2">
-          <th mat-header-cell *matHeaderCellDef scope="col">Jugador 2</th>
-          <td mat-cell *matCellDef="let f">{{ f.jugador2 }}</td>
-        </ng-container>
-        <ng-container matColumnDef="resultado">
-          <th mat-header-cell *matHeaderCellDef scope="col">Resultado</th>
-          <td mat-cell *matCellDef="let f"><span class="res" [class]="'res res-' + f.tipo">{{ f.resultado }}</span></td>
-        </ng-container>
-        <ng-container matColumnDef="dados">
-          <th mat-header-cell *matHeaderCellDef scope="col" class="num">Dados</th>
-          <td mat-cell *matCellDef="let f" class="num">{{ f.dados }}</td>
-        </ng-container>
-
-        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
-        <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
-      </table>
+    <div class="tarjeta">
+      <ol class="mesas-publicas" aria-label="Mesas de la ronda">
+        @for (f of filas(); track f.mesa) {
+          <li [class.descanso]="f.tipo === 'descanso'">
+            <span class="mesa">{{ f.mesa }}</span>
+            <span class="jugador">{{ f.jugador1 }}</span>
+            <span class="jugador contra">{{ f.jugador2 }}</span>
+            <span class="resultado" data-etiqueta="Resultado"><span class="res" [class]="'res res-' + f.tipo">{{ f.resultado }}</span></span>
+            <span class="dados" data-etiqueta="Dados">{{ f.dados }}</span>
+          </li>
+        }
+      </ol>
     </div>
   `,
 })
 export class MesasTabla {
   readonly mesas = input.required<MesaPublica[]>();
   readonly jugadores = input.required<JugadorPublico[]>();
-  protected readonly columnas = ['mesa', 'jugador1', 'jugador2', 'resultado', 'dados'];
 
   protected readonly filas = computed<FilaMesa[]>(() => {
     const nombre = new Map(this.jugadores().map(j => [j.id, j.nombre]));

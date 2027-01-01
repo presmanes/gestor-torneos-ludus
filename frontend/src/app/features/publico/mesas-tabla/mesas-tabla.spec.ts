@@ -11,11 +11,11 @@ describe('MesasTabla', () => {
     return fixture.nativeElement as HTMLElement;
   };
   const textoFila = (el: HTMLElement, i: number) =>
-    Array.from(el.querySelectorAll('tbody tr')[i]!.querySelectorAll('td')).map(c => c.textContent?.trim());
+    Array.from(el.querySelectorAll('ol.mesas-publicas > li')[i]!.querySelectorAll(':scope > *')).map(c => c.textContent?.trim());
 
   it('una fila por mesa, numeradas desde 1, con los nombres de los jugadores', async () => {
     const el = await crear(1);
-    expect(el.querySelectorAll('tbody tr').length).toBe(5);
+    expect(el.querySelectorAll('ol.mesas-publicas > li').length).toBe(5);
     // mesa, jugador 1, jugador 2, resultado, dados
     expect(textoFila(el, 0)).toEqual(['1', 'Aldo Pruebas', 'Berta Ficticio', 'Victoria de Aldo Pruebas', '5 – 2']);
   });
@@ -35,12 +35,11 @@ describe('MesasTabla', () => {
     expect(textoFila(el, 4)).toEqual(['5', 'Ivo Pruebas', '—', 'Descansa', '—']);
   });
 
-  it('es accesible: título de la tabla y cabeceras de columna', async () => {
+  it('es accesible: título del listado y etiquetas de los valores', async () => {
     const el = await crear(2);
-    expect(el.querySelector('table caption')?.textContent).toContain('Mesas');
-    const cabeceras = Array.from(el.querySelectorAll('thead th'));
-    expect(cabeceras.map(th => th.textContent?.trim())).toEqual(['Mesa', 'Jugador 1', 'Jugador 2', 'Resultado', 'Dados']);
-    expect(cabeceras.every(th => th.getAttribute('scope') === 'col')).toBe(true);
+    expect(el.querySelector('ol.mesas-publicas')?.getAttribute('aria-label')).toBe('Mesas de la ronda');
+    const etiquetas = Array.from(el.querySelector('ol.mesas-publicas > li')!.querySelectorAll('[data-etiqueta]')).map(c => c.getAttribute('data-etiqueta'));
+    expect(etiquetas).toEqual(['Resultado', 'Dados']);
   });
 });
 
@@ -52,7 +51,7 @@ describe('MesasTabla: color de los resultados', () => {
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   };
-  const etiqueta = (el: HTMLElement, i: number) => el.querySelectorAll('tbody tr')[i]!.querySelector('.res');
+  const etiqueta = (el: HTMLElement, i: number) => el.querySelectorAll('ol.mesas-publicas > li')[i]!.querySelector('.res');
 
   it('cada resultado es una etiqueta con clase de color Y texto', async () => {
     const r1 = await crear(1);

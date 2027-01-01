@@ -1,19 +1,69 @@
-.tabla-scroll { overflow-x: auto; }
-table { width: 100%; background: transparent; }
-.num { text-align: right; }
-
-th.mat-mdc-header-cell {
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-on-primary-container);
-  font-weight: 600;
+.tarjeta {
+  overflow: hidden;
+  background: var(--app-tarjeta-fondo);
+  border: 1px solid var(--app-tarjeta-borde);
+  border-radius: 1rem;
+  box-shadow: var(--app-tarjeta-sombra);
 }
-tr.mat-mdc-row:nth-child(even) td { background: var(--mat-sys-surface-container-low); }
+.mesas-publicas { list-style: none; margin: 0; padding: 0; }
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px dashed var(--app-tarjeta-borde);
+}
+li:last-child { border-bottom: 0; }
 
+.mesa {
+  flex: 0 0 auto;
+  min-width: 5.5rem;
+  font: var(--mat-sys-title-large);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mat-sys-primary);
+}
+.mesa::before { content: 'Mesa '; }
+.jugador { flex: 1 1 9rem; min-width: 0; font-weight: 700; font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere; }
+// Jugador 1 a la derecha y jugador 2 a la izquierda, con la insignia «VS» en medio.
+.jugador:not(.contra) { text-align: right; }
+.contra { display: flex; align-items: center; gap: 0.75rem; }
+.contra::before {
+  content: 'VS' / 'contra';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font: var(--mat-sys-title-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+}
+.descanso .jugador { text-align: left; }
+.descanso .contra { font-style: italic; font-weight: 400; }
+.descanso .contra::before { content: none; }
+
+.resultado, .dados { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+.resultado { flex: 0 1 15rem; }
+.dados { min-width: 4rem; font-variant-numeric: tabular-nums; font-size: 1.125rem; font-weight: 600; }
+.resultado::before, .dados::before {
+  content: attr(data-etiqueta);
+  font: var(--mat-sys-label-small);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mat-sys-on-surface-variant);
+}
 .res {
   display: inline-block;
   padding: 0 0.5rem;
   border-radius: 1rem;
-  font: var(--mat-sys-label-medium);
+  font: var(--mat-sys-label-large);
 }
 .res-victoria { background: var(--app-res-victoria-fondo); color: var(--app-res-victoria-texto); }
 .res-empate { background: var(--app-res-empate-fondo); color: var(--app-res-empate-texto); }

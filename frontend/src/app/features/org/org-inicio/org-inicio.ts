@@ -10,13 +10,15 @@ import { NuevoTorneoDialogo, ResultadoNuevoTorneo } from './nuevo-torneo-dialogo
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1>Zona de organizador</h1>
-    @if (sesion.usuario(); as usuario) {
-      <p>Sesión iniciada como {{ usuario }}.</p>
-    }
-    @if (aviso()) {
-      <p role="status">{{ aviso() }}</p>
-    }
-    <button mat-stroked-button type="button" aria-haspopup="dialog" (click)="nuevoTorneo()">Nuevo torneo</button>
+    <div class="caja">
+      @if (sesion.usuario(); as usuario) {
+        <p>Sesión iniciada como {{ usuario }}.</p>
+      }
+      @if (aviso()) {
+        <p role="status">{{ aviso() }}</p>
+      }
+      <button mat-stroked-button type="button" aria-haspopup="dialog" (click)="nuevoTorneo()">Nuevo torneo</button>
+    </div>
   `,
 })
 export class OrgInicio {

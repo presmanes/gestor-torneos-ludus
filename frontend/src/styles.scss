@@ -38,14 +38,15 @@ html {
       on-secondary: light-dark(#ffffff, #3a2f08),
       secondary-container: light-dark(#f0e2b8, #52461d),
       on-secondary-container: light-dark(#231a00, #f0e2b8),
-      surface: light-dark(#ece7da, #13140d),
+      surface: light-dark(#ffffff, #13140d),
+      background: light-dark(#ffffff, #13140d),
       on-surface: light-dark(#1b1c15, #e4e3d5),
       on-surface-variant: light-dark(#46483a, #c6c8b4),
-      surface-container-low: light-dark(#fbf9f3, #1b1c14),
-      surface-container: light-dark(#e4dec9, #1f2016),
-      surface-container-high: light-dark(#dcd5bc, #2a2b20),
+      surface-container-low: light-dark(#ffffff, #1b1c14),
+      surface-container: light-dark(#e8edd6, #1f2016),
+      surface-container-high: light-dark(#dde4c5, #2a2b20),
       outline: light-dark(#76786a, #909280),
-      outline-variant: light-dark(#d3cbb4, #46483a),
+      outline-variant: light-dark(#b6c092, #46483a),
       body-medium-size: 1rem,
     )
   );
@@ -76,7 +77,7 @@ html {
   --app-info-texto: light-dark(#17436b, #b3d1ee);
   --app-tarjeta-fondo: var(--mat-sys-surface-container-low);
   --app-tarjeta-borde: var(--mat-sys-outline-variant);
-  --app-tarjeta-sombra: light-dark(0 3px 0 #cfc6ac, 0 3px 0 #0a0b06);
+  --app-tarjeta-sombra: light-dark(0 3px 0 #a9b585, 0 3px 0 #0a0b06);
 }
 
 body {
@@ -100,6 +101,19 @@ main h1, main h2 {
 }
 main .hoja h1, main .hoja h2 { text-transform: none; letter-spacing: normal; }
 /* You can add global styles to this file, and also import other style files */
+
+/* Tarjeta blanca de contenido (tablas, formularios, bloques) sobre el fondo oliva. */
+.caja {
+  --mat-table-background-color: transparent;
+  box-sizing: border-box;
+  margin: 0.75rem 0 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--app-tarjeta-fondo);
+  border: 1px solid var(--app-tarjeta-borde);
+  border-radius: 1rem;
+  box-shadow: var(--app-tarjeta-sombra);
+}
+.caja > h2:first-child { margin-top: 0; }
 
 /* Panel de información destacado: icono «i», fondo y texto en azul. Úsalo junto a la clase propia de cada pantalla. */
 .info {

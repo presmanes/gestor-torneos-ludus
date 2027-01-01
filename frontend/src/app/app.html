@@ -1,15 +1,10 @@
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-@if (!ancho()) {
-  <app-cabecera [conBotonMenu]="true" [menuAbierto]="menuAbierto()" (alternarMenu)="alternar()" />
-}
+<app-cabecera [conBotonMenu]="!ancho()" [menuAbierto]="menuAbierto()" (alternarMenu)="alternar()" />
 <mat-sidenav-container>
   <mat-sidenav id="menu-lateral"
                [mode]="ancho() ? 'side' : 'over'"
                [opened]="menuAbierto()"
                (closedStart)="cerrarCajon()">
-    @if (ancho()) {
-      <app-cabecera [lateral]="true" />
-    }
     <app-menu-lateral (navegado)="ancho() || cerrarCajon()" />
   </mat-sidenav>
   <mat-sidenav-content>

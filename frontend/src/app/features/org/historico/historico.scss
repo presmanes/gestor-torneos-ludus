@@ -14,5 +14,5 @@ td.acciones { white-space: nowrap; }
 .baja td { color: var(--mat-sys-on-surface-variant, inherit); }
 .mut { margin: 0.5rem 0; }
 .error { margin: 0.75rem 0; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--mat-sys-error, #b3261e); background: var(--mat-sys-error-container, transparent); color: var(--mat-sys-on-error-container, inherit); }
-.detalle { margin-top: 1.5rem; padding-top: 0.5rem; border-top: 2px solid var(--mat-sys-outline-variant, #c4c7c5); }
+.detalle { margin-top: 1.5rem; }
 @media print { :host { display: none; } }

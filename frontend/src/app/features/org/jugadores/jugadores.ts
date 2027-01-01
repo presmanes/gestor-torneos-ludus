@@ -30,7 +30,7 @@ import { ImportarCsvDialogo } from './importar-csv-dialogo';
       </div>
     </div>
 
-    <div class="tabla-scroll">
+    <div class="tabla-scroll caja">
       <table mat-table [dataSource]="pagina()">
         <caption class="visually-hidden">Jugadores del torneo</caption>
 

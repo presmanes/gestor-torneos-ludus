@@ -10,7 +10,6 @@ import { Tema } from '../../core/tema/tema';
   imports: [RouterLink, MatButton, MatToolbar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './cabecera.scss',
-  host: { '[class.lateral]': 'lateral()' },
   template: `
     <header>
       <mat-toolbar>
@@ -43,8 +42,6 @@ export class Cabecera {
   /** Solo en pantallas estrechas: en las anchas el menú está siempre visible. */
   readonly conBotonMenu = input(false);
   readonly menuAbierto = input(false);
-  /** Dentro de la columna lateral (pantalla ancha): sin barra, con la marca arriba y los controles debajo. */
-  readonly lateral = input(false);
   readonly alternarMenu = output<void>();
   protected readonly tema = inject(Tema);
   protected readonly sesion = inject(Sesion);

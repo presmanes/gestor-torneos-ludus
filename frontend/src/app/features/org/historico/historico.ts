@@ -48,7 +48,7 @@ import { DatosEditarRegistro, EditarRegistroDialogo } from './editar-registro-di
       @if (!lista().length) {
         <p class="mut">{{ anio() ? 'No hay torneos archivados en ese año.' : 'Todavía no hay torneos archivados.' }}</p>
       } @else {
-        <dl class="kpis">
+        <dl class="kpis caja">
           <div><dt>Torneos</dt>&ngsp;<dd>{{ e.torneos }}</dd></div>
           <div><dt>Participaciones</dt>&ngsp;<dd>{{ e.participaciones }}</dd></div>
           <div><dt>Jugadores</dt>&ngsp;<dd>{{ e.jugadores }}</dd></div>
@@ -59,33 +59,35 @@ import { DatosEditarRegistro, EditarRegistroDialogo } from './editar-registro-di
           <div><dt>Espejo</dt>&ngsp;<dd>{{ e.bando.espejo }}</dd></div>
         </dl>
 
-        <h2>Torneos</h2>
-        <div class="tabla-scroll">
-          <table aria-label="Torneos archivados">
-            <thead>
-              <tr><th scope="col">Nombre</th><th scope="col">Fecha</th><th scope="col">Organizador</th><th scope="col" class="num">Jugadores</th><th scope="col">Campeón</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr>
-            </thead>
-            <tbody>
-              @for (r of lista(); track r.id) {
-                <tr>
-                  <td>{{ r.nombre }}</td>
-                  <td>{{ r.fecha || '—' }}</td>
-                  <td>{{ r.organizador || '—' }}</td>
-                  <td class="num">{{ r.jugadores }}</td>
-                  <td>{{ r.campeon || '—' }}</td>
-                  <td class="acciones">
-                    <button mat-button type="button" [attr.aria-label]="'Ver ' + r.nombre" (click)="ver(r)">Ver</button>
-                    <button mat-button type="button" aria-haspopup="dialog" [attr.aria-label]="'Editar ' + r.nombre" (click)="editar(r)">Editar</button>
-                    <button mat-button type="button" aria-haspopup="dialog" [attr.aria-label]="'Borrar ' + r.nombre" (click)="pedirBorrado(r)">Borrar</button>
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+        <section class="caja">
+          <h2>Torneos</h2>
+          <div class="tabla-scroll">
+            <table aria-label="Torneos archivados">
+              <thead>
+                <tr><th scope="col">Nombre</th><th scope="col">Fecha</th><th scope="col">Organizador</th><th scope="col" class="num">Jugadores</th><th scope="col">Campeón</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr>
+              </thead>
+              <tbody>
+                @for (r of lista(); track r.id) {
+                  <tr>
+                    <td>{{ r.nombre }}</td>
+                    <td>{{ r.fecha || '—' }}</td>
+                    <td>{{ r.organizador || '—' }}</td>
+                    <td class="num">{{ r.jugadores }}</td>
+                    <td>{{ r.campeon || '—' }}</td>
+                    <td class="acciones">
+                      <button mat-button type="button" [attr.aria-label]="'Ver ' + r.nombre" (click)="ver(r)">Ver</button>
+                      <button mat-button type="button" aria-haspopup="dialog" [attr.aria-label]="'Editar ' + r.nombre" (click)="editar(r)">Editar</button>
+                      <button mat-button type="button" aria-haspopup="dialog" [attr.aria-label]="'Borrar ' + r.nombre" (click)="pedirBorrado(r)">Borrar</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         @if (detalle() || errorDetalle()) {
-          <section class="detalle" aria-labelledby="titulo-detalle">
+          <section class="detalle caja" aria-labelledby="titulo-detalle">
             @if (detalle(); as d) {
               <h2 id="titulo-detalle">Clasificación de {{ d.name }}</h2>
               <div class="tabla-scroll">
@@ -122,45 +124,49 @@ import { DatosEditarRegistro, EditarRegistroDialogo } from './editar-registro-di
           </section>
         }
 
-        <h2>Palmarés</h2>
-        <div class="tabla-scroll">
-          <table aria-label="Palmarés por jugador">
-            <thead>
-              <tr>
-                <th scope="col">Jugador</th><th scope="col" class="num">Torneos</th><th scope="col" class="num">V</th><th scope="col" class="num">E</th><th scope="col" class="num">D</th>
-                <th scope="col" class="num">Pts</th><th scope="col" class="num">Títulos</th><th scope="col" class="num">Podios</th><th scope="col" class="num">Mejor</th><th scope="col">Ejército</th><th scope="col" class="num">% vict.</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (p of e.palmares; track p.nombre) {
+        <section class="caja">
+          <h2>Palmarés</h2>
+          <div class="tabla-scroll">
+            <table aria-label="Palmarés por jugador">
+              <thead>
                 <tr>
-                  <td>{{ p.nombre }}</td>
-                  <td class="num">{{ p.torneos }}</td><td class="num">{{ p.victorias }}</td><td class="num">{{ p.empates }}</td><td class="num">{{ p.derrotas }}</td>
-                  <td class="num"><b>{{ p.puntos }}</b></td><td class="num">{{ p.titulos }}</td><td class="num">{{ p.podios }}</td>
-                  <td class="num">{{ p.mejorPuesto ?? '—' }}</td><td>{{ p.ejercito || '—' }}</td><td class="num">{{ porcentaje(p.porcentaje) }}</td>
+                  <th scope="col">Jugador</th><th scope="col" class="num">Torneos</th><th scope="col" class="num">V</th><th scope="col" class="num">E</th><th scope="col" class="num">D</th>
+                  <th scope="col" class="num">Pts</th><th scope="col" class="num">Títulos</th><th scope="col" class="num">Podios</th><th scope="col" class="num">Mejor</th><th scope="col">Ejército</th><th scope="col" class="num">% vict.</th>
                 </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                @for (p of e.palmares; track p.nombre) {
+                  <tr>
+                    <td>{{ p.nombre }}</td>
+                    <td class="num">{{ p.torneos }}</td><td class="num">{{ p.victorias }}</td><td class="num">{{ p.empates }}</td><td class="num">{{ p.derrotas }}</td>
+                    <td class="num"><b>{{ p.puntos }}</b></td><td class="num">{{ p.titulos }}</td><td class="num">{{ p.podios }}</td>
+                    <td class="num">{{ p.mejorPuesto ?? '—' }}</td><td>{{ p.ejercito || '—' }}</td><td class="num">{{ porcentaje(p.porcentaje) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-        <h2>Ejércitos</h2>
-        <div class="tabla-scroll">
-          <table aria-label="Ranking de ejércitos">
-            <thead>
-              <tr><th scope="col">Ejército</th><th scope="col">Bando</th><th scope="col" class="num">Part.</th><th scope="col" class="num">V</th><th scope="col" class="num">E</th><th scope="col" class="num">D</th><th scope="col" class="num">% vict.</th></tr>
-            </thead>
-            <tbody>
-              @for (x of e.ejercitos; track x.nombre) {
-                <tr>
-                  <td>{{ x.nombre }}</td><td>{{ x.bando || '—' }}</td>
-                  <td class="num">{{ x.participaciones }}</td><td class="num">{{ x.victorias }}</td><td class="num">{{ x.empates }}</td><td class="num">{{ x.derrotas }}</td>
-                  <td class="num">{{ porcentaje(x.porcentaje) }}</td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+        <section class="caja">
+          <h2>Ejércitos</h2>
+          <div class="tabla-scroll">
+            <table aria-label="Ranking de ejércitos">
+              <thead>
+                <tr><th scope="col">Ejército</th><th scope="col">Bando</th><th scope="col" class="num">Part.</th><th scope="col" class="num">V</th><th scope="col" class="num">E</th><th scope="col" class="num">D</th><th scope="col" class="num">% vict.</th></tr>
+              </thead>
+              <tbody>
+                @for (x of e.ejercitos; track x.nombre) {
+                  <tr>
+                    <td>{{ x.nombre }}</td><td>{{ x.bando || '—' }}</td>
+                    <td class="num">{{ x.participaciones }}</td><td class="num">{{ x.victorias }}</td><td class="num">{{ x.empates }}</td><td class="num">{{ x.derrotas }}</td>
+                    <td class="num">{{ porcentaje(x.porcentaje) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
       }
     }
   `,

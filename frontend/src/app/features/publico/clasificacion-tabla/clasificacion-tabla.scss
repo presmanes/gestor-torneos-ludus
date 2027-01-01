@@ -1,16 +1,55 @@
-.tabla-scroll { overflow-x: auto; }
-table { width: 100%; background: transparent; }
-.num { text-align: right; }
-
-th.mat-mdc-header-cell {
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-on-primary-container);
-  font-weight: 600;
+:host { display: block; container-type: inline-size; }
+.tarjeta {
+  overflow: hidden;
+  background: var(--app-tarjeta-fondo);
+  border: 1px solid var(--app-tarjeta-borde);
+  border-radius: 1rem;
+  box-shadow: var(--app-tarjeta-sombra);
 }
-tr.mat-mdc-row:nth-child(even) td { background: var(--mat-sys-surface-container-low); }
-tr.mat-mdc-row.podio-1 td { background: var(--app-podio-1); font-weight: 600; }
-tr.mat-mdc-row.podio-2 td { background: var(--app-podio-2); font-weight: 600; }
-tr.mat-mdc-row.podio-3 td { background: var(--app-podio-3); font-weight: 600; }
+.clasif-publica { list-style: none; margin: 0; padding: 0; }
+.cabecera-cols { display: none; }
+
+li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px dashed var(--app-tarjeta-borde);
+}
+li:last-child { border-bottom: 0; }
+li.podio-1 { background: var(--app-podio-1); }
+li.podio-2 { background: var(--app-podio-2); }
+li.podio-3 { background: var(--app-podio-3); }
+li.podio-1, li.podio-2, li.podio-3 { font-weight: 600; }
+
+.pos {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font: var(--mat-sys-headline-small);
+  font-weight: 700;
+  background: var(--mat-sys-surface-container);
+}
+li.podio-1 .pos, li.podio-2 .pos, li.podio-3 .pos { background: rgba(255, 255, 255, 0.6); }
+.nombre { flex: 1 1 11rem; min-width: 0; font-weight: 600; font-size: 1.125rem; overflow-wrap: anywhere; }
+.club { flex: 0 1 8rem; color: var(--mat-sys-on-surface-variant); }
+.ejercito { flex: 0 1 11rem; }
+
+// Etiquetas para lectores de pantalla en los datos de identidad (no se ven: el contenido ya se explica solo).
+.pos::before, .nombre::before, .club::before, .ejercito::before {
+  content: attr(data-etiqueta) ' ';
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .bando {
   display: inline-block;
@@ -21,3 +60,66 @@ tr.mat-mdc-row.podio-3 td { background: var(--app-podio-3); font-weight: 600; }
 }
 .bando-aliados { background: var(--app-bando-aliados-fondo); color: var(--app-bando-aliados-texto); }
 .bando-eje { background: var(--app-bando-eje-fondo); color: var(--app-bando-eje-texto); }
+
+.stat {
+  flex: 0 0 auto;
+  order: 2;
+  min-width: 3.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.stat::before {
+  content: attr(data-etiqueta);
+  max-width: 4rem;
+  text-align: center;
+  font: var(--mat-sys-label-small);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mat-sys-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+.stat.pts { order: 0; font: var(--mat-sys-headline-small); font-weight: 700; }
+.stat.pts::before { font: var(--mat-sys-label-small); letter-spacing: 0.04em; }
+
+// En estrecho: primero identidad y puntos; las demás cifras, siempre en una segunda línea.
+li::after { content: ''; flex: 0 0 100%; order: 1; }
+
+// En ancho (cabe todo en una línea): rejilla de 8 columnas con fila de títulos. Suma mínima ≈ 46 rem.
+@container (min-width: 48rem) {
+  li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(7rem, 1fr) 7rem 9rem 3.5rem 4.5rem 3.5rem 3.5rem;
+    align-items: center;
+    gap: 0 0.5rem;
+  }
+  li::after { display: none; }
+  .stat, .stat.pts { order: 0; }
+  .stat { position: relative; }
+  .stat::before {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .cabecera-cols {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(7rem, 1fr) 7rem 9rem 3.5rem 4.5rem 3.5rem 3.5rem;
+    gap: 0 0.5rem;
+    align-items: end;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--app-tarjeta-borde);
+    background: var(--mat-sys-surface-container);
+    font: var(--mat-sys-label-medium);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mat-sys-on-surface-variant);
+  }
+  .cabecera-cols span:nth-child(n + 5) { text-align: center; }
+}

@@ -16,7 +16,7 @@ describe('Ronda (vista pública)', () => {
   it('muestra el título y las mesas de la ronda pedida', async () => {
     const el = await crear('2');
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Ronda 2');
-    expect(el.querySelectorAll('app-mesas-tabla tbody tr').length).toBe(5);
+    expect(el.querySelectorAll('app-mesas-tabla ol > li').length).toBe(5);
     expect(el.textContent).toContain('Victoria de Aldo Pruebas');
   });
 
