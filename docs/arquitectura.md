@@ -145,7 +145,8 @@ Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualq
 
 - **H2**: render con escape por defecto (Angular); sin HTML de usuario. **H3**: CSV/JSON validados con esquema en servidor, con versión de formato. **H5**: integridad de mesas en BD y servicio. **H9/H10**: cartel y diplomas como ficheros, no en la BD; copia de seguridad de PostgreSQL (política por decidir).
 - Secretos solo por variables de entorno; nada de credenciales en el repo.
-- Sesión del organizador: cookie `HttpOnly` + `SameSite` [S] — depende del método de auth (§9).
+- **Autenticación del organizador** [D, 01/01/2027]: cuenta propia en PostgreSQL (`organizador`: usuario en minúsculas único + hash bcrypt coste 12; contraseña de al menos 8 caracteres), **un** organizador, sesión con `express-session` + `connect-pg-simple` (tabla `sesion`). Cookie `sid`: `HttpOnly`, `SameSite=Lax`, `Secure` solo en producción, caducidad fija de 8 h; la sesión se regenera al iniciar sesión (evita fijación) y deja de valer si la cuenta se elimina. El mensaje de error es el mismo para usuario inexistente y clave errónea, y se verifica un hash de relleno para no delatar cuentas por tiempo. Login limitado a 10 intentos fallidos por IP cada 15 min (contador en memoria del proceso: vale para una sola instancia). Contrato: `POST /auth/login`, `POST /auth/logout`, `GET /auth/sesion`; `/jugadores/**` y `/torneo/**` responden 401 `NO_AUTENTICADO` sin sesión.
+- **Riesgos residuales de la autenticación**: sin token CSRF propio (se apoya en `SameSite=Lax` y en que la API solo acepta cuerpos JSON); bcrypt trunca en silencio a 72 bytes; `trust proxy` sin configurar, de modo que tras un proxy que termine TLS la cookie `Secure` no se enviaría (depende del despliegue, §9 #5).
 - Despliegue — opciones, **sin elegir**:
 
 | Opción | Pros | Contras |
@@ -158,7 +159,7 @@ Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualq
 
 | # | Tema | Estado |
 |---|---|---|
-| 1 | Autenticación del organizador (cuentas propias, Google u otra; nº de organizadores) | Abierta |
+| 1 | Autenticación del organizador | **Decidida** 01/01/2027 (cuenta propia, un organizador, cookie en PostgreSQL). Hecho en backend (U5a) y front (U5b): pantalla `/login`, guard de la zona de organizador, redirección ante 401 y botón «Salir» |
 | 2 | Posición usada para T y valores extremos del COEF (requiere el `.ods`) | Abierta a propósito |
 | 3 | Qué puntúa el rival y qué estadísticas cuentan en un abandono | Abierta |
 | 4 | Migración de JSON/histórico actuales y nº de torneos existentes | Abierta |
@@ -168,7 +169,7 @@ Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualq
 | 8 | Licencias de misiones, diplomas, logo, fuentes y banderas (AF §9) | Abierta; no copiar nada hasta aclararlas |
 | 9 | Datos exactos de la vista pública | Confirmar §6 |
 | 10 | ¿El front importa el motor para previsualizar? | Recomendado no (ADR-4) |
-| 11 | Aviso global de errores de red/5xx en el front (interceptor + `MatSnackBar`) | Pendiente; hoy solo lo muestran alta, editar, borrar e importar |
+| 11 | Aviso global de errores de red/5xx en el front (interceptor + `MatSnackBar`) | Parcial: el interceptor ya trata el 401 (sesión caducada); red/5xx siguen sin aviso global, solo lo muestran alta, editar, borrar, importar y el login |
 | 12 | Endpoint público y `TorneoApi` por HTTP | Pendiente; requiere confirmar los datos de la vista pública (#9) |
 
 ## 10. Siguiente paso

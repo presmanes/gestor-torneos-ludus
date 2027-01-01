@@ -4,12 +4,17 @@ import { Migas } from './migas';
 import { routes } from '../../app.routes';
 import { TorneoApi } from '../../core/api/torneo-api';
 import { TorneoApiMemoria } from '../../core/api/torneo-api.memoria';
+import { AuthApi } from '../../core/api/auth-api';
+import { AuthApiMemoria } from '../../core/api/auth-api.memoria';
+
+/** Los tests de estas rutas navegan a la zona de organizador: se parte con la sesión ya iniciada (datos sintéticos). */
+const SESION_INICIADA = { provide: AuthApi, useFactory: () => Object.assign(new AuthApiMemoria(), { usuario: 'organizador' }) };
 
 describe('Migas (componente)', () => {
   const crear = async (url: string) => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }],
+      providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, SESION_INICIADA],
     });
     const router = TestBed.inject(Router);
     await router.navigateByUrl(url);

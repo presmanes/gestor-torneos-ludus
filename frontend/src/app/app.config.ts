@@ -1,20 +1,24 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { TorneoApi } from './core/api/torneo-api';
 import { TorneoApiMemoria } from './core/api/torneo-api.memoria';
 import { JugadoresApi } from './core/api/jugadores-api';
+import { AuthApi } from './core/api/auth-api';
+import { AuthApiHttp } from './core/api/auth-api.http';
 import { JugadoresApiHttp } from './core/api/jugadores-api.http';
+import { interceptorSesion } from './core/auth/interceptor-sesion';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([interceptorSesion])),
     // Provisional: la vista pública usa datos de ejemplo hasta que exista su endpoint (requiere confirmar qué datos se publican).
     { provide: TorneoApi, useClass: TorneoApiMemoria },
     // La zona de organizador habla con la API real (`/api/v1`; en desarrollo, vía proxy.conf.json).
     { provide: JugadoresApi, useClass: JugadoresApiHttp },
+    { provide: AuthApi, useClass: AuthApiHttp },
   ]
 };

@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatButton } from '@angular/material/button';
 import { MatToolbar } from '@angular/material/toolbar';
+import { Sesion } from '../../core/auth/sesion';
 import { Tema } from '../../core/tema/tema';
 
 @Component({
@@ -26,6 +27,9 @@ import { Tema } from '../../core/tema/tema';
           </span>
         </a>
         <span class="espacio"></span>
+        @if (sesion.usuario(); as usuario) {
+          <button mat-button type="button" (click)="salir()" [attr.aria-label]="'Cerrar la sesión de ' + usuario">Salir ({{ usuario }})</button>
+        }
         <button mat-button type="button" (click)="tema.siguiente()"
                 [attr.aria-label]="'Cambiar el tema. Tema actual: ' + tema.etiqueta()">
           Tema: {{ tema.etiqueta() }}
@@ -40,4 +44,10 @@ export class Cabecera {
   readonly menuAbierto = input(false);
   readonly alternarMenu = output<void>();
   protected readonly tema = inject(Tema);
+  protected readonly sesion = inject(Sesion);
+  readonly #router = inject(Router);
+
+  protected salir(): void {
+    this.sesion.cerrar().subscribe(() => { void this.#router.navigateByUrl('/'); });
+  }
 }

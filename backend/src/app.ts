@@ -1,23 +1,50 @@
 import express from 'express';
+import session, { type Store } from 'express-session';
+import { crearRutasAuth, LIMITE_LOGIN_POR_DEFECTO, requiereSesion, type OpcionesLimiteLogin } from './auth/auth.routes';
+import type { RepositorioOrganizadores } from './auth/organizadores.repositorio';
+import { NOMBRE_COOKIE, opcionesCookie } from './auth/sesion';
 import { manejarErrores, noEncontrado } from './errores';
 import { crearRutasJugadores } from './jugadores/jugadores.routes';
 import type { RepositorioTorneo } from './jugadores/jugadores.repositorio';
 import { crearServicioJugadores } from './jugadores/jugadores.service';
 import { crearRutasTorneo } from './torneo/torneo.routes';
 
-export interface Dependencias {
-  repositorio: RepositorioTorneo;
+export interface Autenticacion {
+  organizadores: RepositorioOrganizadores;
+  almacenSesiones: Store;
+  secreto: string;
+  /** Cookie `Secure` (solo HTTPS): true en producción. */
+  cookieSegura: boolean;
+  limiteLogin?: OpcionesLimiteLogin;
 }
 
-export function crearApp({ repositorio }: Dependencias): express.Express {
+export interface Dependencias {
+  repositorio: RepositorioTorneo;
+  autenticacion: Autenticacion;
+}
+
+export function crearApp({ repositorio, autenticacion }: Dependencias): express.Express {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '100kb' }));
 
   const api = express.Router();
+  api.use(session({
+    name: NOMBRE_COOKIE,
+    secret: autenticacion.secreto,
+    store: autenticacion.almacenSesiones,
+    resave: false,
+    saveUninitialized: false,
+    cookie: opcionesCookie(autenticacion.cookieSegura),
+  }));
+
   api.get('/salud', (_req, res) => { res.json({ estado: 'ok' }); });
-  api.use('/jugadores', crearRutasJugadores(crearServicioJugadores(repositorio)));
-  api.use('/torneo', crearRutasTorneo(repositorio));
+  api.use('/auth', crearRutasAuth(autenticacion.organizadores, autenticacion.limiteLogin ?? LIMITE_LOGIN_POR_DEFECTO));
+
+  // Zona de organizador: exige sesión.
+  const guard = requiereSesion(autenticacion.organizadores);
+  api.use('/jugadores', guard, crearRutasJugadores(crearServicioJugadores(repositorio)));
+  api.use('/torneo', guard, crearRutasTorneo(repositorio));
   app.use('/api/v1', api);
 
   app.use(noEncontrado);

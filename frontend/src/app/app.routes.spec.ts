@@ -6,13 +6,16 @@ import { TorneoApi } from './core/api/torneo-api';
 import { TorneoApiMemoria } from './core/api/torneo-api.memoria';
 import { JugadoresApi } from './core/api/jugadores-api';
 import { JugadoresApiMemoria } from './core/api/jugadores-api.memoria';
+import { AuthApi } from './core/api/auth-api';
+import { AuthApiMemoria } from './core/api/auth-api.memoria';
 import { appConfig } from './app.config';
 
 describe('rutas', () => {
   let harness: RouterTestingHarness;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }, { provide: AuthApi, useClass: AuthApiMemoria }] });
+    (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = 'organizador';   // la mayoría de las rutas de este bloque son de organizador
     harness = await RouterTestingHarness.create();
   });
 
@@ -59,6 +62,35 @@ describe('rutas', () => {
     expect(h1()).toBe('Jugadores');
     expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
     expect(harness.routeNativeElement?.querySelectorAll('tbody tr').length).toBe(5);
+  });
+
+  it('sin sesión, /org/jugadores redirige a /login recordando la ruta en «volver»', async () => {
+    (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = null;
+    await harness.navigateByUrl('/org/jugadores');
+    const router = TestBed.inject(Router);
+    expect(router.parseUrl(router.url).queryParams['volver']).toBe('/org/jugadores');
+    expect(h1()).toBe('Acceso de organizador');
+  });
+
+  it.each(ORGANIZADOR.map(([url]) => url).concat('/org'))('sin sesión, %s también pide iniciar sesión', async url => {
+    (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = null;
+    await harness.navigateByUrl(url);
+    expect(TestBed.inject(Router).url.startsWith('/login')).toBe(true);
+  });
+
+  it('/login muestra el formulario de acceso y no exige sesión', async () => {
+    (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = null;
+    await harness.navigateByUrl('/login');
+    expect(h1()).toBe('Acceso de organizador');
+    expect(harness.routeNativeElement?.querySelector('input[name="usuario"]')).not.toBeNull();
+  });
+
+  it('las rutas públicas no piden sesión', async () => {
+    (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = null;
+    for (const url of ['/', '/rondas/1', '/cartel', '/escenarios', '/ayuda']) {
+      await harness.navigateByUrl(url);
+      expect(TestBed.inject(Router).url).toBe(url);
+    }
   });
 
   it('una ruta desconocida redirige a /', async () => {

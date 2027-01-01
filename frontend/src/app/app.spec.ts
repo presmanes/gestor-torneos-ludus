@@ -7,12 +7,17 @@ import { App } from './app';
 import { routes } from './app.routes';
 import { TorneoApi } from './core/api/torneo-api';
 import { TorneoApiMemoria } from './core/api/torneo-api.memoria';
+import { AuthApi } from './core/api/auth-api';
+import { AuthApiMemoria } from './core/api/auth-api.memoria';
+
+/** Los tests de estas rutas navegan a la zona de organizador: se parte con la sesión ya iniciada (datos sintéticos). */
+const SESION_INICIADA = { provide: AuthApi, useFactory: () => Object.assign(new AuthApiMemoria(), { usuario: 'organizador' }) };
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }],
+      providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, SESION_INICIADA],
     }).compileComponents();
   });
 
@@ -35,7 +40,7 @@ describe('App: shell (cabecera, contenido y pie)', () => {
     document.documentElement.style.colorScheme = '';
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }],
+      providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, SESION_INICIADA],
     }).compileComponents();
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
@@ -109,7 +114,7 @@ describe('App: menú lateral', () => {
       imports: [App],
       providers: [
         provideRouter(routes, withComponentInputBinding()),
-        { provide: TorneoApi, useClass: TorneoApiMemoria },
+        { provide: TorneoApi, useClass: TorneoApiMemoria }, SESION_INICIADA,
         { provide: BreakpointObserver, useValue: { observe: () => ancho.pipe(map(matches => ({ matches, breakpoints: {} }))) } },
       ],
     }).compileComponents();

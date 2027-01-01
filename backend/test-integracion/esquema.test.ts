@@ -53,3 +53,24 @@ describe('001_esquema_inicial', () => {
       expect((await pool.query('SELECT count(*)::int AS n FROM ronda')).rows[0]).toEqual({ n: 0 });
     }));
 });
+
+describe('002_autenticacion', () => {
+  it('crea las tablas organizador y sesion', () =>
+    conEsquema(async pool => {
+      const r = await pool.query("SELECT table_name FROM information_schema.tables WHERE table_schema = current_schema()");
+      expect(r.rows.map(x => x.table_name)).toEqual(expect.arrayContaining(['organizador', 'sesion']));
+    }));
+
+  it('el usuario del organizador es único', () =>
+    conEsquema(async pool => {
+      const ins = () => pool.query("INSERT INTO organizador (usuario, hash) VALUES ('ana', 'h')");
+      expect(await codigo(ins())).toBe('ok');
+      expect(await codigo(ins())).toBe('23505');
+    }));
+
+  it('el usuario debe estar en minúsculas y no vacío (CHECK)', () =>
+    conEsquema(async pool => {
+      expect(await codigo(pool.query("INSERT INTO organizador (usuario, hash) VALUES ('Ana', 'h')"))).toBe('23514');
+      expect(await codigo(pool.query("INSERT INTO organizador (usuario, hash) VALUES ('', 'h')"))).toBe('23514');
+    }));
+});

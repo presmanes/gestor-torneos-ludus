@@ -1,6 +1,11 @@
+import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import session from 'express-session';
 import { Pool } from 'pg';
-import { crearApp } from './app';
+import { crearApp, type Autenticacion } from './app';
+import { crearRepositorioOrganizadoresMemoria } from './auth/organizadores.repositorio';
+import { crearRepositorioOrganizadoresPostgres } from './auth/organizadores.repositorio.postgres';
+import { crearAlmacenSesionesPostgres } from './auth/sesion';
 import { migracionesPendientes } from './db/migrar';
 import { crearRepositorioMemoria, type RepositorioTorneo } from './jugadores/jugadores.repositorio';
 import { crearRepositorioPostgres } from './jugadores/jugadores.repositorio.postgres';
@@ -11,7 +16,14 @@ const MIGRACIONES = fileURLToPath(new URL('../../db/migrations', import.meta.url
 // Con DATABASE_URL se usa PostgreSQL; sin ella, memoria: los datos se pierden al parar.
 const url = process.env['DATABASE_URL'];
 let repositorio: RepositorioTorneo;
+let autenticacion: Autenticacion;
+const cookieSegura = process.env['NODE_ENV'] === 'production';
 if (url) {
+  const secreto = process.env['SESSION_SECRET'];
+  if (!secreto || secreto.length < 32) {
+    console.error('Falta SESSION_SECRET o es demasiado corto (mínimo 32 caracteres). Ver .env.example.');
+    process.exit(1);
+  }
   const pool = new Pool({ connectionString: url });
   // El esquema no se crea solo (`npm run migrar`): si faltan migraciones o no hay base de datos, se falla al arrancar
   // con un mensaje claro en vez de responder 500 en cada petición.
@@ -30,12 +42,25 @@ if (url) {
     process.exit(1);
   }
   repositorio = crearRepositorioPostgres(pool);
+  autenticacion = {
+    organizadores: crearRepositorioOrganizadoresPostgres(pool),
+    almacenSesiones: crearAlmacenSesionesPostgres(pool),
+    secreto,
+    cookieSegura,
+  };
   console.log('Repositorio: PostgreSQL (migraciones al día).');
 } else {
   repositorio = crearRepositorioMemoria();
-  console.warn('AVISO: sin DATABASE_URL se usa el repositorio EN MEMORIA; los datos se pierden al parar el servidor.');
+  // Sin base de datos no hay cuentas: la zona de organizador queda inaccesible (401). No hay credenciales por defecto.
+  autenticacion = {
+    organizadores: crearRepositorioOrganizadoresMemoria(),
+    almacenSesiones: new session.MemoryStore(),
+    secreto: randomBytes(32).toString('hex'),
+    cookieSegura,
+  };
+  console.warn('AVISO: sin DATABASE_URL se usa el repositorio EN MEMORIA y no hay cuentas de organizador: la zona de organizador responde 401.');
 }
 
-crearApp({ repositorio }).listen(puerto, () => {
+crearApp({ repositorio, autenticacion }).listen(puerto, () => {
   console.log(`API escuchando en el puerto ${puerto}`);
 });
