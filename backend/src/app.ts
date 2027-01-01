@@ -9,6 +9,8 @@ import type { RepositorioPreferencias } from './preferencias/preferencias.reposi
 import { crearRutasJugadores } from './jugadores/jugadores.routes';
 import type { RepositorioTorneo } from './jugadores/jugadores.repositorio';
 import { crearServicioJugadores } from './jugadores/jugadores.service';
+import { crearRutasClasificacion } from './clasificacion/clasificacion.routes';
+import { crearServicioClasificacion } from './clasificacion/clasificacion.service';
 import { crearRutasRondas } from './rondas/rondas.routes';
 import { crearServicioRondas } from './rondas/rondas.service';
 import { crearRutasTorneo } from './torneo/torneo.routes';
@@ -53,6 +55,7 @@ export function crearApp({ repositorio, preferencias, autenticacion, rng = Math.
   api.use('/jugadores', guard, crearRutasJugadores(crearServicioJugadores(repositorio)));
   api.use('/torneo/preferencias', guard, crearRutasPreferencias(preferencias));
   api.use('/torneo/rondas', guard, crearRutasRondas(crearServicioRondas(repositorio, preferencias, rng)));
+  api.use('/torneo/clasificacion', guard, crearRutasClasificacion(crearServicioClasificacion(repositorio, preferencias)));
   api.use('/torneo', guard, crearRutasTorneo(repositorio));
   app.use('/api/v1', api);
 

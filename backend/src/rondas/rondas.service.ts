@@ -1,8 +1,8 @@
-import { BYE, generateRound, type Mesa, type Num, type Resultado, type Ronda, type TorneoMotor } from '@gestor-torneos/engine';
+import { BYE, generateRound, type Mesa, type Num, type Resultado, type Ronda } from '@gestor-torneos/engine';
 import { ErrorApi } from '../errores';
 import type { RepositorioTorneo, TorneoActivo } from '../jugadores/jugadores.repositorio';
-import type { Preferencias } from '../preferencias/preferencias';
 import type { RepositorioPreferencias } from '../preferencias/preferencias.repositorio';
+import { motorDe } from '../torneo/motor';
 import type { MesaEntrada, SorteoEntrada } from './rondas.esquemas';
 
 export interface MesaDto {
@@ -23,17 +23,6 @@ export interface ResultadoSorteo { ronda: RondaDto; avisos: string[] }
 /** Una mesa con rival sin resultado (el descanso no necesita resultado). */
 const sinResultado = (r: Ronda): boolean => r.matches.some(m => m.b !== BYE && !m.res);
 const conResultado = (r: Ronda): boolean => r.matches.some(m => m.b !== BYE && !!m.res);
-
-/** Motor de emparejamiento con los ajustes de las preferencias (las reglas viven en el motor). */
-const motorDe = (t: TorneoActivo, p: Preferencias, rounds: Ronda[]): TorneoMotor => ({
-  players: t.players,
-  rounds,
-  settings: {
-    ptsWin: p.puntos.victoria, ptsDraw: p.puntos.empate, ptsLoss: p.puntos.derrota, ptsSec: p.puntos.secundario, byePts: p.puntos.descanso,
-    avoidClubLater: p.evitarMismoClubEnSiguientes,
-  },
-  clubExceptions: p.clubesExentos,
-});
 
 /** Valor tecleado del motor (`''`, número o texto numérico) → número o `null`. */
 const numeroODefecto = (v: Num): number | null => {
