@@ -24,10 +24,10 @@ import { MesasTabla } from '../mesas-tabla/mesas-tabla';
       <section class="torneo" aria-label="Datos del torneo">
         <div class="cabecera-torneo">
           <p class="resumen">
-            <strong class="nombre">{{ d.torneo.nombre }}</strong><span class="sep"> · </span><span class="fecha">{{ fecha() }}</span><span class="sep"> · </span><span class="ronda">Ronda {{ d.torneo.rondaActual }}</span>
+            <strong class="nombre">{{ d.torneo.nombre }}</strong><span class="sep"> · </span><span class="fecha">{{ fecha() }}</span><span class="sep"> · </span><span class="ronda">Ronda {{ d.torneo.rondaActual }} de {{ d.torneo.totalRondas }}</span>
           </p>
           <dl class="datos">
-            <div class="dato"><dt class="etiqueta">Ronda actual</dt><dd class="valor">{{ d.torneo.rondaActual }}</dd></div>
+            <div class="dato"><dt class="etiqueta">Ronda actual</dt><dd class="valor">{{ d.torneo.rondaActual }} de {{ d.torneo.totalRondas }}</dd></div>
             <div class="dato"><dt class="etiqueta">Jugadores</dt><dd class="valor">{{ d.jugadores.length }}</dd></div>
             <div class="dato"><dt class="etiqueta">Mesas</dt><dd class="valor">{{ rondaActual()?.mesas?.length ?? 0 }}</dd></div>
           </dl>

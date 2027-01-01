@@ -48,7 +48,7 @@ describe('GET /publico/torneo', () => {
     const sin = await request(app).get(URL);
     const agente = await agenteAutenticado({ repositorio: crearRepositorioMemoria({ nextId: 99, players: JUGADORES, rounds: RONDAS }) });
     expect((await agente.get(URL)).status).toBe(200);
-    expect(sin.body.torneo).toEqual({ nombre: 'Torneo de prueba', fecha: '2027-02-20', rondaActual: 2 });
+    expect(sin.body.torneo).toEqual({ nombre: 'Torneo de prueba', fecha: '2027-02-20', rondaActual: 2, totalRondas: 3 });
   });
 
   it('solo lectura: POST, PUT y DELETE no existen (404)', async () => {
@@ -56,10 +56,10 @@ describe('GET /publico/torneo', () => {
     for (const m of ['post', 'put', 'delete'] as const) expect((await request(app)[m](URL)).status, m).toBe(404);
   });
 
-  it('el torneo publica nombre, fecha y última ronda generada, sin id ni total de rondas', async () => {
+  it('el torneo publica nombre, fecha y última ronda generada, sin id, con el total de rondas previstas', async () => {
     const { app } = await abrir();
     const { body } = await request(app).get(URL);
-    expect(body.torneo).toEqual({ nombre: 'Torneo de prueba', fecha: '2027-02-20', rondaActual: 2 });
+    expect(body.torneo).toEqual({ nombre: 'Torneo de prueba', fecha: '2027-02-20', rondaActual: 2, totalRondas: 3 });
   });
 
   it('los jugadores llevan id, nombre, club, ejército y bando, y nada más', async () => {
@@ -137,13 +137,13 @@ describe('GET /publico/torneo', () => {
     const { app } = await abrir({});
     const r = await request(app).get(URL);
     expect(r.status).toBe(200);
-    expect(r.body).toEqual({ torneo: { nombre: 'Torneo de prueba', fecha: '2027-02-20', rondaActual: 0 }, jugadores: [], rondas: [], clasificacion: [] });
+    expect(r.body).toEqual({ torneo: { nombre: 'Torneo de prueba', fecha: '2027-02-20', rondaActual: 0, totalRondas: 3 }, jugadores: [], rondas: [], clasificacion: [] });
   });
 
   it('sin nombre ni fecha en Preferencias salen como cadenas vacías', async () => {
     const repositorio = crearRepositorioMemoria({ players: [jugador('p1')] });
     const app = await crearAppDePrueba({ repositorio });
-    expect((await request(app).get(URL)).body.torneo).toEqual({ nombre: '', fecha: '', rondaActual: 0 });
+    expect((await request(app).get(URL)).body.torneo).toEqual({ nombre: '', fecha: '', rondaActual: 0, totalRondas: 3 });
   });
 
   it('no se cachea: Cache-Control no-store', async () => {

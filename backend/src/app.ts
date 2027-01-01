@@ -69,7 +69,7 @@ export function crearApp({ repositorio, preferencias, historico, autenticacion, 
   // Zona de organizador: exige sesión.
   const guard = requiereSesion(autenticacion.organizadores);
   api.use('/jugadores', guard, crearRutasJugadores(crearServicioJugadores(repositorio)));
-  api.use('/torneo/preferencias', guard, crearRutasPreferencias(preferencias));
+  api.use('/torneo/preferencias', guard, crearRutasPreferencias(preferencias, repositorio));
   api.use('/torneo/rondas', guard, crearRutasRondas(crearServicioRondas(repositorio, preferencias, rng)));
   api.use('/torneo/clasificacion', guard, crearRutasClasificacion(clasificacion));
   const servicioHistorico = crearServicioHistorico(repositorio, preferencias, historico, ahora);

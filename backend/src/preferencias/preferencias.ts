@@ -4,6 +4,8 @@ export interface Preferencias {
   /** `YYYY-MM-DD`, o `''` si no hay fecha. */
   fecha: string;
   puntos: { victoria: number; empate: number; derrota: number; secundario: number; descanso: number };
+  /** Rondas que se prevé jugar (1–15). Solo informativo: sortear más no se bloquea. */
+  rondasPrevistas: number;
   /** `avoidClubLater` del motor: la ronda 1 siempre evita el mismo club. */
   evitarMismoClubEnSiguientes: boolean;
   clubesExentos: string[];
@@ -16,6 +18,7 @@ export const PREFERENCIAS_POR_DEFECTO: Readonly<Preferencias> = {
   nombre: '',
   fecha: '',
   puntos: { victoria: 3, empate: 1, derrota: 0, secundario: 1, descanso: 3 },
+  rondasPrevistas: 3,
   evitarMismoClubEnSiguientes: false,
   clubesExentos: [],
   hoja: { fechaLugar: '', organizador: '', lema: '', condiciones: [] },

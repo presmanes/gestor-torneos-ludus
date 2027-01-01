@@ -17,6 +17,10 @@ const punto: ValidatorFn = (c: AbstractControl): ValidationErrors | null => {
   const v: unknown = c.value;
   return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= L.puntosMax ? null : { punto: true };
 };
+const rondas: ValidatorFn = (c: AbstractControl): ValidationErrors | null => {
+  const v: unknown = c.value;
+  return typeof v === 'number' && Number.isInteger(v) && v >= L.rondasMin && v <= L.rondasMax ? null : { rondas: true };
+};
 const lista = (separador: string | RegExp): ValidatorFn => c => {
   const partes = partir(String(c.value ?? ''), separador);
   return partes.length <= L.elementosMax && partes.every(p => p.length <= L.textoMax) ? null : { lista: true };
@@ -45,6 +49,12 @@ const textoCorto = Validators.maxLength(L.textoMax);
         <mat-form-field>
           <mat-label>Fecha del torneo</mat-label>
           <input matInput type="date" name="fecha" formControlName="fecha" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Número de rondas</mat-label>
+          <input matInput type="number" inputmode="numeric" min="1" max="15" step="1" name="rondasPrevistas" formControlName="rondasPrevistas" />
+          <mat-hint>Solo informativo: se muestra en la vista pública como «Ronda 3 de 5».</mat-hint>
+          <mat-error>Un número entero entre 1 y 15.</mat-error>
         </mat-form-field>
       </fieldset>
 
@@ -129,6 +139,7 @@ export class PreferenciasPagina implements OnInit {
   protected readonly form = new FormGroup({
     nombre: new FormControl('', { nonNullable: true, validators: textoCorto }),
     fecha: new FormControl('', { nonNullable: true }),
+    rondasPrevistas: new FormControl<number | null>(null, rondas),
     victoria: new FormControl<number | null>(null, punto),
     empate: new FormControl<number | null>(null, punto),
     derrota: new FormControl<number | null>(null, punto),
@@ -174,7 +185,7 @@ export class PreferenciasPagina implements OnInit {
 
   private aFormulario(p: Preferencias): void {
     this.form.reset({
-      nombre: p.nombre, fecha: p.fecha,
+      nombre: p.nombre, fecha: p.fecha, rondasPrevistas: p.rondasPrevistas,
       victoria: p.puntos.victoria, empate: p.puntos.empate, derrota: p.puntos.derrota, secundario: p.puntos.secundario, descanso: p.puntos.descanso,
       evitarMismoClub: p.evitarMismoClubEnSiguientes,
       clubesExentos: unido(p.clubesExentos, ', '),
@@ -188,6 +199,7 @@ export class PreferenciasPagina implements OnInit {
       nombre: v.nombre.trim(),
       fecha: v.fecha,
       puntos: { victoria: v.victoria ?? 0, empate: v.empate ?? 0, derrota: v.derrota ?? 0, secundario: v.secundario ?? 0, descanso: v.descanso ?? 0 },
+      rondasPrevistas: v.rondasPrevistas ?? L.rondasMin,
       evitarMismoClubEnSiguientes: v.evitarMismoClub,
       clubesExentos: partir(v.clubesExentos, ','),
       hoja: { fechaLugar: v.fechaLugar.trim(), organizador: v.organizador.trim(), lema: v.lema.trim(), condiciones: partir(v.condiciones, /\r?\n/) },

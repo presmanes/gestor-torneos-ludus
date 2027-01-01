@@ -10,7 +10,7 @@ import { PreferenciasPagina } from './preferencias';
 const ejemplo: Preferencias = {
   nombre: 'Torneo de prueba', fecha: '2027-03-06',
   puntos: { victoria: 4, empate: 2, derrota: 1, secundario: 0, descanso: 5 },
-  evitarMismoClubEnSiguientes: true, clubesExentos: ['Club Uno', 'Club Dos'],
+  rondasPrevistas: 5, evitarMismoClubEnSiguientes: true, clubesExentos: ['Club Uno', 'Club Dos'],
   hoja: { fechaLugar: 'Sábado, local de pruebas', organizador: 'Club de prueba', lema: 'Lema de prueba', condiciones: ['1000 ptos', '20 dados'] },
 };
 
@@ -80,6 +80,7 @@ describe('PreferenciasPagina', () => {
     expect(api.valor).toEqual({
       nombre: 'Torneo nuevo', fecha: '2027-05-01',
       puntos: { victoria: 5, empate: 2, derrota: 0, secundario: 1, descanso: 3 },
+      rondasPrevistas: 3,
       evitarMismoClubEnSiguientes: true, clubesExentos: ['Club Uno', 'Club Dos'],
       hoja: { fechaLugar: 'Domingo', organizador: 'Org', lema: 'Lema', condiciones: ['1000 ptos', '20 dados'] },
     });
@@ -167,5 +168,39 @@ describe('PreferenciasPagina', () => {
   it('sin rondas generadas no muestra ese aviso', async () => {
     const { el } = await abrir({ hayRondas: false });
     expect(el.querySelector('[role="note"]')).toBeNull();
+  });
+
+  describe('número de rondas previstas', () => {
+    it('muestra lo guardado y, sin nada guardado, el valor por defecto (3)', async () => {
+      const con = await abrir({ valor: ejemplo });
+      expect(con.campo('rondasPrevistas').value).toBe('5');
+      const sin = await abrir();
+      expect(sin.campo('rondasPrevistas').value).toBe('3');
+    });
+
+    it('guardar lo envía en el objeto de preferencias', async () => {
+      const { escribir, enviar } = await abrir();
+      escribir('rondasPrevistas', '7');
+      await enviar();
+      expect(api.valor.rondasPrevistas).toBe(7);
+    });
+
+    it.each([['0'], ['16'], ['2.5'], ['']])('un número de rondas no válido («%s») no se envía y muestra un error en el campo', async valor => {
+      const { el, escribir, enviar } = await abrir();
+      const guardar = vi.spyOn(api, 'guardar');
+      escribir('rondasPrevistas', valor);
+      await enviar();
+      expect(guardar).not.toHaveBeenCalled();
+      expect(el.querySelector('mat-error')?.textContent?.trim()).toBe('Un número entero entre 1 y 15.');
+    });
+
+    it('el rechazo del servidor (menos rondas que las ya generadas) se muestra y conserva lo escrito', async () => {
+      const { el, escribir, campo, enviar } = await abrir();
+      api.fallo = 'Ya hay 4 rondas generadas: el número de rondas previstas no puede ser menor.';
+      escribir('rondasPrevistas', '2');
+      await enviar();
+      expect(el.querySelector('[role="alert"]')?.textContent).toContain('Ya hay 4 rondas generadas');
+      expect(campo('rondasPrevistas').value).toBe('2');
+    });
   });
 });

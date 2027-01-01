@@ -11,6 +11,7 @@ export const ejemplo = (): Preferencias => ({
   nombre: 'Torneo de prueba',
   fecha: '2027-03-06',
   puntos: { victoria: 4, empate: 2, derrota: 1, secundario: 0, descanso: 5 },
+  rondasPrevistas: 5,
   evitarMismoClubEnSiguientes: true,
   clubesExentos: ['Club Uno', 'Club Dos'],
   hoja: { fechaLugar: 'Sábado 6 de marzo, local de pruebas', organizador: 'Club de prueba', lema: 'Lema de prueba', condiciones: ['1000 ptos', '20 dados'] },
@@ -22,6 +23,14 @@ export function contratoPreferencias(nombre: string, conBanco: (fn: (b: BancoPre
     it('sin nada guardado devuelve los valores por defecto', () =>
       conBanco(async ({ repo }) => {
         expect(await repo.cargar()).toEqual(PREFERENCIAS_POR_DEFECTO);
+      }));
+
+    it('rondasPrevistas vale 3 por defecto y lo guardado se recupera, también desde otra instancia', () =>
+      conBanco(async ({ repo, reabrir }) => {
+        expect((await repo.cargar()).rondasPrevistas).toBe(3);
+        await repo.guardar({ ...ejemplo(), rondasPrevistas: 12 });
+        expect((await repo.cargar()).rondasPrevistas).toBe(12);
+        expect((await reabrir().cargar()).rondasPrevistas).toBe(12);
       }));
 
     it('lo guardado se recupera igual, también desde otra instancia', () =>

@@ -19,15 +19,21 @@ describe('Inicio (vista pública)', () => {
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Torneo activo');
     expect(el.textContent).toContain('Torneo de ejemplo');
     expect(el.textContent).toContain('17 de enero de 2026');
-    expect(el.querySelector('p.resumen')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Torneo de ejemplo · 17 de enero de 2026 · Ronda 3');
+    expect(el.querySelector('p.resumen')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Torneo de ejemplo · 17 de enero de 2026 · Ronda 3 de 5');
   });
 
   it('la card del torneo muestra tres datos (ronda actual, jugadores y mesas) y las rondas generadas', async () => {
     const el = await crear();
     const datos = Array.from(el.querySelectorAll('section.torneo .dato')).map(d => [d.querySelector('.etiqueta')?.textContent?.trim(), d.querySelector('.valor')?.textContent?.trim()]);
-    expect(datos).toEqual([['Ronda actual', '3'], ['Jugadores', '9'], ['Mesas', '5']]);
+    expect(datos).toEqual([['Ronda actual', '3 de 5'], ['Jugadores', '9'], ['Mesas', '5']]);
     expect(el.querySelector('section.torneo p.resumen')).not.toBeNull();
     expect(el.querySelectorAll('section.torneo nav a').length).toBe(3);
+  });
+
+  it('muestra la ronda actual sobre el total previsto («3 de 5») en la caja y en el resumen', async () => {
+    const el = await crear();
+    expect(el.querySelector('section.torneo .dato .valor')?.textContent?.trim()).toBe('3 de 5');
+    expect(el.querySelector('section.torneo .resumen .ronda')?.textContent?.trim()).toBe('Ronda 3 de 5');
   });
 
   it('muestra los emparejamientos de la ronda actual con enlace a su página', async () => {

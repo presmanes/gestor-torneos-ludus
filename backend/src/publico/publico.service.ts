@@ -6,7 +6,7 @@ import { numeroODefecto } from '../rondas/rondas.service';
 
 /** Lo único que ve cualquiera con la URL (sin login). Cualquier campo nuevo aquí requiere confirmar que es público. */
 export interface TorneoPublicoDto {
-  torneo: { nombre: string; fecha: string; rondaActual: number };
+  torneo: { nombre: string; fecha: string; rondaActual: number; totalRondas: number };
   jugadores: Array<{ id: string; nombre: string; club: string; ejercito: string; bando: Bando | '' }>;
   rondas: Array<{ numero: number; mesas: MesaPublicaDto[] }>;
   clasificacion: FilaPublicaDto[];
@@ -46,7 +46,7 @@ export function crearServicioPublico(
     async torneo(): Promise<TorneoPublicoDto> {
       const [torneo, prefs, filas] = await Promise.all([repo.cargar(), preferencias.cargar(), clasificacion.calcular()]);
       return {
-        torneo: { nombre: prefs.nombre, fecha: prefs.fecha, rondaActual: torneo.rounds.length },
+        torneo: { nombre: prefs.nombre, fecha: prefs.fecha, rondaActual: torneo.rounds.length, totalRondas: prefs.rondasPrevistas },
         jugadores: torneo.players.map(p => ({ id: p.id, nombre: p.name, club: p.club, ejercito: p.nacion, bando: bandoOf(p.nacion) })),
         rondas: torneo.rounds.map((r, i) => ({
           numero: i + 1,

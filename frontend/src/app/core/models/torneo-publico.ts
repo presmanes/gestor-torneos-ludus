@@ -12,6 +12,8 @@ export interface TorneoResumen {
   fecha: string;
   /** Última ronda generada (0 si aún no hay ninguna). */
   rondaActual: number;
+  /** Rondas previstas del torneo (Preferencias del organizador). */
+  totalRondas: number;
 }
 
 export interface JugadorPublico {

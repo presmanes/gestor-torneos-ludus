@@ -15,6 +15,7 @@ describe('GET /api/v1/torneo/preferencias', () => {
     expect(r.body).toEqual({
       nombre: '', fecha: '',
       puntos: { victoria: 3, empate: 1, derrota: 0, secundario: 1, descanso: 3 },
+      rondasPrevistas: 3,
       evitarMismoClubEnSiguientes: false,
       clubesExentos: [],
       hoja: { fechaLugar: '', organizador: '', lema: '', condiciones: [] },

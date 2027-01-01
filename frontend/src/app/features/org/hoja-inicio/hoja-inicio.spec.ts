@@ -14,7 +14,7 @@ import { HojaInicioPagina } from './hoja-inicio';
 const PREFERENCIAS: Preferencias = {
   nombre: 'Torneo de prueba', fecha: '2027-03-06',
   puntos: { victoria: 4, empate: 2, derrota: 1, secundario: 0, descanso: 5 },
-  evitarMismoClubEnSiguientes: false, clubesExentos: [],
+  rondasPrevistas: 5, evitarMismoClubEnSiguientes: false, clubesExentos: [],
   hoja: { fechaLugar: 'Sábado 6 de marzo, local de pruebas', organizador: 'Club de prueba', lema: 'Lema de prueba', condiciones: ['1000 ptos', '20 dados'] },
 };
 

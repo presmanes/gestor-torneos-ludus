@@ -11,7 +11,7 @@ const SIN_SERVIDOR = 'No se pudo contactar con el servidor. Inténtalo de nuevo.
 const ejemplo: Preferencias = {
   nombre: 'Torneo de prueba', fecha: '2027-03-06',
   puntos: { victoria: 4, empate: 2, derrota: 1, secundario: 0, descanso: 5 },
-  evitarMismoClubEnSiguientes: true, clubesExentos: ['Club Uno'],
+  rondasPrevistas: 5, evitarMismoClubEnSiguientes: true, clubesExentos: ['Club Uno'],
   hoja: { fechaLugar: 'Sábado, local de pruebas', organizador: 'Club de prueba', lema: 'Lema', condiciones: ['1000 ptos'] },
 };
 const errorApi = (codigo: string, mensaje: string) => ({ error: { codigo, mensaje } });
