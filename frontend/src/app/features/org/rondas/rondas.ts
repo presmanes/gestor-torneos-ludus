@@ -27,7 +27,7 @@ const DESCANSA = 'descansa';
       <p class="error" role="alert">{{ e }}</p>
     }
     @if (avisos().length) {
-      <div class="avisos" role="status">
+      <div class="avisos info" role="status">
         <h2>Avisos del último sorteo</h2>
         <ul>
           @for (a of avisos(); track $index) {
@@ -43,35 +43,28 @@ const DESCANSA = 'descansa';
 
     @for (r of rondas(); track r.numero; let ultima = $last) {
       <section class="ronda" [attr.aria-labelledby]="'ronda-' + r.numero">
-        <div class="cabecera-ronda">
-          <h2 [id]="'ronda-' + r.numero">Ronda {{ r.numero }}</h2>
+        <details class="bloque" [open]="ultima">
+          <summary>
+            <h2 [id]="'ronda-' + r.numero">Ronda {{ r.numero }}</h2>
+            <span class="resumen">{{ resumen(r) }}</span>
+          </summary>
           @if (ultima) {
-            <div class="acciones">
-              <button mat-stroked-button type="button" [disabled]="enviando() || tieneResultados(r)" (click)="resortear()">Volver a sortear</button>
-              <button mat-stroked-button type="button" aria-haspopup="dialog" [disabled]="enviando() || tieneResultados(r)" (click)="pedirBorrado(r)">Borrar ronda</button>
+            <div class="cabecera-ronda">
+              <div class="acciones">
+                <button mat-stroked-button type="button" [disabled]="enviando() || tieneResultados(r)" (click)="resortear()">Volver a sortear</button>
+                <button mat-stroked-button type="button" aria-haspopup="dialog" [disabled]="enviando() || tieneResultados(r)" (click)="pedirBorrado(r)">Borrar ronda</button>
+              </div>
             </div>
           }
-        </div>
-        @if (ultima && tieneResultados(r)) {
-          <p class="mut">Esta ronda ya tiene resultados: no se puede volver a sortear ni borrar.</p>
-        }
-        <div class="tabla-scroll">
-          <table>
-            <caption class="visually-hidden">Emparejamientos de la ronda {{ r.numero }}</caption>
-            <thead>
-              <tr>
-                <th scope="col">Mesa</th><th scope="col">Jugador 1</th><th scope="col">Jugador 2</th>
-                <th scope="col">Resultado</th><th scope="col">Dados J1</th><th scope="col">Dados J2</th>
-                <th scope="col">Secundario J1</th><th scope="col">Secundario J2</th><th scope="col"><span class="visually-hidden">Guardar</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (m of r.mesas; track m.mesa) {
-                <tr app-mesa-fila [ronda]="r.numero" [mesa]="m" (mesaGuardada)="reemplazarMesa(r.numero, $event)"></tr>
-              }
-            </tbody>
-          </table>
-        </div>
+          @if (ultima && tieneResultados(r)) {
+            <p class="mut nota-ronda info">Esta ronda ya tiene resultados: no se puede volver a sortear ni borrar.</p>
+          }
+          <ol class="mesas" [attr.aria-label]="'Emparejamientos de la ronda ' + r.numero">
+            @for (m of r.mesas; track m.mesa) {
+              <li app-mesa-fila [ronda]="r.numero" [mesa]="m" (mesaGuardada)="reemplazarMesa(r.numero, $event)"></li>
+            }
+          </ol>
+        </details>
       </section>
     }
 
@@ -196,6 +189,13 @@ export class RondasPagina implements OnInit {
       if (r.ok) { this.rondas.update(l => [...l.slice(0, -1), r.ronda]); this.avisos.set(r.avisos); }
       else this.error.set(r.error);
     });
+  }
+
+  /** «3 mesas · 1 de 2 con resultado»: las mesas con rival que ya tienen resultado. */
+  protected resumen(r: Ronda): string {
+    const conRival = r.mesas.filter(m => m.b).length;
+    const hechas = r.mesas.filter(m => m.b && m.resultado !== '').length;
+    return `${r.mesas.length} ${r.mesas.length === 1 ? 'mesa' : 'mesas'} · ${hechas} de ${conRival} con resultado`;
   }
 
   /** Una mesa con rival y resultado. Dados y secundario sin resultado no cuentan (igual que en el servidor). */

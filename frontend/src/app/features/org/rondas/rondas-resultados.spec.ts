@@ -35,7 +35,7 @@ describe('RondasPagina: resultados de las mesas', () => {
     const el = fixture.nativeElement as HTMLElement;
     const estabilizar = async () => { await app.whenStable(); fixture.detectChanges(); };
     /** Fila de la mesa `mesa` de la ronda `ronda` (las filas de cada ronda van en su `section.ronda`). */
-    const fila = (ronda: number, mesa: number) => el.querySelectorAll('section.ronda')[ronda - 1]!.querySelectorAll('tbody tr')[mesa - 1] as HTMLTableRowElement;
+    const fila = (ronda: number, mesa: number) => el.querySelectorAll('section.ronda')[ronda - 1]!.querySelectorAll('ol.mesas > li')[mesa - 1] as HTMLLIElement;
     const campo = (f: HTMLElement, etiqueta: string) => f.querySelector(`[aria-label="${etiqueta}"]`) as HTMLInputElement & HTMLSelectElement;
     const escribir = async (c: HTMLInputElement, v: string) => { c.value = v; c.dispatchEvent(new Event('input')); await estabilizar(); };
     const elegir = async (c: HTMLSelectElement, v: string) => { c.value = v; c.dispatchEvent(new Event('change')); await estabilizar(); };

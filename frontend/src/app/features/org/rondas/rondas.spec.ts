@@ -74,7 +74,7 @@ describe('RondasPagina', () => {
   it('muestra cada ronda con sus mesas, el descanso como «Descansa (BYE)» y las mesas fijadas marcadas', async () => {
     const { el, secciones } = await abrir({ rondas: [RONDA_1, RONDA_2] });
     expect(secciones().map(s => s.querySelector('h2')?.textContent?.trim())).toEqual(['Ronda 1', 'Ronda 2']);
-    const filas = Array.from(secciones()[0]!.querySelectorAll('tbody tr')).map(f => Array.from(f.querySelectorAll('td')).map(c => c.textContent?.replace(/\s+/g, ' ').trim()));
+    const filas = Array.from(secciones()[0]!.querySelectorAll('ol.mesas > li')).map(f => Array.from(f.querySelectorAll(':scope > *')).map(c => c.textContent?.replace(/\s+/g, ' ').trim()));
     // Las tres primeras celdas son el emparejamiento; el resto son los campos de resultado (ver rondas-resultados.spec.ts).
     expect(filas[0]!.slice(0, 3)).toEqual(['1 fijado', 'Aldo Pruebas', 'Berta Pruebas']);
     expect(filas[1]!.slice(0, 3)).toEqual(['2', 'Carlos Pruebas', 'Diana Pruebas']);

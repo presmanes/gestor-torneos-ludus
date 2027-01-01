@@ -16,40 +16,34 @@ import { FilaClasificacion } from '../../../core/models/clasificacion';
         <p class="mut">Sin jugadores.</p>
       } @else {
         @if (sinResultados()) {
-          <p class="mut" role="status">Todavía no hay resultados.</p>
+          <p class="mut info" role="status">Todavía no hay resultados.</p>
         }
-        <div class="tabla-scroll">
-          <table>
-            <caption class="visually-hidden">Clasificación del torneo</caption>
-            <thead>
-              <tr>
-                <th scope="col">Pos</th><th scope="col">Jugador</th><th scope="col">Ejército</th><th scope="col">Bando</th>
-                <th scope="col">Pts</th><th scope="col">V</th><th scope="col">E</th><th scope="col">D</th>
-                <th scope="col">Dif. dados</th><th scope="col">A favor</th><th scope="col">En contra</th><th scope="col">Sec.</th><th scope="col">Coef.</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (f of filas(); track f.jugador.id) {
-                <tr [class.baja]="f.baja">
-                  <td>{{ f.posicion }}</td>
-                  <td>{{ f.jugador.nombre }}@if (f.baja) {&ngsp;(baja)}</td>
-                  <td>{{ f.jugador.ejercito || '—' }}</td>
-                  <td>{{ f.jugador.bando || '—' }}</td>
-                  <td><b>{{ f.puntos }}</b></td>
-                  <td>{{ f.victorias }}</td>
-                  <td>{{ f.empates }}</td>
-                  <td>{{ f.derrotas }}</td>
-                  <td>{{ f.dados.diferencia }}</td>
-                  <td>{{ f.dados.favor }}</td>
-                  <td>{{ f.dados.contra }}</td>
-                  <td>{{ f.secundario }}</td>
-                  <td>{{ f.coef.toFixed(2) }}</td>
-                </tr>
-              }
-            </tbody>
-          </table>
+        <div class="tarjeta">
+        <div class="cabecera-cols" aria-hidden="true">
+          <span>Pos</span><span>Jugador</span><span>Ejército</span><span>Bando</span>
+          <span>Pts</span><span>V</span><span>E</span><span>D</span><span>Dif. dados</span><span>A favor</span><span>En contra</span><span>Sec.</span><span>Coef.</span>
         </div>
-        <p class="mut nota">
+        <ol class="clasif" aria-label="Clasificación del torneo">
+          @for (f of filas(); track f.jugador.id) {
+            <li [class.baja]="f.baja">
+              <span class="pos" [class.p1]="f.posicion === 1" [class.p2]="f.posicion === 2" [class.p3]="f.posicion === 3">{{ f.posicion }}</span>
+              <span class="nombre">{{ f.jugador.nombre }}@if (f.baja) {&ngsp;(baja)}</span>
+              <span class="ejercito">{{ f.jugador.ejercito || '—' }}</span>
+              <span class="bando" [class.aliados]="f.jugador.bando === 'Aliados'" [class.eje]="f.jugador.bando === 'Eje'">{{ f.jugador.bando || '—' }}</span>
+              <b class="stat pts" data-etiqueta="Pts">{{ f.puntos }}</b>
+              <span class="stat" data-etiqueta="V">{{ f.victorias }}</span>
+              <span class="stat" data-etiqueta="E">{{ f.empates }}</span>
+              <span class="stat" data-etiqueta="D">{{ f.derrotas }}</span>
+              <span class="stat" data-etiqueta="Dif. dados">{{ f.dados.diferencia }}</span>
+              <span class="stat" data-etiqueta="A favor">{{ f.dados.favor }}</span>
+              <span class="stat" data-etiqueta="En contra">{{ f.dados.contra }}</span>
+              <span class="stat" data-etiqueta="Sec.">{{ f.secundario }}</span>
+              <span class="stat" data-etiqueta="Coef.">{{ f.coef.toFixed(2) }}</span>
+            </li>
+          }
+        </ol>
+        </div>
+        <p class="mut nota info">
           Orden actual (provisional): puntos, diferencia de dados, coeficiente (suma de n.º de jugadores ÷ posición de cada rival vencido) y nombre.
           Puede cambiar cuando se cierre el desempate.
         </p>

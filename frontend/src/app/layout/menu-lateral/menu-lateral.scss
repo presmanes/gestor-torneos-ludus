@@ -1,41 +1,51 @@
-:host { display: block; }
+:host { display: block; color: var(--app-lateral-texto); }
 
-nav { padding: 0.5rem 0; }
+nav { padding: 0.25rem 0.75rem 1rem; }
 
-// Elementos rectos, a todo el ancho del panel.
+// Enlaces como píldoras sobre la columna oliva.
 mat-nav-list {
-  --mat-list-list-item-container-shape: 0;
-  --mat-list-list-item-leading-icon-start-space: 1rem;
+  --mat-list-list-item-container-shape: 0.625rem;
+  --mat-list-list-item-leading-icon-start-space: 0.75rem;
+  --mat-list-list-item-one-line-container-height: 2.25rem;
+  --mat-list-list-item-label-text-color: var(--app-lateral-texto);
+  --mat-list-list-item-leading-icon-color: var(--app-lateral-texto-suave);
+  --mat-list-list-item-hover-label-text-color: var(--app-lateral-texto);
+  --mat-list-list-item-hover-state-layer-color: #ffffff;
+  --mat-list-list-item-hover-state-layer-opacity: 0.1;
+  --mat-list-list-item-focus-state-layer-color: #ffffff;
+  --mat-list-list-item-focus-state-layer-opacity: 0.16;
   padding: 0;
 }
 a[mat-list-item] {
-  margin-block: 0;
-  border-radius: 0;
+  height: 2.25rem;
+  margin-block: 0.0625rem;
+  border-radius: 0.625rem;
   font: var(--mat-sys-label-large);
-  transition: background-color 120ms ease;
+  font-size: 0.9375rem;
 }
 svg[matListItemIcon] { flex: none; }
-a[mat-list-item]:hover { background: var(--mat-sys-surface-container-high); }
-a[mat-list-item]:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: -2px; }
+a[mat-list-item]:focus-visible { outline: 2px solid var(--app-lateral-texto); outline-offset: 2px; }
 
-// Página actual: fondo relleno con una barra de acento a la izquierda.
+// Página actual: píldora clara con el texto oliva.
 a.activo {
-  background: var(--mat-sys-secondary-container);
-  color: var(--mat-sys-on-secondary-container);
+  --mat-list-list-item-label-text-color: var(--app-lateral-activo-texto);
+  --mat-list-list-item-hover-label-text-color: var(--app-lateral-activo-texto);
+  --mat-list-list-item-leading-icon-color: var(--app-lateral-activo-texto);
+  background: var(--app-lateral-activo-fondo);
+  color: var(--app-lateral-activo-texto);
   font-weight: 700;
-  box-shadow: inset 0.25rem 0 0 var(--mat-sys-primary);
 }
 
 // Encabezado de grupo: pequeño, en mayúsculas y espaciado.
 .grupo {
-  margin: 1.25rem 1rem 0.25rem;
+  margin: 0.75rem 0.75rem 0.125rem;
   font: var(--mat-sys-label-small);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--mat-sys-on-surface-variant);
+  color: var(--app-lateral-texto-suave);
 }
 
 mat-divider {
-  margin: 0.5rem 0;
-  border-top-color: var(--mat-sys-outline-variant);
+  margin: 0.5rem 0 0;
+  border-top-color: rgba(243, 239, 226, 0.25);
 }

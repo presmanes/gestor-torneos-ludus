@@ -51,7 +51,7 @@ const textoCorto = Validators.maxLength(L.textoMax);
       <fieldset>
         <legend>Puntos por partida</legend>
         @if (hayRondas()) {
-          <p class="aviso" role="note">Ya hay rondas generadas: si cambias los puntos, la clasificación se recalculará con los nuevos valores.</p>
+          <p class="aviso info" role="note">Ya hay rondas generadas: si cambias los puntos, la clasificación se recalculará con los nuevos valores.</p>
         }
         <div class="puntos">
           @for (p of puntos; track p.nombre) {

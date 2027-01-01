@@ -2,7 +2,7 @@
 .barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
 .mut { color: var(--mat-sys-on-surface-variant); }
 .error { margin: 0.75rem 0; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--mat-sys-error, #b3261e); background: var(--mat-sys-error-container, transparent); color: var(--mat-sys-on-error-container, inherit); }
-.aviso { margin: 0 0 0.75rem; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--mat-sys-tertiary, #7d5260); background: var(--mat-sys-surface-container, transparent); }
+.aviso { margin: 0 0 0.75rem; }
 
 /* La hoja es «papel»: colores fijos (no del tema), para que se vea y se imprima igual en modo oscuro. */
 .hoja {

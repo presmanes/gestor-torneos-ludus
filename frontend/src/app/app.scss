@@ -2,27 +2,24 @@
 
 mat-sidenav-container { flex: 1 1 auto; min-height: 0; background: transparent; }
 mat-sidenav {
-  width: 16rem;
-  background: var(--mat-sys-surface-container-low);
-  border-right: 1px solid var(--mat-sys-outline-variant);
+  width: 18.5rem;
+  background: var(--app-lateral-fondo);
+  color: var(--app-lateral-texto);
+  border-right: 0;
   border-radius: 0;
 }
 
 main {
   box-sizing: border-box;
   width: 100%;
-  max-width: 64rem;
-  margin-inline: auto;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
 }
 main:focus { outline: none; }
 
 footer {
   box-sizing: border-box;
   width: 100%;
-  max-width: 64rem;
-  margin-inline: auto;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   font: var(--mat-sys-body-small);
   color: var(--mat-sys-on-surface-variant);
 }

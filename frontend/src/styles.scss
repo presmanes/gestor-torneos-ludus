@@ -15,7 +15,13 @@ html {
         primary: mat.$green-palette,
         tertiary: mat.$yellow-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: 'Barlow, system-ui, sans-serif',
+        brand-family: '"Barlow Condensed", Barlow, system-ui, sans-serif',
+        bold-weight: 700,
+        medium-weight: 600,
+        regular-weight: 400,
+      ),
       density: 0,
     )
   );
@@ -24,7 +30,7 @@ html {
   // Cada valor es light-dark(claro, oscuro). Sin logos ni colores de marca (licencias sin verificar).
   @include mat.theme-overrides(
     (
-      primary: light-dark(#4b5a2a, #b2c68a),
+      primary: light-dark(#3f4e1f, #b2c68a),
       on-primary: light-dark(#ffffff, #223000),
       primary-container: light-dark(#d4e3ae, #384618),
       on-primary-container: light-dark(#141d00, #d4e3ae),
@@ -32,22 +38,23 @@ html {
       on-secondary: light-dark(#ffffff, #3a2f08),
       secondary-container: light-dark(#f0e2b8, #52461d),
       on-secondary-container: light-dark(#231a00, #f0e2b8),
-      surface: light-dark(#f6f5ec, #13140d),
+      surface: light-dark(#ece7da, #13140d),
       on-surface: light-dark(#1b1c15, #e4e3d5),
       on-surface-variant: light-dark(#46483a, #c6c8b4),
-      surface-container-low: light-dark(#f0efe4, #1b1c14),
-      surface-container: light-dark(#eae9dc, #1f2016),
-      surface-container-high: light-dark(#e4e3d5, #2a2b20),
+      surface-container-low: light-dark(#fbf9f3, #1b1c14),
+      surface-container: light-dark(#e4dec9, #1f2016),
+      surface-container-high: light-dark(#dcd5bc, #2a2b20),
       outline: light-dark(#76786a, #909280),
-      outline-variant: light-dark(#c6c8b4, #46483a),
+      outline-variant: light-dark(#d3cbb4, #46483a),
+      body-medium-size: 1rem,
     )
   );
 
   // Colores de la aplicación (siempre acompañados de texto; nunca la única señal).
   --app-bando-aliados-fondo: light-dark(#dbe8f4, #1c3550);
   --app-bando-aliados-texto: light-dark(#1f4e79, #a8c8e8);
-  --app-bando-eje-fondo: light-dark(#f4ddd6, #4a2218);
-  --app-bando-eje-texto: light-dark(#7a2e1d, #f0b8a8);
+  --app-bando-eje-fondo: light-dark(#f3e1c4, #4a3414);
+  --app-bando-eje-texto: light-dark(#6b4307, #f0cf9c);
   --app-podio-1: light-dark(#f3e6a8, #4d4318);
   --app-podio-2: light-dark(#e3e5e8, #3c3f43);
   --app-podio-3: light-dark(#ecd2b6, #4a3320);
@@ -56,6 +63,20 @@ html {
   --app-res-empate-fondo: light-dark(#f6e8bf, #55461a);
   --app-res-empate-texto: light-dark(#5a4500, #f2dc94);
   --app-res-neutro-texto: var(--mat-sys-on-surface-variant);
+
+  // Columna lateral (tono oliva) y tarjetas «cartón» de la dirección de diseño A.
+  --app-lateral-fondo: light-dark(#2f3a1b, #1a2110);
+  --app-lateral-texto: light-dark(#f3efe2, #e4e3d5);
+  --app-lateral-texto-suave: light-dark(#d9d3bd, #b9bba6);
+  --app-lateral-activo-fondo: light-dark(#f3efe2, #d4e3ae);
+  --app-lateral-activo-texto: light-dark(#2f3a1b, #1a2110);
+  // Paneles de información (no son errores ni avisos emergentes): azul suave con icono «i».
+  --app-info-fondo: light-dark(#e3edf8, #1a2c40);
+  --app-info-borde: light-dark(#9fbfdc, #3b5f86);
+  --app-info-texto: light-dark(#17436b, #b3d1ee);
+  --app-tarjeta-fondo: var(--mat-sys-surface-container-low);
+  --app-tarjeta-borde: var(--mat-sys-outline-variant);
+  --app-tarjeta-sombra: light-dark(0 3px 0 #cfc6ac, 0 3px 0 #0a0b06);
 }
 
 body {
@@ -69,8 +90,49 @@ body {
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
+  line-height: 1.45;
 }
+
+// Títulos de página en condensada y mayúsculas (salvo en la hoja impresa).
+main h1, main h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+main .hoja h1, main .hoja h2 { text-transform: none; letter-spacing: normal; }
 /* You can add global styles to this file, and also import other style files */
+
+/* Panel de información destacado: icono «i», fondo y texto en azul. Úsalo junto a la clase propia de cada pantalla. */
+.info {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  border: 1px solid var(--app-info-borde);
+  border-left-width: 0.3rem;
+  border-radius: 0.75rem;
+  background: var(--app-info-fondo);
+  color: var(--app-info-texto);
+  font-weight: 500;
+}
+.info::before {
+  content: '' / '';
+  position: absolute;
+  left: 0.9rem;
+  top: 0.7rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 4.6h2.2v2.2h-2.2zm0 4.4h2.2v6.4h-2.2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 4.6h2.2v2.2h-2.2zm0 4.4h2.2v6.4h-2.2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.info > :first-child { margin-top: 0; }
+.info > :last-child { margin-bottom: 0; }
+
+/* Columna lateral: sin barra horizontal; si la altura no alcanza, barra vertical fina. */
+mat-sidenav .mat-drawer-inner-container {
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 239, 226, 0.35) transparent;
+}
 
 /* Texto solo para lectores de pantalla (títulos de tabla, etc.). */
 .visually-hidden {

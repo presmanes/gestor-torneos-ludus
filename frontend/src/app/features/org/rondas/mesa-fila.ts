@@ -9,37 +9,47 @@ const dadoValido = (v: number | null): boolean => v === null || (Number.isIntege
 
 /**
  * Fila de una mesa: emparejamiento y, si hay rival, resultado, dados y objetivo secundario editables con su propio
- * «Guardar». Se usa dentro de `<tbody>` como `<tr app-mesa-fila>`. Guarda con reemplazo completo de la mesa.
+ * «Guardar». Se usa dentro de `<ol class="mesas">` como `<li app-mesa-fila>`. Guarda con reemplazo completo de la mesa.
+ * Cada campo lleva una etiqueta visible cuyo texto está contenido en su nombre accesible.
  */
 @Component({
-  selector: 'tr[app-mesa-fila]',
+  selector: 'li[app-mesa-fila]',
   imports: [ReactiveFormsModule, MatButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './mesa-fila.scss',
   host: { '[class.bye]': '!mesa().b' },
   template: `
-    <td>{{ mesa().mesa }}@if (mesa().forzada) {&ngsp;<span class="fijado">fijado</span>}</td>
-    <td>{{ mesa().a.nombre }}</td>
-    <td>{{ mesa().b ? mesa().b!.nombre : 'Descansa (BYE)' }}</td>
+    <span class="mesa">{{ mesa().mesa }}@if (mesa().forzada) {&ngsp;<span class="fijado">fijado</span>}</span>
+    <span class="jugador">{{ mesa().a.nombre }}</span>
+    <span class="jugador contra">{{ mesa().b ? mesa().b!.nombre : 'Descansa (BYE)' }}</span>
     @if (mesa().b; as rival) {
-      <td>
+      <label class="campo">Resultado
         <select [formControl]="resultado" [attr.aria-label]="'Resultado de la mesa ' + mesa().mesa">
           <option value="">Sin resultado</option>
           <option value="A">Gana {{ mesa().a.nombre }}</option>
           <option value="E">Empate</option>
           <option value="B">Gana {{ rival.nombre }}</option>
         </select>
-      </td>
-      <td><input type="number" inputmode="numeric" min="0" max="99" step="1" class="dados" [formControl]="dadosA" [attr.aria-label]="'Dados de ' + mesa().a.nombre" /></td>
-      <td><input type="number" inputmode="numeric" min="0" max="99" step="1" class="dados" [formControl]="dadosB" [attr.aria-label]="'Dados de ' + rival.nombre" /></td>
-      <td><input type="checkbox" [formControl]="secundarioA" [attr.aria-label]="'Objetivo secundario de ' + mesa().a.nombre" /></td>
-      <td><input type="checkbox" [formControl]="secundarioB" [attr.aria-label]="'Objetivo secundario de ' + rival.nombre" /></td>
-      <td class="accion">
+      </label>
+      <label class="campo dados-campo">Dados de {{ mesa().a.nombre }}
+        <input type="number" inputmode="numeric" min="0" max="99" step="1" class="dados" [formControl]="dadosA" [attr.aria-label]="'Dados de ' + mesa().a.nombre" />
+      </label>
+      <label class="campo dados-campo">Dados de {{ rival.nombre }}
+        <input type="number" inputmode="numeric" min="0" max="99" step="1" class="dados" [formControl]="dadosB" [attr.aria-label]="'Dados de ' + rival.nombre" />
+      </label>
+      <label class="campo casilla">Secundario
+        <input type="checkbox" [formControl]="secundarioA" [attr.aria-label]="'Objetivo secundario de ' + mesa().a.nombre" />
+      </label>
+      <label class="campo casilla">Secundario
+        <input type="checkbox" [formControl]="secundarioB" [attr.aria-label]="'Objetivo secundario de ' + rival.nombre" />
+      </label>
+      <div class="accion">
         <button mat-stroked-button type="button" [disabled]="guardando()" [attr.aria-label]="'Guardar la mesa ' + mesa().mesa + ' de la ronda ' + ronda()" (click)="guardar()">Guardar</button>
         @if (error(); as e) { <p class="error" role="alert">{{ e }}</p> }
         @if (guardada()) { <p class="guardada" role="status">Mesa guardada.</p> }
-      </td>
+      </div>
     } @else {
-      <td colspan="6"></td>
+      <span class="sin-rival">Sin rival: no hay resultado que anotar.</span>
     }
   `,
 })

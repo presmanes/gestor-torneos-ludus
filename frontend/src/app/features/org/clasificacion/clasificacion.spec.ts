@@ -26,15 +26,15 @@ describe('ClasificacionPagina', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
-    const celdas = (f: Element) => Array.from(f.querySelectorAll('td')).map(c => c.textContent?.replace(/\s+/g, ' ').trim());
-    return { api, el, filas: () => Array.from(el.querySelectorAll('tbody tr')), celdas };
+    const celdas = (f: Element) => Array.from(f.querySelectorAll(':scope > *')).map(c => c.textContent?.replace(/\s+/g, ' ').trim());
+    return { api, el, filas: () => Array.from(el.querySelectorAll('ol.clasif > li')), celdas };
   };
 
-  it('título «Clasificación completa» y cabeceras de columna', async () => {
-    const { el } = await abrir(CON_DATOS);
+  it('título «Clasificación completa» y etiquetas de los valores', async () => {
+    const { el, filas } = await abrir(CON_DATOS);
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Clasificación completa');
-    expect(Array.from(el.querySelectorAll('thead th')).map(h => h.textContent?.trim())).toEqual(
-      ['Pos', 'Jugador', 'Ejército', 'Bando', 'Pts', 'V', 'E', 'D', 'Dif. dados', 'A favor', 'En contra', 'Sec.', 'Coef.']);
+    expect(Array.from(filas()[0]!.querySelectorAll('[data-etiqueta]')).map(c => c.getAttribute('data-etiqueta'))).toEqual(
+      ['Pts', 'V', 'E', 'D', 'Dif. dados', 'A favor', 'En contra', 'Sec.', 'Coef.']);
   });
 
   it('una fila por jugador, en el orden del servidor, con todas las columnas', async () => {
@@ -58,11 +58,25 @@ describe('ClasificacionPagina', () => {
 
   it('los nombres se muestran como texto, no como HTML', async () => {
     const { el } = await abrir([fila(1, '<b>Negrita</b>', { puntos: 3, victorias: 1 })]);
-    expect(el.querySelector('tbody td:nth-child(2) b')).toBeNull();
-    expect(el.querySelector('tbody')?.textContent).toContain('<b>Negrita</b>');
+    expect(el.querySelector('ol.clasif > li > :nth-child(2) b')).toBeNull();
+    expect(el.querySelector('ol.clasif')?.textContent).toContain('<b>Negrita</b>');
   });
 
-  it('explica el orden real (provisional) bajo la tabla', async () => {
+  it('la nota del orden provisional y el aviso de «sin resultados» son paneles de información destacados', async () => {
+    const { el } = await abrir([fila(1, 'Aldo Pruebas')]);
+    expect(el.querySelector('p.nota')?.classList.contains('info')).toBe(true);
+    expect(el.querySelector('p[role="status"]')?.classList.contains('info')).toBe(true);
+  });
+
+  it('tiene una fila de títulos de columna (decorativa, porque cada cifra ya lleva su etiqueta)', async () => {
+    const { el } = await abrir(CON_DATOS);
+    const cab = el.querySelector('.cabecera-cols');
+    expect(cab?.getAttribute('aria-hidden')).toBe('true');
+    expect(Array.from(cab!.children).map(c => c.textContent?.trim())).toEqual(
+      ['Pos', 'Jugador', 'Ejército', 'Bando', 'Pts', 'V', 'E', 'D', 'Dif. dados', 'A favor', 'En contra', 'Sec.', 'Coef.']);
+  });
+
+  it('explica el orden real (provisional) bajo el listado', async () => {
     const { el } = await abrir(CON_DATOS);
     const nota = el.querySelector('p.nota')?.textContent?.replace(/\s+/g, ' ').trim();
     expect(nota).toContain('puntos');
@@ -72,13 +86,13 @@ describe('ClasificacionPagina', () => {
     expect(nota).toContain('provisional');
   });
 
-  it('sin jugadores: «Sin jugadores.» y sin tabla', async () => {
+  it('sin jugadores: «Sin jugadores.» y sin listado', async () => {
     const { el } = await abrir([]);
     expect(el.textContent).toContain('Sin jugadores.');
-    expect(el.querySelector('table')).toBeNull();
+    expect(el.querySelector('ol.clasif')).toBeNull();
   });
 
-  it('con jugadores pero sin resultados avisa «Todavía no hay resultados.» y muestra la tabla', async () => {
+  it('con jugadores pero sin resultados avisa «Todavía no hay resultados.» y muestra el listado', async () => {
     const { el, filas } = await abrir([fila(1, 'Aldo Pruebas'), fila(2, 'Berta Pruebas')]);
     expect(el.querySelector('p[role="status"]')?.textContent?.trim()).toBe('Todavía no hay resultados.');
     expect(filas()).toHaveLength(2);
@@ -94,15 +108,15 @@ describe('ClasificacionPagina', () => {
     expect(el.textContent).not.toContain('Todavía no hay resultados.');
   });
 
-  it('si falla la carga muestra un error y no la tabla', async () => {
+  it('si falla la carga muestra un error y no el listado', async () => {
     const { el } = await abrir(CON_DATOS, a => { a.cargaFalla = true; });
     expect(el.querySelector('p.error[role="alert"]')?.textContent?.trim()).toBe('No se pudo cargar la clasificación. Recarga la página e inténtalo de nuevo.');
-    expect(el.querySelector('table')).toBeNull();
+    expect(el.querySelector('ol.clasif')).toBeNull();
     expect(el.textContent).not.toContain('Sin jugadores.');
   });
 
-  it('la tabla tiene un título accesible para lectores de pantalla', async () => {
+  it('el listado tiene un título accesible para lectores de pantalla', async () => {
     const { el } = await abrir(CON_DATOS);
-    expect(el.querySelector('table caption')?.textContent?.trim()).toBe('Clasificación del torneo');
+    expect(el.querySelector('ol.clasif')?.getAttribute('aria-label')).toBe('Clasificación del torneo');
   });
 });

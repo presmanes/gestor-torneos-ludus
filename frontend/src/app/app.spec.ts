@@ -163,6 +163,22 @@ describe('App: menú lateral', () => {
     expect(menu().classList.contains('mat-drawer-opened')).toBe(false);
   });
 
+  it('en pantalla ancha la marca, el tema y «Salir» van dentro del menú lateral y no hay barra superior', async () => {
+    const { el } = await crear(true);
+    const cabeceras = el.querySelectorAll('app-cabecera');
+    expect(cabeceras.length).toBe(1);
+    expect(cabeceras[0].closest('mat-sidenav')).not.toBeNull();
+    expect(cabeceras[0].querySelector('a[href="/"]')?.textContent).toContain('LUDUS Foramontanos');
+  });
+
+  it('en móvil la cabecera es una barra superior fuera del cajón, con el botón de menú', async () => {
+    const { el, boton } = await crear(false);
+    const cabeceras = el.querySelectorAll('app-cabecera');
+    expect(cabeceras.length).toBe(1);
+    expect(cabeceras[0].closest('mat-sidenav')).toBeNull();
+    expect(boton()).not.toBeNull();
+  });
+
   it('al pasar de móvil a ancho, el menú queda abierto y fijo', async () => {
     const { fixture, boton, menu } = await crear(false);
     boton()!.click();

@@ -38,12 +38,12 @@ const fechaEs = (iso: string): string => iso.split('-').reverse().join('/');
 
     @if (datos(); as d) {
       @if (!d.prefs.nombre) {
-        <p class="aviso noprint">Falta el nombre del torneo: la hoja saldrá con «Torneo». Escríbelo en Preferencias.</p>
+        <p class="aviso info noprint">Falta el nombre del torneo: la hoja saldrá con «Torneo». Escríbelo en Preferencias.</p>
       }
       @if (!ronda1()) {
-        <p class="aviso noprint">Todavía no has sorteado la ronda 1: la hoja saldrá sin emparejamientos.</p>
+        <p class="aviso info noprint">Todavía no has sorteado la ronda 1: la hoja saldrá sin emparejamientos.</p>
       }
-      <p class="aviso noprint">Las misiones aún no están disponibles: la hoja se imprime sin ellas.</p>
+      <p class="aviso info noprint">Las misiones aún no están disponibles: la hoja se imprime sin ellas.</p>
 
       <article class="hoja" aria-label="Hoja de inicio del torneo">
         <header>

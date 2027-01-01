@@ -1,8 +1,9 @@
+// Barra superior (móvil) y bloque de marca de la columna lateral (ancho): mismo tono oliva que el menú.
 :host { display: block; }
 mat-toolbar {
-  --mat-toolbar-container-background-color: var(--mat-sys-primary);
-  --mat-toolbar-container-text-color: var(--mat-sys-on-primary);
-  --mat-button-text-label-text-color: var(--mat-sys-on-primary);
+  --mat-toolbar-container-background-color: var(--app-lateral-fondo);
+  --mat-toolbar-container-text-color: var(--app-lateral-texto);
+  --mat-button-text-label-text-color: var(--app-lateral-texto);
   flex-wrap: wrap;
   gap: 0.5rem;
   padding-block: 0.5rem;
@@ -11,8 +12,19 @@ mat-toolbar {
 }
 .marca { display: flex; align-items: center; gap: 0.75rem; color: inherit; text-decoration: none; }
 .marca:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.logo { height: 2.5rem; width: 2.5rem; object-fit: contain; border-radius: 50%; background: var(--mat-sys-surface); }
-.textos { display: flex; flex-direction: column; line-height: 1.2; }
-.titulo { font: var(--mat-sys-title-large); font-weight: 700; letter-spacing: 0.02em; }
-.subtitulo { font: var(--mat-sys-label-small); opacity: 0.85; }
+.logo { height: 2.5rem; width: 2.5rem; object-fit: contain; border-radius: 50%; background: #f3efe2; }
+.textos { display: flex; flex-direction: column; line-height: 1.15; }
+.titulo { font: var(--mat-sys-headline-small); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.subtitulo { font: var(--mat-sys-label-medium); color: var(--app-lateral-texto-suave); }
 .espacio { flex: 1 1 auto; }
+
+// En la columna lateral: marca arriba y los botones de sesión y tema en una fila debajo.
+:host(.lateral) mat-toolbar {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 1rem 1rem 0.5rem;
+  min-height: 0;
+}
+:host(.lateral) .espacio { display: none; }
+:host(.lateral) .titulo { font-size: 1.5rem; }

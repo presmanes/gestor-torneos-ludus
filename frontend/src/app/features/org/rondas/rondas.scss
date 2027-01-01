@@ -1,27 +1,58 @@
-:host { display: block; max-width: 56rem; }
+:host { display: block; }
 section { margin-bottom: 1.5rem; }
 .cabecera-ronda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .acciones { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.tabla-scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; }
-th, td { text-align: left; padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--mat-sys-outline-variant, #c4c7c5); }
-.bye td { font-style: italic; }
-.fijado { margin-left: 0.5rem; font-size: 0.8em; padding: 0.05rem 0.4rem; border-radius: 0.75rem; background: var(--mat-sys-secondary-container, #e8def8); color: var(--mat-sys-on-secondary-container, inherit); }
 .fila-fijar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; }
 .fila-fijar label { display: flex; flex-direction: column; gap: 0.2rem; }
-select { min-height: 2.5rem; padding: 0 0.5rem; font: inherit; }
+select { font: inherit; min-height: 2.5rem; padding: 0 0.5rem; font: inherit; }
 .fijados { list-style: none; padding: 0; margin: 0.75rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .fijados li { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.25rem 0.15rem 0.75rem; border-radius: 1rem; background: var(--mat-sys-secondary-container, #e8def8); }
 .fijados li button { border: 0; background: transparent; cursor: pointer; font: inherit; min-width: 2rem; min-height: 2rem; }
 .error { margin: 0.75rem 0; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--mat-sys-error, #b3261e); background: var(--mat-sys-error-container, transparent); color: var(--mat-sys-on-error-container, inherit); }
-.avisos { margin: 0 0 1rem; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--mat-sys-tertiary, #7d5260); background: var(--mat-sys-surface-container, transparent); }
+.avisos { margin: 0 0 1rem; }
 .avisos h2 { font-size: 1rem; margin: 0 0 0.25rem; }
 .avisos ul { margin: 0; padding-left: 1.25rem; }
 .mut { margin: 0.5rem 0; }
 
-select, input.dados { font: inherit; }
-input.dados { width: 4.5rem; min-height: 2.5rem; padding: 0 0.5rem; }
-input[type='checkbox'] { width: 1.25rem; height: 1.25rem; }
-.accion { min-width: 8rem; }
-.accion .error { margin: 0.4rem 0 0; padding: 0.25rem 0.5rem; font-size: 0.85em; }
-.guardada { margin: 0.4rem 0 0; font-size: 0.85em; color: var(--mat-sys-primary); }
+// Cada ronda es un bloque desplegable tipo tarjeta «cartón»; el resumen (título, mesas y resultados) siempre se ve.
+.bloque {
+  overflow: hidden;
+  background: var(--app-tarjeta-fondo);
+  border: 1px solid var(--app-tarjeta-borde);
+  border-radius: 1rem;
+  box-shadow: var(--app-tarjeta-sombra);
+}
+.bloque > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.bloque > summary::-webkit-details-marker { display: none; }
+.bloque > summary::before {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 120ms ease;
+}
+.bloque[open] > summary::before { transform: rotate(45deg); }
+.bloque > summary:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: -2px; }
+.bloque > summary h2 { margin: 0; font-size: 1.5rem; }
+.resumen { color: var(--mat-sys-on-surface-variant); font-size: 0.9375rem; }
+.bloque .cabecera-ronda { padding: 0 1rem 0.5rem; }
+.nota-ronda { margin: 0.25rem 1rem 0.75rem; }
+
+// Listado de mesas de una ronda: una fila por mesa, separadas de la cabecera del bloque.
+.mesas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--app-tarjeta-borde);
+}
