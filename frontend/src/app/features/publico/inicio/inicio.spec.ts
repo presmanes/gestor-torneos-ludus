@@ -22,6 +22,14 @@ describe('Inicio (vista pública)', () => {
     expect(el.querySelector('p.resumen')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Torneo de ejemplo · 17 de enero de 2026 · Ronda 3');
   });
 
+  it('la card del torneo muestra tres datos (ronda actual, jugadores y mesas) y las rondas generadas', async () => {
+    const el = await crear();
+    const datos = Array.from(el.querySelectorAll('section.torneo .dato')).map(d => [d.querySelector('.etiqueta')?.textContent?.trim(), d.querySelector('.valor')?.textContent?.trim()]);
+    expect(datos).toEqual([['Ronda actual', '3'], ['Jugadores', '9'], ['Mesas', '5']]);
+    expect(el.querySelector('section.torneo p.resumen')).not.toBeNull();
+    expect(el.querySelectorAll('section.torneo nav a').length).toBe(3);
+  });
+
   it('muestra los emparejamientos de la ronda actual con enlace a su página', async () => {
     const el = await crear();
     const h2s = Array.from(el.querySelectorAll('h2')).map(h => h.textContent?.trim());

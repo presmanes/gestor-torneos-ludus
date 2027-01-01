@@ -21,17 +21,26 @@ import { MesasTabla } from '../mesas-tabla/mesas-tabla';
       <p role="alert">No se han podido cargar los datos del torneo. Inténtalo de nuevo más tarde.</p>
     } @else {
       @let d = e.datos;
-      <p class="resumen">
-        <strong>{{ d.torneo.nombre }}</strong> · {{ fecha() }} · Ronda {{ d.torneo.rondaActual }}
-      </p>
+      <section class="torneo" aria-label="Datos del torneo">
+        <div class="cabecera-torneo">
+          <p class="resumen">
+            <strong class="nombre">{{ d.torneo.nombre }}</strong><span class="sep"> · </span><span class="fecha">{{ fecha() }}</span><span class="sep"> · </span><span class="ronda">Ronda {{ d.torneo.rondaActual }}</span>
+          </p>
+          <dl class="datos">
+            <div class="dato"><dt class="etiqueta">Ronda actual</dt><dd class="valor">{{ d.torneo.rondaActual }}</dd></div>
+            <div class="dato"><dt class="etiqueta">Jugadores</dt><dd class="valor">{{ d.jugadores.length }}</dd></div>
+            <div class="dato"><dt class="etiqueta">Mesas</dt><dd class="valor">{{ rondaActual()?.mesas?.length ?? 0 }}</dd></div>
+          </dl>
+        </div>
 
-      @if (d.rondas.length) {
-        <nav aria-label="Rondas">
-          @for (r of d.rondas; track r.numero) {
-            <a mat-stroked-button [routerLink]="['/rondas', r.numero]">Ronda {{ r.numero }}</a>
-          }
-        </nav>
-      }
+        @if (d.rondas.length) {
+          <nav aria-label="Rondas">
+            @for (r of d.rondas; track r.numero) {
+              <a mat-stroked-button [routerLink]="['/rondas', r.numero]">Ronda {{ r.numero }}</a>
+            }
+          </nav>
+        }
+      </section>
 
       @if (rondaActual(); as r) {
         <h2>Emparejamientos de la ronda {{ r.numero }}</h2>
