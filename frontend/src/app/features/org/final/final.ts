@@ -6,9 +6,11 @@ import { HistoricoApi } from '../../../core/api/historico-api';
 import { PreferenciasApi } from '../../../core/api/preferencias-api';
 import { PremiosApi } from '../../../core/api/premios-api';
 import { PremioFinal, PuestoPodio, ResultadoFinal } from '../../../core/models/final';
+import { Premios } from '../../../core/models/premios';
+import { ConfigPremiosForm, JugadorPremio } from './config-premios';
 import { Preferencias } from '../../../core/models/preferencias';
 
-interface Datos { final: ResultadoFinal; prefs: Preferencias }
+interface Datos { final: ResultadoFinal; prefs: Preferencias; config: Premios }
 
 /** `2027-03-06` → `06/03/2027` (sin pasar por `Date`: evita desfases de zona horaria). */
 const fechaEs = (iso: string): string => iso.split('-').reverse().join('/');
@@ -23,7 +25,7 @@ const numeroEs = (n: number): string => String(Math.round(n * 10) / 10).replace(
  */
 @Component({
   selector: 'app-final',
-  imports: [MatButton, RouterLink],
+  imports: [MatButton, RouterLink, ConfigPremiosForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './final.scss',
   template: `
@@ -126,6 +128,8 @@ const numeroEs = (n: number): string => String(Math.round(n * 10) / 10).replace(
           </section>
         }
       </article>
+
+      <app-config-premios class="noprint" [premios]="d.config" [jugadores]="jugadores()" (guardado)="recargar()" />
     }
   `,
 })
@@ -141,13 +145,24 @@ export class FinalPagina implements OnInit {
   protected readonly enviando = signal(false);
 
   protected readonly fecha = computed(() => fechaEs(this.datos()?.prefs.fecha ?? ''));
+  /** Todos los jugadores del torneo (la clasificación incluye las bajas), para elegir ganadores y excluidos. */
+  protected readonly jugadores = computed<JugadorPremio[]>(() =>
+    (this.datos()?.final.clasificacion ?? []).map(f => ({ id: f.jugador.id, nombre: f.jugador.nombre, club: f.jugador.club, baja: f.baja })));
   /** Sin rondas no hay nada que archivar (el servidor también lo rechaza). */
   protected readonly puedeGuardar = computed(() => (this.datos()?.final.rondas ?? 0) > 0 && !this.enviando());
 
   ngOnInit(): void {
-    forkJoin({ final: this.#premios.final(), prefs: this.#prefs.cargar() }).subscribe({
+    forkJoin({ final: this.#premios.final(), prefs: this.#prefs.cargar(), config: this.#premios.obtener() }).subscribe({
       next: d => this.datos.set(d),
       // Con datos a medias la hoja saldría equivocada: mejor ninguna.
+      error: () => this.errorCarga.set(true),
+    });
+  }
+
+  /** Tras guardar los premios: vuelve a pedir la hoja para que refleje los cambios. */
+  protected recargar(): void {
+    forkJoin({ final: this.#premios.final(), config: this.#premios.obtener() }).subscribe({
+      next: r => this.datos.update(d => (d ? { ...d, ...r } : d)),
       error: () => this.errorCarga.set(true),
     });
   }
