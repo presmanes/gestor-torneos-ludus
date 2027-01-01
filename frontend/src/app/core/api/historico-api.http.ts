@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 import { OPCIONES_SIN_AVISO } from '../avisos/interceptor-errores';
+import { ResultadoArchivo } from '../models/final';
 import { ArchivoExportado, DetalleRegistro, EstadisticasHistorico, OpcionesNuevoTorneo, ResumenImportacion, ResumenRegistro } from '../models/historico';
 import { HistoricoApi, ResultadoHistorico } from './historico-api';
 
@@ -77,6 +78,14 @@ export class HistoricoApiHttp extends HistoricoApi {
     return this.#http.post<ResumenImportacion>(`${URL}/importar`, archivo, OPCIONES_SIN_AVISO).pipe(
       map((valor): ResultadoHistorico<ResumenImportacion> => ({ ok: true, valor })),
       catchError(e => of<ResultadoHistorico<ResumenImportacion>>({ ok: false, error: rechazoImportacion(e) })),
+    );
+  }
+
+  override archivar(): Observable<ResultadoHistorico<ResultadoArchivo>> {
+    return this.#http.post<ResumenRegistro>('/api/v1/torneo/archivar', {}, { ...OPCIONES_SIN_AVISO, observe: 'response' }).pipe(
+      // 201 = registro nuevo; 200 = actualiza el que ya tenía este torneo.
+      map((r): ResultadoHistorico<ResultadoArchivo> => ({ ok: true, valor: { creado: r.status === 201, resumen: r.body as ResumenRegistro } })),
+      catchError(e => fallo<ResultadoArchivo>(e)),
     );
   }
 

@@ -1,4 +1,4 @@
-import type { Ronda, TorneoMotor } from '@gestor-torneos/engine';
+import type { PremiosEntrada, Ronda, TorneoMotor } from '@gestor-torneos/engine';
 import type { TorneoActivo } from '../jugadores/jugadores.repositorio';
 import type { Preferencias } from '../preferencias/preferencias';
 
@@ -12,3 +12,6 @@ export const motorDe = (t: TorneoActivo, p: Preferencias, rounds: Ronda[]): Torn
   },
   clubExceptions: p.clubesExentos,
 });
+
+/** Premios del torneo para el motor. Sin club escrito no hay «mejor del club» (el motor supondría el club LUDUS). */
+export const premiosDe = (t: TorneoActivo): PremiosEntrada => ({ ...t.premios, club: t.premios?.club ?? '' });

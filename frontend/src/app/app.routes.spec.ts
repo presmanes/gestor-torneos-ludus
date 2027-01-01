@@ -10,6 +10,8 @@ import { ClasificacionApi } from './core/api/clasificacion-api';
 import { ClasificacionApiMemoria } from './core/api/clasificacion-api.memoria';
 import { HistoricoApi } from './core/api/historico-api';
 import { HistoricoApiMemoria } from './core/api/historico-api.memoria';
+import { PremiosApi } from './core/api/premios-api';
+import { PremiosApiMemoria } from './core/api/premios-api.memoria';
 import { RondasApi } from './core/api/rondas-api';
 import { RondasApiMemoria } from './core/api/rondas-api.memoria';
 import { PreferenciasApi } from './core/api/preferencias-api';
@@ -22,7 +24,7 @@ describe('rutas', () => {
   let harness: RouterTestingHarness;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }, { provide: PreferenciasApi, useClass: PreferenciasApiMemoria }, { provide: RondasApi, useClass: RondasApiMemoria }, { provide: ClasificacionApi, useClass: ClasificacionApiMemoria }, { provide: HistoricoApi, useClass: HistoricoApiMemoria }, { provide: AuthApi, useClass: AuthApiMemoria }] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: PremiosApi, useClass: PremiosApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }, { provide: PreferenciasApi, useClass: PreferenciasApiMemoria }, { provide: RondasApi, useClass: RondasApiMemoria }, { provide: ClasificacionApi, useClass: ClasificacionApiMemoria }, { provide: HistoricoApi, useClass: HistoricoApiMemoria }, { provide: AuthApi, useClass: AuthApiMemoria }] });
     (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = 'organizador';   // la mayoría de las rutas de este bloque son de organizador
     harness = await RouterTestingHarness.create();
   });
@@ -51,7 +53,6 @@ describe('rutas', () => {
   ];
   const ORGANIZADOR: [string, string][] = [
     ['/org/estadisticas', 'Estadísticas de inicio'],
-    ['/org/final', 'Final'],
     ['/org/diplomas', 'Diplomas'],
     ['/org/premios', 'Sorteo de premios y deportividad'],
   ];
@@ -84,6 +85,12 @@ describe('rutas', () => {
   it('/org/historico es la pantalla del histórico del organizador (no un «Próximamente»)', async () => {
     await harness.navigateByUrl('/org/historico');
     expect(h1()).toBe('Histórico');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
+  });
+
+  it('/org/final es la hoja de resultados finales del organizador (no un «Próximamente»)', async () => {
+    await harness.navigateByUrl('/org/final');
+    expect(h1()).toBe('Final');
     expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
   });
 

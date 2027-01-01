@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
+import { ResultadoArchivo } from '../models/final';
 import { ArchivoExportado, DetalleRegistro, EstadisticasHistorico, OpcionesNuevoTorneo, ResumenImportacion, ResumenRegistro } from '../models/historico';
 import { HistoricoApi, ResultadoHistorico } from './historico-api';
 
@@ -24,6 +25,9 @@ export class HistoricoApiMemoria extends HistoricoApi {
   resumenImportacion: ResumenImportacion = { leidos: 0, nuevos: 0, actualizados: 0 };
   importaciones: unknown[] = [];
   exportaciones = 0;
+  archivados = 0;
+  /** Lo que devuelve `archivar` cuando no hay rechazo. */
+  resultadoArchivo: ResultadoArchivo = { creado: true, resumen: { id: 'h1', nombre: 'Torneo de prueba', fecha: '2027-03-06', anio: '2027', organizador: '', guardadoEn: '2027-03-06T10:00:00.000Z', jugadores: 4, campeon: 'Aldo Pruebas' } };
 
   override listar(anio?: string): Observable<ResumenRegistro[]> {
     this.consultas.push({ que: 'listar', anio });
@@ -68,6 +72,12 @@ export class HistoricoApiMemoria extends HistoricoApi {
     this.importaciones.push(archivo);
     const mal = this.#rechazar();
     return of(mal ? { ok: false, error: mal } : { ok: true, valor: { ...this.resumenImportacion } });
+  }
+
+  override archivar(): Observable<ResultadoHistorico<ResultadoArchivo>> {
+    this.archivados++;
+    const mal = this.#rechazar();
+    return of(mal ? { ok: false, error: mal } : { ok: true, valor: structuredClone(this.resultadoArchivo) });
   }
 
   override nuevoTorneo(opciones: OpcionesNuevoTorneo): Observable<ResultadoHistorico> {

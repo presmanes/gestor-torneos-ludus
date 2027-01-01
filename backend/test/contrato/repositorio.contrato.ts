@@ -41,6 +41,16 @@ export function contratoRepositorio(nombre: string, conBanco: (fn: (b: Banco) =>
         expect((await repo.cargar()).players.map(p => p.id)).toEqual(['p2', 'p10', 'p1']);
       }));
 
+    it('los premios (configuración y votaciones) se guardan, se recuperan y se reemplazan; sin premios no aparece la clave', () =>
+      conBanco(async ({ repo, reabrir }) => {
+        const premios = { depor: true, club: 'Club Uno', scores: { depor: { p1: { p2: 8 } } } };
+        await repo.guardar({ players: [jugador('p1', 'Ana'), jugador('p2', 'Beto')], nextId: 3, rounds: [], premios });
+        expect((await repo.cargar()).premios).toEqual(premios);
+        expect((await reabrir().cargar()).premios).toEqual(premios);
+        await repo.guardar({ players: [], nextId: 1, rounds: [] });
+        expect(await repo.cargar()).toEqual({ players: [], nextId: 1, rounds: [] });
+      }));
+
     it('guardar reemplaza el estado anterior (quita jugadores y rondas)', () =>
       conBanco(async ({ repo }) => {
         await repo.guardar({ players: [jugador('p1', 'Ana'), jugador('p2', 'Berto')], nextId: 3, rounds: [ronda(1), ronda(2)] });

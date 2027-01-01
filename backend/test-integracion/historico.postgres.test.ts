@@ -38,6 +38,15 @@ describe('histórico sobre PostgreSQL', () => {
       expect((await repo.listar()).map(r => [r.id, r.name])).toEqual([['h1', 'Original']]);
     }));
 
+  it('cerrarTorneo reinicia los premios y las votaciones (no se arrastran a los nuevos jugadores p1, p2…)', () =>
+    conEsquemaMigrado(async pool => {
+      const torneo = crearRepositorioPostgres(pool), preferencias = crearRepositorioPreferenciasPostgres(pool);
+      await preferencias.guardar(ejemplo());
+      await torneo.guardar({ players: [jugador('p1', 'Ana'), jugador('p2', 'Beto')], nextId: 3, rounds: [], premios: { depor: true, scores: { depor: { p1: { p2: 9 } } } } });
+      await crearRepositorioHistoricoPostgres(pool).cerrarTorneo(null, { ...ejemplo(), nombre: '' });
+      expect(await torneo.cargar()).toEqual({ players: [], nextId: 1, rounds: [] });
+    }));
+
   it('solo hay una fila de torneo activo aunque se cierre varias veces', () =>
     conEsquemaMigrado(async pool => {
       const repo = crearRepositorioHistoricoPostgres(pool);

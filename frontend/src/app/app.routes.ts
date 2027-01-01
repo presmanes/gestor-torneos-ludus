@@ -5,7 +5,7 @@ import { guardOrganizador } from './core/auth/guard-organizador';
 import { SECCIONES_ORGANIZADOR, SECCIONES_PUBLICAS } from './core/navegacion/secciones';
 
 /** Secciones de organizador que ya tienen pantalla propia (el resto usa la página «Próximamente»). */
-const IMPLEMENTADAS: ReadonlySet<string> = new Set(['org/jugadores', 'org/rondas', 'org/clasificacion', 'org/hoja-inicio', 'org/preferencias', 'org/historico']);
+const IMPLEMENTADAS: ReadonlySet<string> = new Set(['org/jugadores', 'org/rondas', 'org/clasificacion', 'org/hoja-inicio', 'org/preferencias', 'org/historico', 'org/final']);
 
 const proximamente = () => import('./features/proximamente/proximamente').then(m => m.Proximamente);
 
@@ -24,6 +24,7 @@ export const routes: Routes = [
       { path: 'org/jugadores', loadComponent: () => import('./features/org/jugadores/jugadores').then(m => m.Jugadores) },
       { path: 'org/rondas', loadComponent: () => import('./features/org/rondas/rondas').then(m => m.RondasPagina) },
       { path: 'org/clasificacion', loadComponent: () => import('./features/org/clasificacion/clasificacion').then(m => m.ClasificacionPagina) },
+      { path: 'org/final', loadComponent: () => import('./features/org/final/final').then(m => m.FinalPagina) },
       { path: 'org/hoja-inicio', loadComponent: () => import('./features/org/hoja-inicio/hoja-inicio').then(m => m.HojaInicioPagina) },
       { path: 'org/preferencias', loadComponent: () => import('./features/org/preferencias/preferencias').then(m => m.PreferenciasPagina) },
       { path: 'org/historico', loadComponent: () => import('./features/org/historico/historico').then(m => m.HistoricoPagina) },

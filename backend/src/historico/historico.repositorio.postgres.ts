@@ -56,7 +56,7 @@ export function crearRepositorioHistoricoPostgres(pool: Pool): RepositorioHistor
           `INSERT INTO torneo (activo, nombre, fecha, ajustes, clubes_exentos, hoja, rondas_previstas, next_id, historico_id) VALUES (true, $1, $2, $3, $4, $5, $6, 1, NULL)
            ON CONFLICT (activo) WHERE activo DO UPDATE
              SET nombre = EXCLUDED.nombre, fecha = EXCLUDED.fecha, ajustes = EXCLUDED.ajustes, clubes_exentos = EXCLUDED.clubes_exentos,
-                 hoja = EXCLUDED.hoja, rondas_previstas = EXCLUDED.rondas_previstas, next_id = 1, historico_id = NULL
+                 hoja = EXCLUDED.hoja, rondas_previstas = EXCLUDED.rondas_previstas, next_id = 1, historico_id = NULL, premios = '{}'
            RETURNING id`,
           columnasPreferencias(preferencias),
         );

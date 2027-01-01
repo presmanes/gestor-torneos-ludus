@@ -3,7 +3,7 @@ import { ErrorApi } from '../errores';
 import type { RepositorioTorneo, TorneoActivo } from '../jugadores/jugadores.repositorio';
 import type { Preferencias } from '../preferencias/preferencias';
 import type { RepositorioPreferencias } from '../preferencias/preferencias.repositorio';
-import { motorDe } from '../torneo/motor';
+import { motorDe, premiosDe } from '../torneo/motor';
 import type { EditarRegistroEntrada, NuevoTorneoEntrada } from './historico.esquemas';
 import type { RepositorioHistorico } from './historico.repositorio';
 
@@ -56,6 +56,7 @@ export function crearServicioHistorico(
   const registroDe = (torneo: TorneoActivo, prefs: Preferencias): RegistroHistorico =>
     archiveTournament({
       ...motorDe(torneo, prefs, torneo.rounds),
+      awards: premiosDe(torneo),
       ...(torneo.histId && { histId: torneo.histId }),
       name: prefs.nombre, date: prefs.fecha, report: { organizer: prefs.hoja.organizador },
     }, undefined, ahora());

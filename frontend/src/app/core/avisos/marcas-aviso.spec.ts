@@ -4,7 +4,9 @@ import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, Observable } from 'rxjs';
 import { AuthApiHttp } from '../api/auth-api.http';
 import { ClasificacionApiHttp } from '../api/clasificacion-api.http';
+import { HistoricoApiHttp } from '../api/historico-api.http';
 import { JugadoresApiHttp } from '../api/jugadores-api.http';
+import { PremiosApiHttp } from '../api/premios-api.http';
 import { PreferenciasApiHttp } from '../api/preferencias-api.http';
 import { RondasApiHttp } from '../api/rondas-api.http';
 import { TorneoApiHttp } from '../api/torneo-api.http';
@@ -35,11 +37,13 @@ const CASOS: Array<{ nombre: string; metodo: string; url: string; avisa: boolean
   { nombre: 'rondas.borrarUltima', metodo: 'DELETE', url: '/api/v1/torneo/rondas/ultima', avisa: false, llamar: () => TestBed.inject(RondasApiHttp).borrarUltima() },
   { nombre: 'rondas.guardarMesa', metodo: 'PUT', url: '/api/v1/torneo/rondas/1/mesas/1', avisa: false, llamar: () => TestBed.inject(RondasApiHttp).guardarMesa(1, 1, MESA) },
   { nombre: 'preferencias.guardar', metodo: 'PUT', url: '/api/v1/torneo/preferencias', avisa: false, llamar: () => TestBed.inject(PreferenciasApiHttp).guardar(PREFERENCIAS_POR_DEFECTO as Preferencias) },
+  { nombre: 'historico.archivar', metodo: 'POST', url: '/api/v1/torneo/archivar', avisa: false, llamar: () => TestBed.inject(HistoricoApiHttp).archivar() },
   { nombre: 'auth.login', metodo: 'POST', url: '/api/v1/auth/login', avisa: false, llamar: () => TestBed.inject(AuthApiHttp).login('organizador', 'clave-de-prueba') },
   { nombre: 'auth.sesion', metodo: 'GET', url: '/api/v1/auth/sesion', avisa: false, llamar: () => TestBed.inject(AuthApiHttp).sesion() },
   // Ya tienen su mensaje: `errorCarga` de la pantalla.
   { nombre: 'rondas.listar', metodo: 'GET', url: '/api/v1/torneo/rondas', avisa: false, llamar: () => TestBed.inject(RondasApiHttp).listar() },
   { nombre: 'preferencias.cargar', metodo: 'GET', url: '/api/v1/torneo/preferencias', avisa: false, llamar: () => TestBed.inject(PreferenciasApiHttp).cargar() },
+  { nombre: 'premios.final', metodo: 'GET', url: '/api/v1/torneo/final', avisa: false, llamar: () => TestBed.inject(PremiosApiHttp).final() },
   { nombre: 'clasificacion.cargar', metodo: 'GET', url: '/api/v1/torneo/clasificacion', avisa: false, llamar: () => TestBed.inject(ClasificacionApiHttp).cargar() },
   { nombre: 'torneo.torneoActivo (vista pública)', metodo: 'GET', url: '/api/v1/publico/torneo', avisa: false, llamar: () => TestBed.inject(TorneoApiHttp).torneoActivo() },
 ];
@@ -50,7 +54,7 @@ describe('marcas de aviso global por llamada (un 500 de cada método de la API)'
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(withInterceptors([interceptorErrores])), provideHttpClientTesting(),
-        JugadoresApiHttp, RondasApiHttp, PreferenciasApiHttp, ClasificacionApiHttp, TorneoApiHttp, AuthApiHttp,
+        JugadoresApiHttp, RondasApiHttp, PreferenciasApiHttp, ClasificacionApiHttp, TorneoApiHttp, AuthApiHttp, HistoricoApiHttp, PremiosApiHttp,
       ],
     });
   });

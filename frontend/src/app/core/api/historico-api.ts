@@ -1,4 +1,5 @@
 import { Observable } from 'rxjs';
+import { ResultadoArchivo } from '../models/final';
 import { ArchivoExportado, DetalleRegistro, EstadisticasHistorico, OpcionesNuevoTorneo, ResumenImportacion, ResumenRegistro } from '../models/historico';
 
 /** Las operaciones que cambian datos devuelven el rechazo de negocio como valor (nunca lanzan por 400, 404 o 409). */
@@ -16,5 +17,7 @@ export abstract class HistoricoApi {
   abstract exportar(): Observable<ResultadoHistorico<ArchivoExportado>>;
   /** `archivo` es el JSON ya leído (objeto o lista). Todo o nada: si algún registro no vale, no se importa ninguno. */
   abstract importar(archivo: unknown): Observable<ResultadoHistorico<ResumenImportacion>>;
+  /** Guarda el torneo activo en el histórico: crea el registro o actualiza el que ya tenía. Sin rondas, rechazo. */
+  abstract archivar(): Observable<ResultadoHistorico<ResultadoArchivo>>;
   abstract nuevoTorneo(opciones: OpcionesNuevoTorneo): Observable<ResultadoHistorico>;
 }

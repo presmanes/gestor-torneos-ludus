@@ -8,6 +8,8 @@ import { JugadoresApi } from './core/api/jugadores-api';
 import { AuthApi } from './core/api/auth-api';
 import { AuthApiHttp } from './core/api/auth-api.http';
 import { JugadoresApiHttp } from './core/api/jugadores-api.http';
+import { PremiosApi } from './core/api/premios-api';
+import { PremiosApiHttp } from './core/api/premios-api.http';
 import { ClasificacionApi } from './core/api/clasificacion-api';
 import { ClasificacionApiHttp } from './core/api/clasificacion-api.http';
 import { HistoricoApi } from './core/api/historico-api';
@@ -31,6 +33,7 @@ export const appConfig: ApplicationConfig = {
     { provide: PreferenciasApi, useClass: PreferenciasApiHttp },
     { provide: RondasApi, useClass: RondasApiHttp },
     { provide: ClasificacionApi, useClass: ClasificacionApiHttp },
+    { provide: PremiosApi, useClass: PremiosApiHttp },
     { provide: HistoricoApi, useClass: HistoricoApiHttp },
     { provide: AuthApi, useClass: AuthApiHttp },
   ]
