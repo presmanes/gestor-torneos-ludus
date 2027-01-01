@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 import { DatosMesa, MesaRonda, OpcionesSorteo, Ronda } from '../models/ronda';
 import { ResultadoBorradoRonda, ResultadoGuardarMesa, ResultadoSorteo, RondasApi } from './rondas-api';
+import { OPCIONES_SIN_AVISO } from '../avisos/interceptor-errores';
 
 const URL = '/api/v1/torneo/rondas';
 const SIN_SERVIDOR = 'No se pudo contactar con el servidor. Inténtalo de nuevo.';
@@ -30,26 +31,26 @@ export class RondasApiHttp extends RondasApi {
   readonly #http = inject(HttpClient);
 
   override listar(): Observable<Ronda[]> {
-    return this.#http.get<Ronda[]>(URL);
+    return this.#http.get<Ronda[]>(URL, OPCIONES_SIN_AVISO);
   }
 
   override sortear(opciones: OpcionesSorteo): Observable<ResultadoSorteo> {
-    return this.#http.post<CuerpoSorteo>(URL, opciones).pipe(map(sorteoOk), catchError(sorteoError));
+    return this.#http.post<CuerpoSorteo>(URL, opciones, OPCIONES_SIN_AVISO).pipe(map(sorteoOk), catchError(sorteoError));
   }
 
   override resortearUltima(): Observable<ResultadoSorteo> {
-    return this.#http.post<CuerpoSorteo>(`${URL}/ultima/resorteo`, {}).pipe(map(sorteoOk), catchError(sorteoError));
+    return this.#http.post<CuerpoSorteo>(`${URL}/ultima/resorteo`, {}, OPCIONES_SIN_AVISO).pipe(map(sorteoOk), catchError(sorteoError));
   }
 
   override borrarUltima(): Observable<ResultadoBorradoRonda> {
-    return this.#http.delete<void>(`${URL}/ultima`).pipe(
+    return this.#http.delete<void>(`${URL}/ultima`, OPCIONES_SIN_AVISO).pipe(
       map((): ResultadoBorradoRonda => ({ ok: true })),
       catchError(e => of<ResultadoBorradoRonda>({ ok: false, error: rechazo(e).error })),
     );
   }
 
   override guardarMesa(ronda: number, mesa: number, datos: DatosMesa): Observable<ResultadoGuardarMesa> {
-    return this.#http.put<MesaRonda>(`${URL}/${ronda}/mesas/${mesa}`, datos).pipe(
+    return this.#http.put<MesaRonda>(`${URL}/${ronda}/mesas/${mesa}`, datos, OPCIONES_SIN_AVISO).pipe(
       map((m): ResultadoGuardarMesa => ({ ok: true, mesa: m })),
       catchError(e => of<ResultadoGuardarMesa>({ ok: false, error: rechazo(e).error })),
     );

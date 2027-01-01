@@ -137,15 +137,20 @@ export class Jugadores {
   }
 
   protected cambiarBaja(j: JugadorOrg): void {
-    this.#api.marcarBaja(j.id, !j.baja).subscribe(() => this.#cargar());
+    // Si falla, el aviso global ya informa y el jugador no cambia.
+    this.#api.marcarBaja(j.id, !j.baja).subscribe({ next: () => this.#cargar(), error: () => undefined });
   }
 
   #cargar(): void {
-    this.#api.listar().subscribe(js => {
-      this.jugadores.set(js);
-      // Si el borrado deja vacía la página actual, se vuelve a la última con datos.
-      const ultima = Math.max(0, Math.ceil(js.length / this.porPagina) - 1);
-      if (this.indicePagina() > ultima) this.indicePagina.set(ultima);
+    // Si falla, el aviso global ya informa y la tabla se queda como estaba.
+    this.#api.listar().subscribe({
+      next: js => {
+        this.jugadores.set(js);
+        // Si el borrado deja vacía la página actual, se vuelve a la última con datos.
+        const ultima = Math.max(0, Math.ceil(js.length / this.porPagina) - 1);
+        if (this.indicePagina() > ultima) this.indicePagina.set(ultima);
+      },
+      error: () => undefined,
     });
   }
 }

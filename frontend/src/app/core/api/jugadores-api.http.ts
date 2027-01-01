@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 import { AltaJugador, FilaRechazada, JugadorOrg, ResultadoAlta, ResultadoBorrado, ResultadoImportacion } from '../models/jugador-org';
 import { JugadoresApi } from './jugadores-api';
+import { OPCIONES_SIN_AVISO } from '../avisos/interceptor-errores';
 
 const BASE = '/api/v1';
 const SIN_SERVIDOR = 'No se pudo contactar con el servidor. Inténtalo de nuevo.';
@@ -40,21 +41,21 @@ export class JugadoresApiHttp extends JugadoresApi {
   }
 
   override alta(datos: AltaJugador): Observable<ResultadoAlta> {
-    return this.#http.post<JugadorOrg>(`${BASE}/jugadores`, datos).pipe(
+    return this.#http.post<JugadorOrg>(`${BASE}/jugadores`, datos, OPCIONES_SIN_AVISO).pipe(
       map((jugador): ResultadoAlta => ({ ok: true, jugador })),
       catchError(fallo),
     );
   }
 
   override editar(id: string, datos: AltaJugador): Observable<ResultadoAlta> {
-    return this.#http.put<JugadorOrg>(`${BASE}/jugadores/${encodeURIComponent(id)}`, datos).pipe(
+    return this.#http.put<JugadorOrg>(`${BASE}/jugadores/${encodeURIComponent(id)}`, datos, OPCIONES_SIN_AVISO).pipe(
       map((jugador): ResultadoAlta => ({ ok: true, jugador })),
       catchError(fallo),
     );
   }
 
   override importarCsv(texto: string): Observable<ResultadoImportacion> {
-    return this.#http.post<ResumenImportacion>(`${BASE}/jugadores/importar-csv`, { texto }).pipe(
+    return this.#http.post<ResumenImportacion>(`${BASE}/jugadores/importar-csv`, { texto }, OPCIONES_SIN_AVISO).pipe(
       map((r): ResultadoImportacion => ({ ok: true, ...r })),
       catchError(fallo),
     );
@@ -65,7 +66,7 @@ export class JugadoresApiHttp extends JugadoresApi {
   }
 
   override borrar(id: string): Observable<ResultadoBorrado> {
-    return this.#http.delete<void>(`${BASE}/jugadores/${encodeURIComponent(id)}`).pipe(
+    return this.#http.delete<void>(`${BASE}/jugadores/${encodeURIComponent(id)}`, OPCIONES_SIN_AVISO).pipe(
       map((): ResultadoBorrado => ({ ok: true })),
       catchError(fallo),
     );

@@ -14,13 +14,14 @@ import { RondasApi } from './core/api/rondas-api';
 import { RondasApiHttp } from './core/api/rondas-api.http';
 import { PreferenciasApi } from './core/api/preferencias-api';
 import { PreferenciasApiHttp } from './core/api/preferencias-api.http';
+import { interceptorErrores } from './core/avisos/interceptor-errores';
 import { interceptorSesion } from './core/auth/interceptor-sesion';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withInterceptors([interceptorSesion])),
+    provideHttpClient(withInterceptors([interceptorSesion, interceptorErrores])),
     // Provisional: la vista pública usa datos de ejemplo hasta que exista su endpoint (requiere confirmar qué datos se publican).
     { provide: TorneoApi, useClass: TorneoApiHttp },
     // La zona de organizador habla con la API real (`/api/v1`; en desarrollo, vía proxy.conf.json).

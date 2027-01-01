@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
 import { MatButton } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { JugadoresApi } from '../../../core/api/jugadores-api';
@@ -45,7 +46,7 @@ export class BorrarJugadorDialogo {
 
   protected readonly nombre = this.#jugador.nombre;
   // Mientras se consulta se asume «con rondas»: nunca se ofrece borrar sin haberlo comprobado.
-  protected readonly hayRondas = toSignal(this.#api.hayRondas(), { initialValue: true });
+  protected readonly hayRondas = toSignal(this.#api.hayRondas().pipe(catchError(() => of(true))), { initialValue: true });
   protected readonly error = signal('');
 
   protected borrar(): void {

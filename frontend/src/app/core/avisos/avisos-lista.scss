@@ -1,0 +1,10 @@
+:host { position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 1100; pointer-events: none; display: flex; justify-content: center; }
+.avisos { display: flex; flex-direction: column; gap: 0.5rem; max-width: 36rem; width: 100%; }
+.aviso {
+  pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem 1rem; border-radius: 0.5rem; box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.3);
+  background: var(--mat-sys-error-container, #f9dedc); color: var(--mat-sys-on-error-container, #410e0b);
+  border-left: 0.25rem solid var(--mat-sys-error, #b3261e);
+}
+button { font: inherit; min-height: 2.5rem; min-width: 5rem; padding: 0 0.75rem; border: 1px solid currentColor; border-radius: 0.25rem; background: transparent; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 0.15rem solid currentColor; outline-offset: 0.15rem; }

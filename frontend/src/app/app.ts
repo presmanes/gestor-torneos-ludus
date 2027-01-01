@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { map } from 'rxjs';
+import { AvisosLista } from './core/avisos/avisos-lista';
 import { Cabecera } from './layout/cabecera/cabecera';
 import { MenuLateral } from './layout/menu-lateral/menu-lateral';
 import { Migas } from './layout/migas/migas';
@@ -12,7 +13,7 @@ import { Migas } from './layout/migas/migas';
 const ANCHO_MENU_FIJO = '(min-width: 840px)';
 
 @Component({
-  imports: [RouterOutlet, MatSidenavModule, Cabecera, MenuLateral, Migas],
+  imports: [RouterOutlet, MatSidenavModule, Cabecera, MenuLateral, Migas, AvisosLista],
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
