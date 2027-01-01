@@ -127,6 +127,10 @@ Convenciones: JSON, prefijo `/api/v1`, errores con código y mensaje, validació
 | Baja | `PUT /jugadores/:id/baja` `{baja}` | 204 | 400, 404 |
 | Estado del torneo | `GET /torneo/estado` | 200 `{hayRondas}` | |
 | Importar CSV | `POST /jugadores/importar-csv` `{texto}` | 200 `{anadidos,omitidas,rechazadas[],sinReconocer[]}` | 400 (CSV vacío o sin columna de nombre) |
+| Preferencias | `GET /torneo/preferencias` | 200 `Preferencias` (valores por defecto si no hay nada guardado) | |
+| Preferencias | `PUT /torneo/preferencias` (objeto completo) | 200 con lo guardado | 400 (puntos enteros 0–20; textos ≤100; ≤20 condiciones y ≤20 clubes; fecha ISO real o vacía) |
+
+**Preferencias** (U6a, 01/01/2027): nombre y fecha del torneo, los 5 puntos (victoria, empate, derrota, secundario, descanso), `evitarMismoClubEnSiguientes`, `clubesExentos` y datos de la hoja de inicio (`fechaLugar`, `organizador`, `lema`, `condiciones[]`). Se guardan en la fila del torneo activo (migración `003`: `fecha`, `ajustes`, `clubes_exentos`, `hoja`), con un repositorio aparte que comparte esa fila con el de jugadores y rondas. Valores por defecto: nombre vacío, 3/1/0, secundario 1, descanso 3 y sin clubes exentos (nada específico de un club, hallazgo H1). Se permite cambiar los puntos con rondas ya generadas: la clasificación se recalcula con los puntos actuales (el front debe avisarlo). Fuera de esta fase: misiones, formulario de inscripción y QR, premios y estadísticas opcionales, logo y título.
 
 La importación es **parcial**: una fila rechazada (duplicado o tope) no hace fallar la petición. El ejército debe ser `''` o un nombre canónico (400 si no). Los datos de lista del CSV (dados, pelotones…) los guarda el motor pero `JugadorDto` no los expone.
 

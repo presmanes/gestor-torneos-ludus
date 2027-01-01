@@ -4,6 +4,8 @@ import { crearRutasAuth, LIMITE_LOGIN_POR_DEFECTO, requiereSesion, type Opciones
 import type { RepositorioOrganizadores } from './auth/organizadores.repositorio';
 import { NOMBRE_COOKIE, opcionesCookie } from './auth/sesion';
 import { manejarErrores, noEncontrado } from './errores';
+import { crearRutasPreferencias } from './preferencias/preferencias.routes';
+import type { RepositorioPreferencias } from './preferencias/preferencias.repositorio';
 import { crearRutasJugadores } from './jugadores/jugadores.routes';
 import type { RepositorioTorneo } from './jugadores/jugadores.repositorio';
 import { crearServicioJugadores } from './jugadores/jugadores.service';
@@ -20,10 +22,11 @@ export interface Autenticacion {
 
 export interface Dependencias {
   repositorio: RepositorioTorneo;
+  preferencias: RepositorioPreferencias;
   autenticacion: Autenticacion;
 }
 
-export function crearApp({ repositorio, autenticacion }: Dependencias): express.Express {
+export function crearApp({ repositorio, preferencias, autenticacion }: Dependencias): express.Express {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '100kb' }));
@@ -44,6 +47,7 @@ export function crearApp({ repositorio, autenticacion }: Dependencias): express.
   // Zona de organizador: exige sesión.
   const guard = requiereSesion(autenticacion.organizadores);
   api.use('/jugadores', guard, crearRutasJugadores(crearServicioJugadores(repositorio)));
+  api.use('/torneo/preferencias', guard, crearRutasPreferencias(preferencias));
   api.use('/torneo', guard, crearRutasTorneo(repositorio));
   app.use('/api/v1', api);
 

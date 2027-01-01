@@ -3,6 +3,7 @@ import { crearApp, type Dependencias } from '../src/app';
 import { crearOrganizador } from '../src/auth/crear-organizador';
 import { crearRepositorioOrganizadoresMemoria, type RepositorioOrganizadores } from '../src/auth/organizadores.repositorio';
 import { crearRepositorioMemoria, type RepositorioTorneo } from '../src/jugadores/jugadores.repositorio';
+import { crearRepositorioPreferenciasMemoria, type RepositorioPreferencias } from '../src/preferencias/preferencias.repositorio';
 import request from 'supertest';
 
 /** Credenciales sintéticas de los tests. */
@@ -13,6 +14,7 @@ export const COSTE_TEST = 4;
 
 export interface OpcionesApp {
   repositorio?: RepositorioTorneo;
+  preferencias?: RepositorioPreferencias;
   organizadores?: RepositorioOrganizadores;
   limiteLogin?: { max: number; ventanaMs: number };
 }
@@ -23,6 +25,7 @@ export async function crearAppDePrueba(opciones: OpcionesApp = {}) {
   await crearOrganizador(organizadores, USUARIO, CONTRASENA, COSTE_TEST);
   const dependencias: Dependencias = {
     repositorio: opciones.repositorio ?? crearRepositorioMemoria(),
+    preferencias: opciones.preferencias ?? crearRepositorioPreferenciasMemoria(),
     autenticacion: {
       organizadores,
       almacenSesiones: new session.MemoryStore(),

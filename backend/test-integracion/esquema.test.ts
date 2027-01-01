@@ -74,3 +74,18 @@ describe('002_autenticacion', () => {
       expect(await codigo(pool.query("INSERT INTO organizador (usuario, hash) VALUES ('', 'h')"))).toBe('23514');
     }));
 });
+
+describe('003_preferencias', () => {
+  it('un torneo nuevo nace con los valores por defecto (sin fecha, ajustes y hoja vacíos, sin clubes exentos)', () =>
+    conEsquema(async pool => {
+      await pool.query('INSERT INTO torneo (activo) VALUES (true)');
+      const r = await pool.query("SELECT to_char(fecha, 'YYYY-MM-DD') AS fecha, ajustes, clubes_exentos, hoja FROM torneo");
+      expect(r.rows[0]).toEqual({ fecha: null, ajustes: {}, clubes_exentos: [], hoja: {} });
+    }));
+
+  it('guarda la fecha como fecha real (rechaza una que no existe)', () =>
+    conEsquema(async pool => {
+      expect(await codigo(pool.query("INSERT INTO torneo (activo, fecha) VALUES (false, '2027-03-06')"))).toBe('ok');
+      expect(await codigo(pool.query("INSERT INTO torneo (activo, fecha) VALUES (false, '2027-02-30')"))).toBe('22008');
+    }));
+});

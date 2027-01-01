@@ -5,6 +5,7 @@ import { crearOrganizador } from '../src/auth/crear-organizador';
 import { crearRepositorioOrganizadoresPostgres } from '../src/auth/organizadores.repositorio.postgres';
 import { crearAlmacenSesionesPostgres } from '../src/auth/sesion';
 import { crearRepositorioPostgres } from '../src/jugadores/jugadores.repositorio.postgres';
+import { crearRepositorioPreferenciasPostgres } from '../src/preferencias/preferencias.repositorio.postgres';
 import { contratoOrganizadores } from '../test/contrato/organizadores.contrato';
 import { CONTRASENA, COSTE_TEST, USUARIO } from '../test/ayuda-auth';
 import { conEsquemaMigrado } from './ayuda';
@@ -15,6 +16,7 @@ contratoOrganizadores('postgres', fn =>
 
 const appSobre = (pool: Pool) => crearApp({
   repositorio: crearRepositorioPostgres(pool),
+  preferencias: crearRepositorioPreferenciasPostgres(pool),
   autenticacion: {
     organizadores: crearRepositorioOrganizadoresPostgres(pool),
     almacenSesiones: crearAlmacenSesionesPostgres(pool),

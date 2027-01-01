@@ -1,16 +1,7 @@
 import type { Request, Response } from 'express';
-import type { ZodType } from 'zod';
-import { ErrorApi } from '../errores';
+import { validar } from '../validacion';
 import { altaJugadorEsquema, bajaEsquema, importarCsvEsquema } from './jugadores.esquemas';
 import type { ServicioJugadores } from './jugadores.service';
-
-function validar<T>(esquema: ZodType<T>, entrada: unknown): T {
-  const r = esquema.safeParse(entrada);
-  if (!r.success) {
-    throw new ErrorApi(400, 'VALIDACION', 'Datos no válidos.', r.error.issues.map(i => ({ campo: i.path.join('.'), mensaje: i.message })));
-  }
-  return r.data;
-}
 
 const idDe = (req: Request): string => String(req.params['id']);
 
