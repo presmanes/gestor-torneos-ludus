@@ -112,6 +112,16 @@ export function crearServicioHistorico(
       if (!(await historico.borrar(id))) throw new ErrorApi(404, 'NO_ENCONTRADO', 'Registro del histórico no encontrado.');
     },
 
+    /** Mismo formato que el prototipo: `{app, version, exportado, torneos}`. */
+    async exportar() {
+      return { app: 'gestor-torneos', version: 1, exportado: ahora().toISOString(), torneos: await historico.listar() };
+    },
+
+    /** Todo o nada: el archivo ya viene validado y el repositorio lo guarda en una sola operación. */
+    async importar(registros: RegistroHistorico[]): Promise<{ leidos: number; nuevos: number; actualizados: number }> {
+      return { leidos: registros.length, ...(await historico.importar(registros)) };
+    },
+
     async estadisticas(anio?: string): Promise<EstadisticasHistoricoDto> {
       const todos = await historico.listar();
       const s = histStats(anio ? todos.filter(r => r.year === anio) : todos);

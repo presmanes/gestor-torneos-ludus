@@ -10,6 +10,11 @@ export interface RepositorioHistorico {
   obtener(id: string): Promise<RegistroHistorico | undefined>;
   /** Crea el registro o, si el id ya existe, lo reemplaza. */
   guardar(registro: RegistroHistorico): Promise<void>;
+  /**
+   * Importa un lote en una sola operación (todo o nada): los ids nuevos se crean y los existentes se reemplazan. Si un id se repite
+   * en el lote gana el último y cuenta una vez.
+   */
+  importar(registros: RegistroHistorico[]): Promise<{ nuevos: number; actualizados: number }>;
   /** `true` si existía. */
   borrar(id: string): Promise<boolean>;
   /**
@@ -33,6 +38,12 @@ export function crearRepositorioHistoricoMemoria(torneo: RepositorioTorneo, pref
     obtener: id => { const r = registros.get(id); return Promise.resolve(r && structuredClone(r)); },
     guardar: r => { guardar(r); return Promise.resolve(); },
     borrar: id => Promise.resolve(registros.delete(id)),
+    importar(lote) {
+      const distintos = new Map(lote.map(r => [r.id, r]));
+      const actualizados = [...distintos.keys()].filter(id => registros.has(id)).length;
+      distintos.forEach(guardar);
+      return Promise.resolve({ nuevos: distintos.size - actualizados, actualizados });
+    },
     async cerrarTorneo(registro, prefs) {
       if (registro) guardar(registro);
       await torneo.guardar({ players: [], nextId: 1, rounds: [] });

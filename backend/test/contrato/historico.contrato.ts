@@ -83,6 +83,33 @@ export function contratoHistorico(nombre: string, conBanco: (fn: (b: BancoHistor
       expect((await torneo.cargar()).histId).toBeUndefined();
     }));
 
+    describe('importar', () => {
+      it('con una lista vacía no hace nada', () => conBanco(async ({ repo }) => {
+        expect(await repo.importar([])).toEqual({ nuevos: 0, actualizados: 0 });
+        expect(await repo.listar()).toEqual([]);
+      }));
+
+      it('añade los nuevos y reemplaza los que ya existían por id, contando cada caso; el resto no se toca', () => conBanco(async ({ repo, reabrir }) => {
+        await repo.guardar(registro('h1', { name: 'Viejo' }));
+        await repo.guardar(registro('h3'));
+        const r = await repo.importar([registro('h1', { name: 'Entrante' }), registro('h2')]);
+        expect(r).toEqual({ nuevos: 1, actualizados: 1 });
+        const todos = await reabrir().listar();
+        expect(todos.map(x => [x.id, x.name])).toEqual([['h1', 'Entrante'], ['h2', 'Torneo h2'], ['h3', 'Torneo h3']]);
+      }));
+
+      it('si un id viene repetido en el lote gana el último y cuenta una sola vez', () => conBanco(async ({ repo }) => {
+        const r = await repo.importar([registro('h1', { name: 'Primero' }), registro('h1', { name: 'Segundo' })]);
+        expect(r).toEqual({ nuevos: 1, actualizados: 0 });
+        expect((await repo.obtener('h1'))?.name).toBe('Segundo');
+      }));
+
+      it('conserva los campos que el esquema no conoce', () => conBanco(async ({ repo }) => {
+        await repo.importar([{ ...registro('h1'), notas: 'campo extra de prueba' } as RegistroHistorico]);
+        expect(await repo.obtener('h1')).toMatchObject({ notas: 'campo extra de prueba' });
+      }));
+    });
+
     describe('cerrarTorneo', () => {
       const prefs = (): Preferencias => ({ ...ejemplo(), nombre: '', fecha: '', hoja: { ...ejemplo().hoja, fechaLugar: '' } });
 

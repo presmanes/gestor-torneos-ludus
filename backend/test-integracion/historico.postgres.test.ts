@@ -30,6 +30,14 @@ describe('histórico sobre PostgreSQL', () => {
       expect(await crearRepositorioHistoricoPostgres(pool).listar()).toEqual([]);
     }));
 
+  it('importar es atómico: si un registro falla, no se guarda ninguno (ni se reemplaza el que existía)', () =>
+    conEsquemaMigrado(async pool => {
+      const repo = crearRepositorioHistoricoPostgres(pool);
+      await repo.guardar(registro('h1', { name: 'Original' }));
+      await expect(repo.importar([registro('h1', { name: 'Reemplazo' }), registro('h2', { date: 'no-es-una-fecha' })])).rejects.toThrow();
+      expect((await repo.listar()).map(r => [r.id, r.name])).toEqual([['h1', 'Original']]);
+    }));
+
   it('solo hay una fila de torneo activo aunque se cierre varias veces', () =>
     conEsquemaMigrado(async pool => {
       const repo = crearRepositorioHistoricoPostgres(pool);

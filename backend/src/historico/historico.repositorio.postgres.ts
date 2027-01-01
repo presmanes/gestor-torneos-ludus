@@ -25,6 +25,24 @@ export function crearRepositorioHistoricoPostgres(pool: Pool): RepositorioHistor
       await pool.query(UPSERT, valores(registro));
     },
 
+    async importar(lote) {
+      const distintos = [...new Map(lote.map(r => [r.id, r])).values()];
+      if (!distintos.length) return { nuevos: 0, actualizados: 0 };
+      const cliente = await pool.connect();
+      try {
+        await cliente.query('BEGIN');
+        const existentes = await cliente.query<{ id: string }>('SELECT id FROM historico WHERE id = ANY($1::text[])', [distintos.map(r => r.id)]);
+        for (const r of distintos) await cliente.query(UPSERT, valores(r));
+        await cliente.query('COMMIT');
+        return { nuevos: distintos.length - existentes.rows.length, actualizados: existentes.rows.length };
+      } catch (e) {
+        await cliente.query('ROLLBACK');
+        throw e;
+      } finally {
+        cliente.release();
+      }
+    },
+
     async borrar(id) {
       return ((await pool.query('DELETE FROM historico WHERE id = $1', [id])).rowCount ?? 0) > 0;
     },

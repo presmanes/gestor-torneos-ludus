@@ -45,7 +45,9 @@ export interface Dependencias {
 export function crearApp({ repositorio, preferencias, historico, autenticacion, rng = Math.random, limitePublico = LIMITE_PUBLICO_POR_DEFECTO, ahora = () => new Date() }: Dependencias): express.Express {
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.json({ limit: '100kb' }));
+  // Cuerpos JSON de hasta 100 kB. La importación del histórico lleva su propio límite (mayor) y se lee después de comprobar la sesión.
+  const jsonPequeno = express.json({ limit: '100kb' });
+  app.use((req, res, next) => (req.path === '/api/v1/historico/importar' ? next() : jsonPequeno(req, res, next)));
 
   const api = express.Router();
   api.use(session({
