@@ -5,11 +5,11 @@ import { JugadoresApi } from '../../../core/api/jugadores-api';
 import { JugadoresApiMemoria } from '../../../core/api/jugadores-api.memoria';
 import { RondasApi } from '../../../core/api/rondas-api';
 import { RondasApiMemoria } from '../../../core/api/rondas-api.memoria';
-import { DatosMesa, Ronda, SIN_RESULTADO } from '../../../core/models/ronda';
+import { DatosMesa, Ronda, SIN_ESTADISTICAS, SIN_RESULTADO } from '../../../core/models/ronda';
 import { RondasPagina } from './rondas';
 
 const n = (id: string, nombre: string) => ({ id, nombre });
-const conResultado: DatosMesa = { resultado: 'A', dados: { a: 12, b: 7 }, secundario: { a: true, b: false } };
+const conResultado: DatosMesa = { resultado: 'A', dados: { a: 12, b: 7 }, secundario: { a: true, b: false }, estadisticas: { oficiales: { a: null, b: null }, blindados: { a: null, b: null }, fubar: { a: null, b: null } } };
 const ronda = (numero: number, ...datos: DatosMesa[]): Ronda => ({
   numero,
   mesas: [
@@ -75,7 +75,7 @@ describe('RondasPagina: resultados de las mesas', () => {
     await escribir(campo(f, 'Dados de Berta Pruebas'), '5');
     await marcar(campo(f, 'Objetivo secundario de Aldo Pruebas'), true);
     await guardar(f);
-    expect(api.llamadas.guardar).toEqual([{ ronda: 1, mesa: 1, datos: { resultado: 'B', dados: { a: 10, b: 5 }, secundario: { a: true, b: false } } }]);
+    expect(api.llamadas.guardar).toEqual([{ ronda: 1, mesa: 1, datos: { resultado: 'B', dados: { a: 10, b: 5 }, secundario: { a: true, b: false }, estadisticas: { oficiales: { a: null, b: null }, blindados: { a: null, b: null }, fubar: { a: null, b: null } } } }]);
     expect(f.querySelector('[role="status"]')?.textContent?.trim()).toBe('Mesa guardada.');
     expect(campo(fila(1, 1), 'Dados de Aldo Pruebas').value).toBe('10');
   });
@@ -84,7 +84,7 @@ describe('RondasPagina: resultados de las mesas', () => {
     const { fila, campo, elegir, guardar } = await abrir([ronda(1)]);
     await elegir(campo(fila(1, 2), 'Resultado de la mesa 2'), 'E');
     await guardar(fila(1, 2));
-    expect(api.llamadas.guardar[0]!.datos).toEqual({ resultado: 'E', dados: { a: null, b: null }, secundario: { a: false, b: false } });
+    expect(api.llamadas.guardar[0]!.datos).toEqual({ resultado: 'E', dados: { a: null, b: null }, secundario: { a: false, b: false }, estadisticas: { oficiales: { a: null, b: null }, blindados: { a: null, b: null }, fubar: { a: null, b: null } } });
   });
 
   it.each([['-1'], ['100'], ['1.5']])('dados no válidos («%s»): no se envía y se avisa', async valor => {
@@ -164,7 +164,7 @@ describe('RondasPagina: resultados de las mesas', () => {
   });
 
   it('dados y secundario sin resultado no bloquean el resorteo (solo cuenta el resultado)', async () => {
-    const soloDados: DatosMesa = { resultado: '', dados: { a: 3, b: null }, secundario: { a: true, b: false } };
+    const soloDados: DatosMesa = { resultado: '', dados: { a: 3, b: null }, secundario: { a: true, b: false }, estadisticas: SIN_ESTADISTICAS };
     const { boton } = await abrir([ronda(1, soloDados)]);
     expect(boton('Volver a sortear').disabled).toBe(false);
   });

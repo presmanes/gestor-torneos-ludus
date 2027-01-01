@@ -13,7 +13,7 @@ import { Avisos } from './avisos';
 import { interceptorErrores } from './interceptor-errores';
 
 const DATOS = { nombre: 'Aldo Pruebas', club: 'Club Alfa', ejercito: '' };
-const MESA = { resultado: '' as const, dados: { a: null, b: null }, secundario: { a: false, b: false } };
+const MESA = { resultado: '' as const, dados: { a: null, b: null }, secundario: { a: false, b: false }, estadisticas: { oficiales: { a: null, b: null }, blindados: { a: null, b: null }, fubar: { a: null, b: null } } };
 
 /**
  * Qué llamadas dejan el aviso global a cargo del interceptor (`avisa: true`) y cuáles ya muestran su propio mensaje

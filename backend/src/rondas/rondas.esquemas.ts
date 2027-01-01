@@ -18,10 +18,17 @@ const dados = z.number().int().min(0).max(MAX_DADOS).nullable();
  * Resultado de una mesa: reemplazo completo. `dados` a `null` = sin introducir. El abandono queda fuera de esta fase
  * (reglas abiertas, `docs/arquitectura.md` §9 #3).
  */
+const pareja = z.object({ a: dados, b: dados });
+
+/** Estadísticas opcionales de la mesa, por jugador: oficiales enemigos muertos, blindados destruidos y malas tiradas (FUBAR). */
+export const estadisticasEsquema = z.object({ oficiales: pareja, blindados: pareja, fubar: pareja });
+
 export const mesaEsquema = z.object({
   resultado: z.enum(['', 'A', 'B', 'E']),
-  dados: z.object({ a: dados, b: dados }),
+  dados: pareja,
   secundario: z.object({ a: z.boolean(), b: z.boolean() }),
+  /** Opcional: si falta, no se tocan las estadísticas guardadas; si viene, las reemplaza. */
+  estadisticas: estadisticasEsquema.optional(),
 });
 
 export type MesaEntrada = z.output<typeof mesaEsquema>;

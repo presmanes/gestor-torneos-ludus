@@ -30,7 +30,7 @@ describe('RondasPagina: bloques colapsables', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     const estabilizar = async () => { await app.whenStable(); fixture.detectChanges(); };
-    const bloques = () => Array.from(el.querySelectorAll('section.ronda details')) as HTMLDetailsElement[];
+    const bloques = () => Array.from(el.querySelectorAll('section.ronda details.bloque')) as HTMLDetailsElement[];
     return { el, estabilizar, bloques, overlay: TestBed.inject(OverlayContainer).getContainerElement() };
   };
 

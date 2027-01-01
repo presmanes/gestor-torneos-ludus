@@ -122,7 +122,7 @@ describe('RondasApiHttp', () => {
   });
 
   describe('guardarMesa', () => {
-    const datos: DatosMesa = { resultado: 'A', dados: { a: 12, b: null }, secundario: { a: true, b: false } };
+    const datos: DatosMesa = { resultado: 'A', dados: { a: 12, b: null }, secundario: { a: true, b: false }, estadisticas: { oficiales: { a: null, b: null }, blindados: { a: null, b: null }, fubar: { a: null, b: null } } };
     const mesaGuardada: MesaRonda = { mesa: 1, a: { id: 'p1', nombre: 'Aldo Pruebas' }, b: { id: 'p2', nombre: 'Berta Pruebas' }, forzada: false, ...datos };
     const URL_MESA = `${URL}/1/mesas/1`;
 

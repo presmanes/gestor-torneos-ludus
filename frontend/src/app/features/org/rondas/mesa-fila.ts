@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { merge } from 'rxjs';
 import { RondasApi } from '../../../core/api/rondas-api';
-import { MAX_DADOS, MesaRonda, Resultado } from '../../../core/models/ronda';
+import { EstadisticasMesa, MAX_DADOS, MesaRonda, Resultado } from '../../../core/models/ronda';
 
 const dadoValido = (v: number | null): boolean => v === null || (Number.isInteger(v) && v >= 0 && v <= MAX_DADOS);
 
@@ -43,6 +43,19 @@ const dadoValido = (v: number | null): boolean => v === null || (Number.isIntege
       <label class="campo casilla">Secundario
         <input type="checkbox" [formControl]="secundarioB" [attr.aria-label]="'Objetivo secundario de ' + rival.nombre" />
       </label>
+      <details class="estadisticas">
+        <summary>Estadísticas opcionales</summary>
+        <div class="cifras">
+          @for (g of grupos; track g.clave) {
+            @for (lado of lados; track lado) {
+              <label class="campo">{{ g.etiqueta }} {{ lado === 'a' ? mesa().a.nombre : rival.nombre }}
+                <input type="number" inputmode="numeric" min="0" max="99" step="1" class="dados" [formControl]="estadistica(g.clave, lado)"
+                       [attr.aria-label]="g.accesible(lado === 'a' ? mesa().a.nombre : rival.nombre)" />
+              </label>
+            }
+          }
+        </div>
+      </details>
       <div class="accion">
         <button mat-stroked-button type="button" [disabled]="guardando()" [attr.aria-label]="'Guardar la mesa ' + mesa().mesa + ' de la ronda ' + ronda()" (click)="guardar()">Guardar</button>
         @if (error(); as e) { <p class="error" role="alert">{{ e }}</p> }
@@ -67,6 +80,20 @@ export class MesaFila {
   protected readonly secundarioA = new FormControl(false, { nonNullable: true });
   protected readonly secundarioB = new FormControl(false, { nonNullable: true });
 
+  /** Oficiales, blindados y FUBAR de cada jugador (`a` = jugador 1, `b` = jugador 2). */
+  protected readonly grupos = [
+    { clave: 'oficiales', etiqueta: 'Oficiales muertos por', accesible: (n: string) => `Oficiales enemigos muertos por ${n}` },
+    { clave: 'blindados', etiqueta: 'Blindados destruidos por', accesible: (n: string) => `Blindados destruidos por ${n}` },
+    { clave: 'fubar', etiqueta: 'Malas tiradas (FUBAR) de', accesible: (n: string) => `Malas tiradas (FUBAR) de ${n}` },
+  ] as const;
+  protected readonly lados = ['a', 'b'] as const;
+  readonly #estadisticas = {
+    oficiales: { a: new FormControl<number | null>(null), b: new FormControl<number | null>(null) },
+    blindados: { a: new FormControl<number | null>(null), b: new FormControl<number | null>(null) },
+    fubar: { a: new FormControl<number | null>(null), b: new FormControl<number | null>(null) },
+  };
+  protected estadistica(clave: keyof EstadisticasMesa, lado: 'a' | 'b'): FormControl<number | null> { return this.#estadisticas[clave][lado]; }
+
   protected readonly guardando = signal(false);
   protected readonly error = signal('');
   protected readonly guardada = signal(false);
@@ -80,9 +107,11 @@ export class MesaFila {
       this.dadosB.setValue(m.dados.b, { emitEvent: false });
       this.secundarioA.setValue(m.secundario.a, { emitEvent: false });
       this.secundarioB.setValue(m.secundario.b, { emitEvent: false });
+      for (const g of this.grupos) for (const l of this.lados) this.#estadisticas[g.clave][l].setValue(m.estadisticas[g.clave][l], { emitEvent: false });
     });
     // Cualquier edición retira el aviso de «guardada» y el error anterior.
-    merge(this.resultado.valueChanges, this.dadosA.valueChanges, this.dadosB.valueChanges, this.secundarioA.valueChanges, this.secundarioB.valueChanges)
+    merge(this.resultado.valueChanges, this.dadosA.valueChanges, this.dadosB.valueChanges, this.secundarioA.valueChanges, this.secundarioB.valueChanges,
+      ...this.grupos.flatMap(g => this.lados.map(l => this.#estadisticas[g.clave][l].valueChanges)))
       .subscribe(() => { this.guardada.set(false); this.error.set(''); });
   }
 
@@ -94,9 +123,19 @@ export class MesaFila {
       this.error.set(`Los dados deben ser números enteros entre 0 y ${MAX_DADOS}.`);
       return;
     }
+    const valor = (g: keyof EstadisticasMesa, l: 'a' | 'b'): number | null => this.#estadisticas[g][l].value;
+    const estadisticas: EstadisticasMesa = {
+      oficiales: { a: valor('oficiales', 'a'), b: valor('oficiales', 'b') },
+      blindados: { a: valor('blindados', 'a'), b: valor('blindados', 'b') },
+      fubar: { a: valor('fubar', 'a'), b: valor('fubar', 'b') },
+    };
+    if (![...Object.values(estadisticas)].every(p => dadoValido(p.a) && dadoValido(p.b))) {
+      this.error.set(`Las estadísticas deben ser números enteros entre 0 y ${MAX_DADOS}.`);
+      return;
+    }
     this.guardando.set(true);
     this.#api.guardarMesa(this.ronda(), this.mesa().mesa, {
-      resultado: this.resultado.value, dados: { a, b }, secundario: { a: this.secundarioA.value, b: this.secundarioB.value },
+      resultado: this.resultado.value, dados: { a, b }, secundario: { a: this.secundarioA.value, b: this.secundarioB.value }, estadisticas,
     }).subscribe(r => {
       this.guardando.set(false);
       if (r.ok) { this.guardada.set(true); this.mesaGuardada.emit(r.mesa); }

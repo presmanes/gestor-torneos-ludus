@@ -21,7 +21,7 @@ const jugadores = (...clubes: string[]): Jugador[] => clubes.map((c, i) => jugad
 const mesa = (a: string, b: string, res: Mesa['res'] = ''): Mesa => ({ a, b, res });
 const BYE = '__BYE__';
 /** Una mesa sin resultados introducidos (U9: las mesas exponen resultado, dados y secundario). */
-const SIN_RESULTADO = { resultado: '', dados: { a: null, b: null }, secundario: { a: false, b: false } };
+const SIN_RESULTADO = { resultado: '', dados: { a: null, b: null }, secundario: { a: false, b: false }, estadisticas: { oficiales: { a: null, b: null }, blindados: { a: null, b: null }, fubar: { a: null, b: null } } };
 const rondaCon = (...mesas: Mesa[]): Ronda => ({ matches: mesas });
 
 const abrir = (inicial: { players?: Jugador[]; rounds?: Ronda[] } = {}, extra: { semilla?: number } = {}) => {

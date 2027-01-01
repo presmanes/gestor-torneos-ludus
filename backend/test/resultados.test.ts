@@ -40,6 +40,7 @@ describe('PUT /torneo/rondas/:n/mesas/:mesa (resultados)', () => {
     const esperada = {
       mesa: 1, a: { id: 'p1', nombre: 'Jugador p1' }, b: { id: 'p2', nombre: 'Jugador p2' }, forzada: false,
       resultado: 'A', dados: { a: 12, b: 7 }, secundario: { a: true, b: false },
+      estadisticas: { oficiales: { a: null, b: null }, blindados: { a: null, b: null }, fubar: { a: null, b: null } },
     };
     expect([r.status, r.body]).toEqual([200, esperada]);
     expect((await agente.get(URL)).body[0].mesas[0]).toEqual(esperada);

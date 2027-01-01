@@ -16,6 +16,12 @@ export interface MesaDto {
   /** `null` = sin introducir. */
   dados: { a: number | null; b: number | null };
   secundario: { a: boolean; b: boolean };
+  /** Estadísticas opcionales por jugador; `null` = sin introducir. */
+  estadisticas: {
+    oficiales: { a: number | null; b: number | null };
+    blindados: { a: number | null; b: number | null };
+    fubar: { a: number | null; b: number | null };
+  };
 }
 export interface RondaDto { numero: number; mesas: MesaDto[] }
 export interface ResultadoSorteo { ronda: RondaDto; avisos: string[] }
@@ -41,6 +47,11 @@ const mesaADto = (t: TorneoActivo, m: Mesa, i: number): MesaDto => {
     resultado: m.res,
     dados: { a: numeroODefecto(m.da), b: numeroODefecto(m.db) },
     secundario: { a: !!m.sa, b: !!m.sb },
+    estadisticas: {
+      oficiales: { a: numeroODefecto(m.oa), b: numeroODefecto(m.ob) },
+      blindados: { a: numeroODefecto(m.ba), b: numeroODefecto(m.bb) },
+      fubar: { a: numeroODefecto(m.fa), b: numeroODefecto(m.fb) },
+    },
   };
 };
 
@@ -104,6 +115,12 @@ export function crearServicioRondas(repo: RepositorioTorneo, preferencias: Repos
       m.db = entrada.dados.b ?? '';
       m.sa = entrada.secundario.a;
       m.sb = entrada.secundario.b;
+      if (entrada.estadisticas) {
+        const { oficiales, blindados, fubar } = entrada.estadisticas;
+        m.oa = oficiales.a ?? ''; m.ob = oficiales.b ?? '';
+        m.ba = blindados.a ?? ''; m.bb = blindados.b ?? '';
+        m.fa = fubar.a ?? ''; m.fb = fubar.b ?? '';
+      }
       await repo.guardar(torneo);
       return mesaADto(torneo, m, mesa - 1);
     },

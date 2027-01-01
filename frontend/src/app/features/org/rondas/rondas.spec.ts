@@ -80,7 +80,7 @@ describe('RondasPagina', () => {
     expect(filas[1]!.slice(0, 3)).toEqual(['2', 'Carlos Pruebas', 'Diana Pruebas']);
     expect(filas[2]![1]).toBe('Elena Pruebas');
     expect(filas[2]![2]).toContain('Descansa (BYE)');
-    expect(filas.map(f => f.length)).toEqual([9, 9, 4]);
+    expect(filas.map(f => f.length)).toEqual([10, 10, 4]);
     expect(secciones()[0]!.querySelectorAll('.fijado')).toHaveLength(1);
     expect(el.querySelector('h2.sorteo')?.textContent?.trim()).toBe('Generar ronda 3');
   });
