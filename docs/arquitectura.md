@@ -185,7 +185,7 @@ Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualq
 | 2 | Posición usada para T y valores extremos del COEF (requiere el `.ods`) | Abierta a propósito |
 | 3 | Qué puntúa el rival y qué estadísticas cuentan en un abandono | Abierta |
 | 4 | Migración de JSON/histórico actuales y nº de torneos existentes | Abierta |
-| 19 | Histórico y «Nuevo torneo» | **Backend hecho** 01/01/2027 (U12a): migración 004 (`historico`, `torneo.historico_id`), `RepositorioHistorico` (memoria y PostgreSQL; `cerrarTorneo` atómico en una transacción), reglas del motor (`archiveTournament`, `histStats`). Histórico solo con sesión. Pendiente: pantalla y botón (U12b) y exportar/importar JSON (U12c, vía para el #4). Identidad del palmarés por nombre normalizado: renombrar un jugador lo parte en dos (H4) |
+| 19 | Histórico y «Nuevo torneo» | **Hecho** 01/01/2027: backend (U12a: migración 004, `RepositorioHistorico` con `cerrarTorneo` atómico, reglas del motor `archiveTournament`/`histStats`) y front (U12b: `/org/historico` con filtro por año, totales, palmarés, ejércitos, detalle, edición y borrado; botón y diálogo «Nuevo torneo» en `/org`). Histórico solo con sesión. Pendiente: exportar/importar JSON (U12c, vía para el #4) y gráficas. Identidad del palmarés por nombre normalizado: renombrar un jugador lo parte en dos (H4) |
 | 5 | Despliegue y presupuesto | Abierta |
 | 6 | Herramienta de migraciones y acceso a datos | **Decidido** 31/12/2026: `pg` + SQL plano, migraciones `.sql` numeradas con un runner mínimo propio (se implementa en U3) |
 | 7 | Versiones exactas (Angular, Node, Express, PostgreSQL) | **[S]** §2 |
