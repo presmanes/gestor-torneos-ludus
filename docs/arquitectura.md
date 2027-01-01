@@ -175,6 +175,8 @@ Datos de la vista pública: según `.claude/rules/datos-y-seguridad.md`, **cualq
 | 10 | ¿El front importa el motor para previsualizar? | Recomendado no (ADR-4) |
 | 11 | Aviso global de errores de red/5xx en el front (interceptor + `MatSnackBar`) | Parcial: el interceptor ya trata el 401 (sesión caducada); red/5xx siguen sin aviso global, solo lo muestran alta, editar, borrar, importar y el login |
 | 12 | Endpoint público y `TorneoApi` por HTTP | Pendiente; requiere confirmar los datos de la vista pública (#9) |
+| 13 | Preferencias del torneo (nombre, fecha, puntos, clubes exentos, datos de la hoja) | **Hecho** 01/01/2027: backend (U6a, migración 003, `GET/PUT /torneo/preferencias`) y front (U6b, pantalla `/org/preferencias`). Fuera de esta fase: misiones y escenarios, formulario de inscripción y QR, premios y estadísticas opcionales, logo y título |
+| 14 | Texto de desempate que imprime la hoja de inicio | Pendiente. El prototipo imprime «diferencia de dados; luego haber vencido a mejores clasificados», que no coincide con el desempate decidido (Excel, con la posición de T aún abierta). Decidir en la unidad de la hoja |
 
 ## 10. Siguiente paso
 

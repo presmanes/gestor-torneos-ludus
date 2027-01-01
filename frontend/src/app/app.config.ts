@@ -8,6 +8,8 @@ import { JugadoresApi } from './core/api/jugadores-api';
 import { AuthApi } from './core/api/auth-api';
 import { AuthApiHttp } from './core/api/auth-api.http';
 import { JugadoresApiHttp } from './core/api/jugadores-api.http';
+import { PreferenciasApi } from './core/api/preferencias-api';
+import { PreferenciasApiHttp } from './core/api/preferencias-api.http';
 import { interceptorSesion } from './core/auth/interceptor-sesion';
 
 export const appConfig: ApplicationConfig = {
@@ -19,6 +21,7 @@ export const appConfig: ApplicationConfig = {
     { provide: TorneoApi, useClass: TorneoApiMemoria },
     // La zona de organizador habla con la API real (`/api/v1`; en desarrollo, vía proxy.conf.json).
     { provide: JugadoresApi, useClass: JugadoresApiHttp },
+    { provide: PreferenciasApi, useClass: PreferenciasApiHttp },
     { provide: AuthApi, useClass: AuthApiHttp },
   ]
 };
