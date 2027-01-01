@@ -7,8 +7,8 @@
 
 html {
   height: 100%;
-  // Claro u oscuro según el dispositivo; el servicio Tema lo sustituye si el usuario elige.
-  color-scheme: light dark;
+  // Solo tema claro (decisión del usuario, 01/01/2027).
+  color-scheme: light;
   @include mat.theme(
     (
       color: (
@@ -27,57 +27,57 @@ html {
   );
 
   // Verde militar: la paleta base de Material es muy saturada, así que se atenúan los colores del sistema.
-  // Cada valor es light-dark(claro, oscuro). Sin logos ni colores de marca (licencias sin verificar).
+  // Cada valor es claro. Sin logos ni colores de marca (licencias sin verificar).
   @include mat.theme-overrides(
     (
-      primary: light-dark(#3f4e1f, #b2c68a),
-      on-primary: light-dark(#ffffff, #223000),
-      primary-container: light-dark(#d4e3ae, #384618),
-      on-primary-container: light-dark(#141d00, #d4e3ae),
-      secondary: light-dark(#6b5e3c, #d6c58f),
-      on-secondary: light-dark(#ffffff, #3a2f08),
-      secondary-container: light-dark(#f0e2b8, #52461d),
-      on-secondary-container: light-dark(#231a00, #f0e2b8),
-      surface: light-dark(#ffffff, #13140d),
-      background: light-dark(#ffffff, #13140d),
-      on-surface: light-dark(#1b1c15, #e4e3d5),
-      on-surface-variant: light-dark(#46483a, #c6c8b4),
-      surface-container-low: light-dark(#ffffff, #1b1c14),
-      surface-container: light-dark(#e8edd6, #1f2016),
-      surface-container-high: light-dark(#dde4c5, #2a2b20),
-      outline: light-dark(#76786a, #909280),
-      outline-variant: light-dark(#b6c092, #46483a),
+      primary: #3f4e1f,
+      on-primary: #ffffff,
+      primary-container: #d4e3ae,
+      on-primary-container: #141d00,
+      secondary: #6b5e3c,
+      on-secondary: #ffffff,
+      secondary-container: #f0e2b8,
+      on-secondary-container: #231a00,
+      surface: #ffffff,
+      background: #ffffff,
+      on-surface: #1b1c15,
+      on-surface-variant: #46483a,
+      surface-container-low: #ffffff,
+      surface-container: #e8edd6,
+      surface-container-high: #dde4c5,
+      outline: #76786a,
+      outline-variant: #b6c092,
       body-medium-size: 1rem,
     )
   );
 
   // Colores de la aplicación (siempre acompañados de texto; nunca la única señal).
-  --app-bando-aliados-fondo: light-dark(#dbe8f4, #1c3550);
-  --app-bando-aliados-texto: light-dark(#1f4e79, #a8c8e8);
-  --app-bando-eje-fondo: light-dark(#f3e1c4, #4a3414);
-  --app-bando-eje-texto: light-dark(#6b4307, #f0cf9c);
-  --app-podio-1: light-dark(#f3e6a8, #4d4318);
-  --app-podio-2: light-dark(#e3e5e8, #3c3f43);
-  --app-podio-3: light-dark(#ecd2b6, #4a3320);
-  --app-res-victoria-fondo: light-dark(#d6ecd0, #1f4a1b);
-  --app-res-victoria-texto: light-dark(#1c4a16, #b8e6ae);
-  --app-res-empate-fondo: light-dark(#f6e8bf, #55461a);
-  --app-res-empate-texto: light-dark(#5a4500, #f2dc94);
+  --app-bando-aliados-fondo: #dbe8f4;
+  --app-bando-aliados-texto: #1f4e79;
+  --app-bando-eje-fondo: #f3e1c4;
+  --app-bando-eje-texto: #6b4307;
+  --app-podio-1: #f3e6a8;
+  --app-podio-2: #e3e5e8;
+  --app-podio-3: #ecd2b6;
+  --app-res-victoria-fondo: #d6ecd0;
+  --app-res-victoria-texto: #1c4a16;
+  --app-res-empate-fondo: #f6e8bf;
+  --app-res-empate-texto: #5a4500;
   --app-res-neutro-texto: var(--mat-sys-on-surface-variant);
 
   // Columna lateral (tono oliva) y tarjetas «cartón» de la dirección de diseño A.
-  --app-lateral-fondo: light-dark(#2f3a1b, #1a2110);
-  --app-lateral-texto: light-dark(#f3efe2, #e4e3d5);
-  --app-lateral-texto-suave: light-dark(#d9d3bd, #b9bba6);
-  --app-lateral-activo-fondo: light-dark(#f3efe2, #d4e3ae);
-  --app-lateral-activo-texto: light-dark(#2f3a1b, #1a2110);
+  --app-lateral-fondo: #2f3a1b;
+  --app-lateral-texto: #f3efe2;
+  --app-lateral-texto-suave: #d9d3bd;
+  --app-lateral-activo-fondo: #f3efe2;
+  --app-lateral-activo-texto: #2f3a1b;
   // Paneles de información (no son errores ni avisos emergentes): azul suave con icono «i».
-  --app-info-fondo: light-dark(#e3edf8, #1a2c40);
-  --app-info-borde: light-dark(#9fbfdc, #3b5f86);
-  --app-info-texto: light-dark(#17436b, #b3d1ee);
+  --app-info-fondo: #e3edf8;
+  --app-info-borde: #9fbfdc;
+  --app-info-texto: #17436b;
   --app-tarjeta-fondo: var(--mat-sys-surface-container-low);
   --app-tarjeta-borde: var(--mat-sys-outline-variant);
-  --app-tarjeta-sombra: light-dark(0 3px 0 #a9b585, 0 3px 0 #0a0b06);
+  --app-tarjeta-sombra: 0 3px 0 #a9b585;
 }
 
 body {

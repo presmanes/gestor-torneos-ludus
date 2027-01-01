@@ -43,7 +43,10 @@ describe('Cabecera: sesión de organizador', () => {
     expect(navegar).toHaveBeenCalledWith('/');
   });
 
-  it('el botón de tema sigue presente', () => {
-    expect(((crear().fixture.nativeElement) as HTMLElement).textContent).toContain('Tema:');
+  it('no hay botón de tema: la aplicación solo tiene tema claro', () => {
+    const el = crear().fixture.nativeElement as HTMLElement;
+    expect(el.textContent).not.toContain('Tema');
+    expect(el.querySelector('[aria-label*="tema" i]')).toBeNull();
+    expect(document.documentElement.style.colorScheme).not.toBe('dark');
   });
 });

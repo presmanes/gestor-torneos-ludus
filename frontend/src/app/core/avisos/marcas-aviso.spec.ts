@@ -41,6 +41,7 @@ const CASOS: Array<{ nombre: string; metodo: string; url: string; avisa: boolean
   { nombre: 'preferencias.guardar', metodo: 'PUT', url: '/api/v1/torneo/preferencias', avisa: false, llamar: () => TestBed.inject(PreferenciasApiHttp).guardar(PREFERENCIAS_POR_DEFECTO as Preferencias) },
   { nombre: 'historico.archivar', metodo: 'POST', url: '/api/v1/torneo/archivar', avisa: false, llamar: () => TestBed.inject(HistoricoApiHttp).archivar() },
   { nombre: 'premios.guardar', metodo: 'PUT', url: '/api/v1/torneo/premios', avisa: false, llamar: () => TestBed.inject(PremiosApiHttp).guardar(CONFIG_PREMIOS) },
+  { nombre: 'premios.guardarVotos', metodo: 'PUT', url: '/api/v1/torneo/premios/votos/deportividad/p1', avisa: false, llamar: () => TestBed.inject(PremiosApiHttp).guardarVotos('deportividad', 'p1', { p2: 8 }) },
   { nombre: 'auth.login', metodo: 'POST', url: '/api/v1/auth/login', avisa: false, llamar: () => TestBed.inject(AuthApiHttp).login('organizador', 'clave-de-prueba') },
   { nombre: 'auth.sesion', metodo: 'GET', url: '/api/v1/auth/sesion', avisa: false, llamar: () => TestBed.inject(AuthApiHttp).sesion() },
   // Ya tienen su mensaje: `errorCarga` de la pantalla.

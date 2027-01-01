@@ -4,7 +4,7 @@
 .error { margin: 0.75rem 0; padding: 0.5rem 1rem; border-left: 0.25rem solid var(--mat-sys-error, #b3261e); background: var(--mat-sys-error-container, transparent); color: var(--mat-sys-on-error-container, inherit); }
 .aviso { margin: 0 0 0.75rem; }
 
-/* La hoja es «papel»: colores fijos (no del tema), para que se vea y se imprima igual en modo oscuro. */
+/* La hoja es «papel»: colores fijos, para que se vea y se imprima igual que en pantalla. */
 .hoja {
   box-sizing: border-box; max-width: 210mm; margin: 0 auto; padding: 10mm;
   background: #fbfaf4; color: #1f2a1c; font-family: Arial, Helvetica, sans-serif; font-size: 10pt;

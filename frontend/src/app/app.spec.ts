@@ -87,21 +87,6 @@ describe('App: shell (cabecera, contenido y pie)', () => {
     expect(el.querySelector('footer a[href="/org"]')).toBeNull();
     expect(el.querySelector('mat-sidenav a[href="/org"]')?.textContent).toContain('organizador');
   });
-
-  it('el botón de tema cambia entre automático, claro y oscuro', async () => {
-    const { fixture, el } = await crear();
-    const boton = el.querySelector('header button') as HTMLButtonElement;
-    expect(boton.textContent).toContain('Tema: automático');
-    boton.click();
-    await fixture.whenStable();
-    expect(boton.textContent).toContain('Tema: claro');
-    expect(document.documentElement.style.colorScheme).toBe('light');
-    boton.click();
-    await fixture.whenStable();
-    expect(boton.textContent).toContain('Tema: oscuro');
-    expect(document.documentElement.style.colorScheme).toBe('dark');
-    expect(boton.getAttribute('aria-label')).toContain('oscuro');
-  });
 });
 
 describe('App: menú lateral', () => {
