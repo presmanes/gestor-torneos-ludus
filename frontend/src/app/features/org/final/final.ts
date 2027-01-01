@@ -8,6 +8,7 @@ import { PremiosApi } from '../../../core/api/premios-api';
 import { PremioFinal, PuestoPodio, ResultadoFinal } from '../../../core/models/final';
 import { Premios } from '../../../core/models/premios';
 import { ConfigPremiosForm, JugadorPremio } from './config-premios';
+import { Votaciones } from './votaciones';
 import { Preferencias } from '../../../core/models/preferencias';
 
 interface Datos { final: ResultadoFinal; prefs: Preferencias; config: Premios }
@@ -25,7 +26,7 @@ const numeroEs = (n: number): string => String(Math.round(n * 10) / 10).replace(
  */
 @Component({
   selector: 'app-final',
-  imports: [MatButton, RouterLink, ConfigPremiosForm],
+  imports: [MatButton, RouterLink, ConfigPremiosForm, Votaciones],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './final.scss',
   template: `
@@ -130,6 +131,7 @@ const numeroEs = (n: number): string => String(Math.round(n * 10) / 10).replace(
       </article>
 
       <app-config-premios class="noprint" [premios]="d.config" [jugadores]="jugadores()" (guardado)="recargar()" />
+      <app-votaciones class="noprint" [premios]="d.config" [jugadores]="jugadores()" (guardado)="recargar()" />
     }
   `,
 })

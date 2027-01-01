@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 import { OPCIONES_SIN_AVISO } from '../avisos/interceptor-errores';
 import { ResultadoFinal } from '../models/final';
-import { ConfiguracionPremios, Premios } from '../models/premios';
+import { ConfiguracionPremios, Premios, TipoVotacion } from '../models/premios';
 import { PremiosApi, ResultadoPremios } from './premios-api';
 
 const URL = '/api/v1/torneo/premios';
@@ -32,6 +32,13 @@ export class PremiosApiHttp extends PremiosApi {
 
   override guardar(config: ConfiguracionPremios): Observable<ResultadoPremios> {
     return this.#http.put<Premios>(URL, config, OPCIONES_SIN_AVISO).pipe(
+      map((premios): ResultadoPremios => ({ ok: true, premios })),
+      catchError(e => of<ResultadoPremios>({ ok: false, error: rechazo(e) })),
+    );
+  }
+
+  override guardarVotos(tipo: TipoVotacion, votante: string, notas: Record<string, number | null>): Observable<ResultadoPremios> {
+    return this.#http.put<Premios>(`${URL}/votos/${tipo}/${encodeURIComponent(votante)}`, { notas }, OPCIONES_SIN_AVISO).pipe(
       map((premios): ResultadoPremios => ({ ok: true, premios })),
       catchError(e => of<ResultadoPremios>({ ok: false, error: rechazo(e) })),
     );

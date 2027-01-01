@@ -17,6 +17,8 @@ export interface ConfiguracionPremios {
   mejorDelClub: { activo: boolean; club: string; /** Id del jugador elegido, o `''`. */ elegido: string };
 }
 
+export type TipoVotacion = 'deportividad' | 'pintura';
+
 /** Votante → candidato → nota 0–10. */
 export type VotosPremios = Record<string, Record<string, number>>;
 

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { ResultadoFinal } from '../models/final';
-import { ConfiguracionPremios, Premios, PREMIOS_POR_DEFECTO } from '../models/premios';
+import { ConfiguracionPremios, Premios, PREMIOS_POR_DEFECTO, TipoVotacion } from '../models/premios';
 import { PremiosApi, ResultadoPremios } from './premios-api';
 
 export const FINAL_VACIO: ResultadoFinal = { rondas: 0, podio: [], premios: [], duelo: { aliados: 0, eje: 0, empates: 0, espejo: 0, total: 0 }, clasificacion: [] };
@@ -16,6 +16,7 @@ export class PremiosApiMemoria extends PremiosApi {
   /** Mensaje de rechazo del próximo `guardar` (se gasta al usarlo). */
   rechazo: string | null = null;
   guardados: ConfiguracionPremios[] = [];
+  votosGuardados: Array<{ tipo: TipoVotacion; votante: string; notas: Record<string, number | null> }> = [];
   /** Cuántas veces se ha pedido la hoja final. */
   finales = 0;
 
@@ -34,6 +35,18 @@ export class PremiosApiMemoria extends PremiosApi {
     this.rechazo = null;
     if (mal) return of({ ok: false, error: mal });
     this.valor = { ...structuredClone(config), votos: this.valor.votos };
+    return of({ ok: true, premios: structuredClone(this.valor) });
+  }
+
+  override guardarVotos(tipo: TipoVotacion, votante: string, notas: Record<string, number | null>): Observable<ResultadoPremios> {
+    this.votosGuardados.push({ tipo, votante, notas: { ...notas } });
+    const mal = this.rechazo;
+    this.rechazo = null;
+    if (mal) return of({ ok: false, error: mal });
+    const fila = Object.fromEntries(Object.entries(notas).filter((e): e is [string, number] => e[1] !== null));
+    const votos = structuredClone(this.valor.votos[tipo]);
+    if (Object.keys(fila).length) votos[votante] = fila; else delete votos[votante];
+    this.valor = { ...this.valor, votos: { ...this.valor.votos, [tipo]: votos } };
     return of({ ok: true, premios: structuredClone(this.valor) });
   }
 }
