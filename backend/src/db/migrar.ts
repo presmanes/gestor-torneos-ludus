@@ -60,3 +60,12 @@ export async function migrar(pool: Pool, dir: string): Promise<string[]> {
     cliente.release();
   }
 }
+
+/** Nombres de las migraciones del disco que aún no están aplicadas. Solo lee: no crea tablas ni aplica nada. */
+export async function migracionesPendientes(pool: Pool, dir: string): Promise<string[]> {
+  const existe = (await pool.query<{ t: string | null }>("SELECT to_regclass('schema_migrations') AS t")).rows[0]?.t != null;
+  const hechas = existe
+    ? new Set((await pool.query<{ version: number }>('SELECT version FROM schema_migrations')).rows.map(r => r.version))
+    : new Set<number>();
+  return leerMigraciones(dir).filter(m => !hechas.has(m.version)).map(m => m.nombre);
+}
