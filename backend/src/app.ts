@@ -6,6 +6,9 @@ import { NOMBRE_COOKIE, opcionesCookie } from './auth/sesion';
 import { manejarErrores, noEncontrado } from './errores';
 import { crearRutasPreferencias } from './preferencias/preferencias.routes';
 import type { RepositorioPreferencias } from './preferencias/preferencias.repositorio';
+import { crearRutasHistorico } from './historico/historico.routes';
+import { crearServicioHistorico } from './historico/historico.service';
+import type { RepositorioHistorico } from './historico/historico.repositorio';
 import { crearRutasJugadores } from './jugadores/jugadores.routes';
 import type { RepositorioTorneo } from './jugadores/jugadores.repositorio';
 import { crearServicioJugadores } from './jugadores/jugadores.service';
@@ -29,14 +32,17 @@ export interface Autenticacion {
 export interface Dependencias {
   repositorio: RepositorioTorneo;
   preferencias: RepositorioPreferencias;
+  historico: RepositorioHistorico;
   autenticacion: Autenticacion;
   /** Generador aleatorio del sorteo de rondas (`Math.random` por defecto; determinista en los tests). */
   rng?: () => number;
   /** Límite de peticiones por IP de la vista pública. */
   limitePublico?: OpcionesLimitePublico;
+  /** Reloj del archivado en el histórico (determinista en los tests). */
+  ahora?: () => Date;
 }
 
-export function crearApp({ repositorio, preferencias, autenticacion, rng = Math.random, limitePublico = LIMITE_PUBLICO_POR_DEFECTO }: Dependencias): express.Express {
+export function crearApp({ repositorio, preferencias, historico, autenticacion, rng = Math.random, limitePublico = LIMITE_PUBLICO_POR_DEFECTO, ahora = () => new Date() }: Dependencias): express.Express {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '100kb' }));
@@ -64,7 +70,9 @@ export function crearApp({ repositorio, preferencias, autenticacion, rng = Math.
   api.use('/torneo/preferencias', guard, crearRutasPreferencias(preferencias));
   api.use('/torneo/rondas', guard, crearRutasRondas(crearServicioRondas(repositorio, preferencias, rng)));
   api.use('/torneo/clasificacion', guard, crearRutasClasificacion(clasificacion));
-  api.use('/torneo', guard, crearRutasTorneo(repositorio));
+  const servicioHistorico = crearServicioHistorico(repositorio, preferencias, historico, ahora);
+  api.use('/torneo', guard, crearRutasTorneo(repositorio, servicioHistorico));
+  api.use('/historico', guard, crearRutasHistorico(servicioHistorico));
   app.use('/api/v1', api);
 
   app.use(noEncontrado);

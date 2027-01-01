@@ -7,6 +7,8 @@ import { crearRepositorioOrganizadoresMemoria } from './auth/organizadores.repos
 import { crearRepositorioOrganizadoresPostgres } from './auth/organizadores.repositorio.postgres';
 import { crearAlmacenSesionesPostgres } from './auth/sesion';
 import { migracionesPendientes } from './db/migrar';
+import { crearRepositorioHistoricoMemoria, type RepositorioHistorico } from './historico/historico.repositorio';
+import { crearRepositorioHistoricoPostgres } from './historico/historico.repositorio.postgres';
 import { crearRepositorioPreferenciasMemoria, type RepositorioPreferencias } from './preferencias/preferencias.repositorio';
 import { crearRepositorioPreferenciasPostgres } from './preferencias/preferencias.repositorio.postgres';
 import { crearRepositorioMemoria, type RepositorioTorneo } from './jugadores/jugadores.repositorio';
@@ -19,6 +21,7 @@ const MIGRACIONES = fileURLToPath(new URL('../../db/migrations', import.meta.url
 const url = process.env['DATABASE_URL'];
 let repositorio: RepositorioTorneo;
 let preferencias: RepositorioPreferencias;
+let historico: RepositorioHistorico;
 let autenticacion: Autenticacion;
 const cookieSegura = process.env['NODE_ENV'] === 'production';
 if (url) {
@@ -46,6 +49,7 @@ if (url) {
   }
   repositorio = crearRepositorioPostgres(pool);
   preferencias = crearRepositorioPreferenciasPostgres(pool);
+  historico = crearRepositorioHistoricoPostgres(pool);
   autenticacion = {
     organizadores: crearRepositorioOrganizadoresPostgres(pool),
     almacenSesiones: crearAlmacenSesionesPostgres(pool),
@@ -56,6 +60,7 @@ if (url) {
 } else {
   repositorio = crearRepositorioMemoria();
   preferencias = crearRepositorioPreferenciasMemoria();
+  historico = crearRepositorioHistoricoMemoria(repositorio, preferencias);
   // Sin base de datos no hay cuentas: la zona de organizador queda inaccesible (401). No hay credenciales por defecto.
   autenticacion = {
     organizadores: crearRepositorioOrganizadoresMemoria(),
@@ -66,6 +71,6 @@ if (url) {
   console.warn('AVISO: sin DATABASE_URL se usa el repositorio EN MEMORIA y no hay cuentas de organizador: la zona de organizador responde 401.');
 }
 
-crearApp({ repositorio, preferencias, autenticacion }).listen(puerto, () => {
+crearApp({ repositorio, preferencias, historico, autenticacion }).listen(puerto, () => {
   console.log(`API escuchando en el puerto ${puerto}`);
 });

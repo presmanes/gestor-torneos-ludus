@@ -2,6 +2,7 @@ import session from 'express-session';
 import { crearApp, type Dependencias } from '../src/app';
 import { crearOrganizador } from '../src/auth/crear-organizador';
 import { crearRepositorioOrganizadoresMemoria, type RepositorioOrganizadores } from '../src/auth/organizadores.repositorio';
+import { crearRepositorioHistoricoMemoria, type RepositorioHistorico } from '../src/historico/historico.repositorio';
 import { crearRepositorioMemoria, type RepositorioTorneo } from '../src/jugadores/jugadores.repositorio';
 import { crearRepositorioPreferenciasMemoria, type RepositorioPreferencias } from '../src/preferencias/preferencias.repositorio';
 import request from 'supertest';
@@ -15,6 +16,9 @@ export const COSTE_TEST = 4;
 export interface OpcionesApp {
   repositorio?: RepositorioTorneo;
   preferencias?: RepositorioPreferencias;
+  historico?: RepositorioHistorico;
+  /** Reloj del archivado (determinista en los tests). */
+  ahora?: () => Date;
   organizadores?: RepositorioOrganizadores;
   limiteLogin?: { max: number; ventanaMs: number };
   limitePublico?: { max: number; ventanaMs: number };
@@ -26,9 +30,13 @@ export interface OpcionesApp {
 export async function crearAppDePrueba(opciones: OpcionesApp = {}) {
   const organizadores = opciones.organizadores ?? crearRepositorioOrganizadoresMemoria();
   await crearOrganizador(organizadores, USUARIO, CONTRASENA, COSTE_TEST);
+  const repositorio = opciones.repositorio ?? crearRepositorioMemoria();
+  const preferencias = opciones.preferencias ?? crearRepositorioPreferenciasMemoria();
   const dependencias: Dependencias = {
-    repositorio: opciones.repositorio ?? crearRepositorioMemoria(),
-    preferencias: opciones.preferencias ?? crearRepositorioPreferenciasMemoria(),
+    repositorio,
+    preferencias,
+    historico: opciones.historico ?? crearRepositorioHistoricoMemoria(repositorio, preferencias),
+    ...(opciones.ahora && { ahora: opciones.ahora }),
     ...(opciones.rng && { rng: opciones.rng }),
     autenticacion: {
       organizadores,

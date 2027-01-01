@@ -5,6 +5,7 @@ import { crearApp } from '../src/app';
 import { crearOrganizador } from '../src/auth/crear-organizador';
 import { crearRepositorioOrganizadoresPostgres } from '../src/auth/organizadores.repositorio.postgres';
 import { crearAlmacenSesionesPostgres } from '../src/auth/sesion';
+import { crearRepositorioHistoricoPostgres } from '../src/historico/historico.repositorio.postgres';
 import { crearRepositorioPostgres } from '../src/jugadores/jugadores.repositorio.postgres';
 import { crearRepositorioPreferenciasPostgres } from '../src/preferencias/preferencias.repositorio.postgres';
 import { CONTRASENA, COSTE_TEST, USUARIO } from '../test/ayuda-auth';
@@ -41,6 +42,7 @@ describe('preferencias y torneo comparten la fila del torneo activo sin pisarse'
 const nuevaApp = (pool: Pool) => crearApp({
   repositorio: crearRepositorioPostgres(pool),
   preferencias: crearRepositorioPreferenciasPostgres(pool),
+  historico: crearRepositorioHistoricoPostgres(pool),
   autenticacion: {
     organizadores: crearRepositorioOrganizadoresPostgres(pool),
     almacenSesiones: crearAlmacenSesionesPostgres(pool),

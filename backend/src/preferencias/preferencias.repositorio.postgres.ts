@@ -26,6 +26,12 @@ function desdeFila(f: Fila): Preferencias {
   };
 }
 
+/** Valores de las columnas de preferencias de `torneo`, en este orden: nombre, fecha, ajustes, clubes_exentos, hoja. */
+export function columnasPreferencias(p: Preferencias): [string, string | null, string, string, string] {
+  const ajustes = { ...p.puntos, evitarMismoClubEnSiguientes: p.evitarMismoClubEnSiguientes };
+  return [p.nombre, p.fecha === '' ? null : p.fecha, JSON.stringify(ajustes), JSON.stringify(p.clubesExentos), JSON.stringify(p.hoja)];
+}
+
 /**
  * Preferencias en la fila del torneo activo (comparte fila con `RepositorioTorneo`, que guarda jugadores y rondas). `guardar` crea
  * la fila si aún no existe; `cargar` no crea nada.
@@ -39,13 +45,12 @@ export function crearRepositorioPreferenciasPostgres(pool: Pool): RepositorioPre
     },
 
     async guardar(p: Preferencias): Promise<void> {
-      const ajustes = { ...p.puntos, evitarMismoClubEnSiguientes: p.evitarMismoClubEnSiguientes };
       await pool.query(
         `INSERT INTO torneo (activo, nombre, fecha, ajustes, clubes_exentos, hoja) VALUES (true, $1, $2, $3, $4, $5)
          ON CONFLICT (activo) WHERE activo DO UPDATE
            SET nombre = EXCLUDED.nombre, fecha = EXCLUDED.fecha, ajustes = EXCLUDED.ajustes,
                clubes_exentos = EXCLUDED.clubes_exentos, hoja = EXCLUDED.hoja`,
-        [p.nombre, p.fecha === '' ? null : p.fecha, JSON.stringify(ajustes), JSON.stringify(p.clubesExentos), JSON.stringify(p.hoja)],
+        columnasPreferencias(p),
       );
     },
   };

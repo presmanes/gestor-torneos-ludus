@@ -3,6 +3,8 @@ import type { Ronda, TorneoJugadores } from '@gestor-torneos/engine';
 /** Estado del torneo activo que necesita la API: jugadores (motor) y rondas generadas. */
 export interface TorneoActivo extends TorneoJugadores {
   rounds: Ronda[];
+  /** Registro del histórico al que corresponde este torneo (tras archivarlo); archivar de nuevo lo actualiza. */
+  histId?: string;
 }
 
 /** Persistencia del torneo activo. Hoy en memoria; en U3 la sustituye PostgreSQL con la misma interfaz. */
