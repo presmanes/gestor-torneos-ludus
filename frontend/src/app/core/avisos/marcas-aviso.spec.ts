@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, Observable } from 'rxjs';
 import { AuthApiHttp } from '../api/auth-api.http';
 import { ClasificacionApiHttp } from '../api/clasificacion-api.http';
+import { EstadisticasApiHttp } from '../api/estadisticas-api.http';
 import { HistoricoApiHttp } from '../api/historico-api.http';
 import { JugadoresApiHttp } from '../api/jugadores-api.http';
 import { PremiosApiHttp } from '../api/premios-api.http';
@@ -50,6 +51,8 @@ const CASOS: Array<{ nombre: string; metodo: string; url: string; avisa: boolean
   { nombre: 'preferencias.cargar', metodo: 'GET', url: '/api/v1/torneo/preferencias', avisa: false, llamar: () => TestBed.inject(PreferenciasApiHttp).cargar() },
   { nombre: 'premios.obtener', metodo: 'GET', url: '/api/v1/torneo/premios', avisa: false, llamar: () => TestBed.inject(PremiosApiHttp).obtener() },
   { nombre: 'premios.sorteo', metodo: 'GET', url: '/api/v1/torneo/premios/sorteo', avisa: false, llamar: () => TestBed.inject(PremiosApiHttp).sorteo() },
+  { nombre: 'estadisticas.cargar', metodo: 'GET', url: '/api/v1/torneo/estadisticas', avisa: false, llamar: () => TestBed.inject(EstadisticasApiHttp).cargar() },
+  { nombre: 'premios.diplomas', metodo: 'GET', url: '/api/v1/torneo/diplomas', avisa: false, llamar: () => TestBed.inject(PremiosApiHttp).diplomas() },
   { nombre: 'premios.final', metodo: 'GET', url: '/api/v1/torneo/final', avisa: false, llamar: () => TestBed.inject(PremiosApiHttp).final() },
   { nombre: 'clasificacion.cargar', metodo: 'GET', url: '/api/v1/torneo/clasificacion', avisa: false, llamar: () => TestBed.inject(ClasificacionApiHttp).cargar() },
   { nombre: 'torneo.torneoActivo (vista pública)', metodo: 'GET', url: '/api/v1/publico/torneo', avisa: false, llamar: () => TestBed.inject(TorneoApiHttp).torneoActivo() },

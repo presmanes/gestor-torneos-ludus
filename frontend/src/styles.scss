@@ -175,6 +175,8 @@ mat-sidenav .mat-drawer-inner-container {
 @page { size: A4 portrait; margin: 10mm; }
 /* Diplomas: hoja A4 horizontal (página con nombre; el resto de hojas siguen en vertical). */
 @page diploma { size: A4 landscape; margin: 10mm; }
+/* Estadísticas de inicio: informe A4 horizontal (página con nombre). */
+@page informe { size: A4 landscape; margin: 10mm; }
 @media print {
   html, body { height: auto !important; background: #fff !important; }
   .saltar, app-cabecera, mat-sidenav, app-migas, footer.app-pie, app-avisos { display: none !important; }

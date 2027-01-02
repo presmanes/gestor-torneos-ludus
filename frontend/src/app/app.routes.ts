@@ -5,7 +5,7 @@ import { guardOrganizador } from './core/auth/guard-organizador';
 import { SECCIONES_ORGANIZADOR, SECCIONES_PUBLICAS } from './core/navegacion/secciones';
 
 /** Secciones de organizador que ya tienen pantalla propia (el resto usa la página «Próximamente»). */
-const IMPLEMENTADAS: ReadonlySet<string> = new Set(['org/diplomas', 'org/jugadores', 'org/rondas', 'org/clasificacion', 'org/hoja-inicio', 'org/preferencias', 'org/historico', 'org/final']);
+const IMPLEMENTADAS: ReadonlySet<string> = new Set(['org/estadisticas', 'org/diplomas', 'org/jugadores', 'org/rondas', 'org/clasificacion', 'org/hoja-inicio', 'org/preferencias', 'org/historico', 'org/final']);
 
 /** Secciones públicas que ya tienen pantalla propia (el resto usa la página «Próximamente»). */
 const IMPLEMENTADAS_PUBLICAS: ReadonlySet<string> = new Set(['ayuda']);
@@ -28,6 +28,7 @@ export const routes: Routes = [
       { path: 'org/jugadores', loadComponent: () => import('./features/org/jugadores/jugadores').then(m => m.Jugadores) },
       { path: 'org/rondas', loadComponent: () => import('./features/org/rondas/rondas').then(m => m.RondasPagina) },
       { path: 'org/clasificacion', loadComponent: () => import('./features/org/clasificacion/clasificacion').then(m => m.ClasificacionPagina) },
+      { path: 'org/estadisticas', loadComponent: () => import('./features/org/estadisticas/estadisticas').then(m => m.EstadisticasPagina) },
       { path: 'org/diplomas', loadComponent: () => import('./features/org/diplomas/diplomas').then(m => m.DiplomasPagina) },
       { path: 'org/final', loadComponent: () => import('./features/org/final/final').then(m => m.FinalPagina) },
       { path: 'org/hoja-inicio', loadComponent: () => import('./features/org/hoja-inicio/hoja-inicio').then(m => m.HojaInicioPagina) },

@@ -69,11 +69,11 @@ describe('App: shell (cabecera, contenido y pie)', () => {
   it('muestra las migas de pan encima del contenido de cada página', async () => {
     const { fixture, el } = await crear();
     const router = TestBed.inject(Router);
-    await router.navigateByUrl('/org/diplomas');
+    await router.navigateByUrl('/org/jugadores');
     await fixture.whenStable();
     const migas = el.querySelector('main app-migas nav');
     expect(migas?.getAttribute('aria-label')).toBe('Migas de pan');
-    expect(Array.from(migas?.querySelectorAll('li') ?? []).map(li => li.textContent?.trim())).toEqual(['Inicio', 'Organizador', 'Diplomas']);
+    expect(Array.from(migas?.querySelectorAll('li') ?? []).map(li => li.textContent?.trim())).toEqual(['Inicio', 'Organizador', 'Jugadores']);
   });
 
   it('tiene enlace para saltar al contenido y un <main> con ese id', async () => {

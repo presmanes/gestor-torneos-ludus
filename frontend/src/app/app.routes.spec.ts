@@ -8,6 +8,8 @@ import { JugadoresApi } from './core/api/jugadores-api';
 import { JugadoresApiMemoria } from './core/api/jugadores-api.memoria';
 import { ClasificacionApi } from './core/api/clasificacion-api';
 import { ClasificacionApiMemoria } from './core/api/clasificacion-api.memoria';
+import { EstadisticasApi } from './core/api/estadisticas-api';
+import { EstadisticasApiMemoria } from './core/api/estadisticas-api.memoria';
 import { HistoricoApi } from './core/api/historico-api';
 import { HistoricoApiMemoria } from './core/api/historico-api.memoria';
 import { PremiosApi } from './core/api/premios-api';
@@ -24,7 +26,7 @@ describe('rutas', () => {
   let harness: RouterTestingHarness;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: PremiosApi, useClass: PremiosApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }, { provide: PreferenciasApi, useClass: PreferenciasApiMemoria }, { provide: RondasApi, useClass: RondasApiMemoria }, { provide: ClasificacionApi, useClass: ClasificacionApiMemoria }, { provide: HistoricoApi, useClass: HistoricoApiMemoria }, { provide: AuthApi, useClass: AuthApiMemoria }] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: PremiosApi, useClass: PremiosApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }, { provide: PreferenciasApi, useClass: PreferenciasApiMemoria }, { provide: RondasApi, useClass: RondasApiMemoria }, { provide: ClasificacionApi, useClass: ClasificacionApiMemoria }, { provide: EstadisticasApi, useClass: EstadisticasApiMemoria }, { provide: HistoricoApi, useClass: HistoricoApiMemoria }, { provide: AuthApi, useClass: AuthApiMemoria }] });
     (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = 'organizador';   // la mayoría de las rutas de este bloque son de organizador
     harness = await RouterTestingHarness.create();
   });
@@ -50,12 +52,8 @@ describe('rutas', () => {
     ['/cartel', 'Cartel del torneo'],
     ['/escenarios', 'Escenarios'],
   ];
-  const ORGANIZADOR: [string, string][] = [
-    ['/org/estadisticas', 'Estadísticas de inicio'],
-    ['/org/diplomas', 'Diplomas'],
-  ];
 
-  it.each([...PUBLICAS, ...ORGANIZADOR])('%s es una página con su título y el aviso «Próximamente»', async (url, titulo) => {
+  it.each(PUBLICAS)('%s es una página con su título y el aviso «Próximamente»', async (url, titulo) => {
     await harness.navigateByUrl(url);
     expect(h1()).toBe(titulo);
     expect(harness.routeNativeElement?.textContent).toContain('Próximamente');
@@ -65,6 +63,18 @@ describe('rutas', () => {
     (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = null;
     await harness.navigateByUrl('/ayuda');
     expect(h1()).toBe('Ayuda');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
+  });
+
+  it('/org/estadisticas es la pantalla de estadísticas del organizador (no un «Próximamente»)', async () => {
+    await harness.navigateByUrl('/org/estadisticas');
+    expect(h1()).toBe('Estadísticas de inicio');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
+  });
+
+  it('/org/diplomas es la pantalla de diplomas del organizador (no un «Próximamente»)', async () => {
+    await harness.navigateByUrl('/org/diplomas');
+    expect(h1()).toBe('Diplomas');
     expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
   });
 
@@ -117,7 +127,7 @@ describe('rutas', () => {
     expect(h1()).toBe('Acceso de organizador');
   });
 
-  it.each(ORGANIZADOR.map(([url]) => url).concat('/org'))('sin sesión, %s también pide iniciar sesión', async url => {
+  it.each(['/org/estadisticas', '/org'])('sin sesión, %s también pide iniciar sesión', async url => {
     (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = null;
     await harness.navigateByUrl(url);
     expect(TestBed.inject(Router).url.startsWith('/login')).toBe(true);
