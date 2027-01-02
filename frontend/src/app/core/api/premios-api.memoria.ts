@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { ResultadoFinal } from '../models/final';
 import { ConfiguracionPremios, Premios, PREMIOS_POR_DEFECTO, TipoVotacion } from '../models/premios';
-import { PremiosApi, ResultadoPremios } from './premios-api';
+import { SIN_SORTEO, Sorteo } from '../models/sorteo';
+import { PremiosApi, ResultadoPremios, ResultadoSorteo } from './premios-api';
 
 export const FINAL_VACIO: ResultadoFinal = { rondas: 0, podio: [], premios: [], duelo: { aliados: 0, eje: 0, empates: 0, espejo: 0, total: 0 }, clasificacion: [] };
 
@@ -19,6 +20,14 @@ export class PremiosApiMemoria extends PremiosApi {
   votosGuardados: Array<{ tipo: TipoVotacion; votante: string; notas: Record<string, number | null> }> = [];
   /** Cuántas veces se ha pedido la hoja final. */
   finales = 0;
+  sorteoValor: Sorteo = structuredClone(SIN_SORTEO);
+  sorteoFalla = false;
+  /** Lo que devolverá el próximo `sortear`; si es `null`, el sorteo actual con `incluirBajas` pedido. */
+  sorteoSiguiente: Sorteo | null = null;
+  /** Mensaje de rechazo del próximo `sortear` (se gasta al usarlo). */
+  rechazoSorteo: string | null = null;
+  /** `incluirBajas` de cada sorteo pedido. */
+  sorteos: boolean[] = [];
 
   override final(): Observable<ResultadoFinal> {
     this.finales++;
@@ -48,5 +57,19 @@ export class PremiosApiMemoria extends PremiosApi {
     if (Object.keys(fila).length) votos[votante] = fila; else delete votos[votante];
     this.valor = { ...this.valor, votos: { ...this.valor.votos, [tipo]: votos } };
     return of({ ok: true, premios: structuredClone(this.valor) });
+  }
+
+  override sorteo(): Observable<Sorteo> {
+    return this.sorteoFalla || this.cargaFalla ? throwError(() => new Error('sin servidor')) : of(structuredClone(this.sorteoValor));
+  }
+
+  override sortear(incluirBajas: boolean): Observable<ResultadoSorteo> {
+    this.sorteos.push(incluirBajas);
+    const mal = this.rechazoSorteo;
+    this.rechazoSorteo = null;
+    if (mal) return of({ ok: false, error: mal });
+    this.sorteoValor = structuredClone(this.sorteoSiguiente ?? { ...this.sorteoValor, incluirBajas });
+    this.sorteoSiguiente = null;
+    return of({ ok: true, sorteo: structuredClone(this.sorteoValor) });
   }
 }

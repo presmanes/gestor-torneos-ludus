@@ -1,6 +1,6 @@
 import { _norm, type Jugador, type PremiosEntrada, type Ronda } from '@gestor-torneos/engine';
 import type { Pool } from 'pg';
-import type { RepositorioTorneo, TorneoActivo } from './jugadores.repositorio';
+import type { RepositorioTorneo, SorteoPremios, TorneoActivo } from './jugadores.repositorio';
 
 interface FilaParticipante {
   id: string;
@@ -18,7 +18,7 @@ interface FilaParticipante {
 export function crearRepositorioPostgres(pool: Pool): RepositorioTorneo {
   return {
     async cargar(): Promise<TorneoActivo> {
-      const t = await pool.query<{ id: string; next_id: number; historico_id: string | null; premios: PremiosEntrada }>('SELECT id, next_id, historico_id, premios FROM torneo WHERE activo');
+      const t = await pool.query<{ id: string; next_id: number; historico_id: string | null; premios: PremiosEntrada; sorteo_premios: Partial<SorteoPremios> }>('SELECT id, next_id, historico_id, premios, sorteo_premios FROM torneo WHERE activo');
       const torneo = t.rows[0];
       if (!torneo) return { players: [], nextId: 1, rounds: [] };
       const [participantes, rondas] = await Promise.all([
@@ -34,6 +34,7 @@ export function crearRepositorioPostgres(pool: Pool): RepositorioTorneo {
         rounds: rondas.rows.map(r => r.datos),
         ...(torneo.historico_id !== null && { histId: torneo.historico_id }),
         ...(Object.keys(torneo.premios).length > 0 && { premios: torneo.premios }),
+        ...(torneo.sorteo_premios.orden !== undefined && { sorteo: torneo.sorteo_premios as SorteoPremios }),
       };
     },
 
@@ -45,11 +46,11 @@ export function crearRepositorioPostgres(pool: Pool): RepositorioTorneo {
         let torneoId: string;
         if (existente.rows[0]) {
           torneoId = existente.rows[0].id;
-          await cliente.query('UPDATE torneo SET next_id = $2, historico_id = $3, premios = $4 WHERE id = $1', [torneoId, estado.nextId, estado.histId ?? null, JSON.stringify(estado.premios ?? {})]);
+          await cliente.query('UPDATE torneo SET next_id = $2, historico_id = $3, premios = $4, sorteo_premios = $5 WHERE id = $1', [torneoId, estado.nextId, estado.histId ?? null, JSON.stringify(estado.premios ?? {}), JSON.stringify(estado.sorteo ?? {})]);
           await cliente.query('DELETE FROM participante WHERE torneo_id = $1', [torneoId]);
           await cliente.query('DELETE FROM ronda WHERE torneo_id = $1', [torneoId]);
         } else {
-          torneoId = (await cliente.query<{ id: string }>('INSERT INTO torneo (activo, next_id, historico_id, premios) VALUES (true, $1, $2, $3) RETURNING id', [estado.nextId, estado.histId ?? null, JSON.stringify(estado.premios ?? {})])).rows[0]!.id;
+          torneoId = (await cliente.query<{ id: string }>('INSERT INTO torneo (activo, next_id, historico_id, premios, sorteo_premios) VALUES (true, $1, $2, $3, $4) RETURNING id', [estado.nextId, estado.histId ?? null, JSON.stringify(estado.premios ?? {}), JSON.stringify(estado.sorteo ?? {})])).rows[0]!.id;
         }
         for (const [i, p] of estado.players.entries()) {
           await cliente.query(

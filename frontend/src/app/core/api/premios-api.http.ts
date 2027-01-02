@@ -4,7 +4,8 @@ import { Observable, catchError, map, of } from 'rxjs';
 import { OPCIONES_SIN_AVISO } from '../avisos/interceptor-errores';
 import { ResultadoFinal } from '../models/final';
 import { ConfiguracionPremios, Premios, TipoVotacion } from '../models/premios';
-import { PremiosApi, ResultadoPremios } from './premios-api';
+import { Sorteo } from '../models/sorteo';
+import { PremiosApi, ResultadoPremios, ResultadoSorteo } from './premios-api';
 
 const URL = '/api/v1/torneo/premios';
 const SIN_SERVIDOR = 'No se pudo contactar con el servidor. Inténtalo de nuevo.';
@@ -41,6 +42,17 @@ export class PremiosApiHttp extends PremiosApi {
     return this.#http.put<Premios>(`${URL}/votos/${tipo}/${encodeURIComponent(votante)}`, { notas }, OPCIONES_SIN_AVISO).pipe(
       map((premios): ResultadoPremios => ({ ok: true, premios })),
       catchError(e => of<ResultadoPremios>({ ok: false, error: rechazo(e) })),
+    );
+  }
+
+  override sorteo(): Observable<Sorteo> {
+    return this.#http.get<Sorteo>(`${URL}/sorteo`, OPCIONES_SIN_AVISO);
+  }
+
+  override sortear(incluirBajas: boolean): Observable<ResultadoSorteo> {
+    return this.#http.post<Sorteo>(`${URL}/sorteo`, { incluirBajas }, OPCIONES_SIN_AVISO).pipe(
+      map((sorteo): ResultadoSorteo => ({ ok: true, sorteo })),
+      catchError(e => of<ResultadoSorteo>({ ok: false, error: rechazo(e) })),
     );
   }
 }

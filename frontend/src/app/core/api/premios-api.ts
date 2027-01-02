@@ -1,9 +1,13 @@
 import { Observable } from 'rxjs';
 import { ResultadoFinal } from '../models/final';
 import { ConfiguracionPremios, Premios, TipoVotacion } from '../models/premios';
+import { Sorteo } from '../models/sorteo';
 
 /** El rechazo de negocio llega como valor (nunca lanza por 400, 404 o 409). */
 export type ResultadoPremios = { ok: true; premios: Premios } | { ok: false; error: string };
+
+/** Igual que `ResultadoPremios`, para el sorteo del orden de elección. */
+export type ResultadoSorteo = { ok: true; sorteo: Sorteo } | { ok: false; error: string };
 
 /** Premios y hoja final del torneo activo. Las reglas de cálculo viven en el servidor. */
 export abstract class PremiosApi {
@@ -15,4 +19,8 @@ export abstract class PremiosApi {
   abstract guardar(config: ConfiguracionPremios): Observable<ResultadoPremios>;
   /** Reemplaza las notas de un votante (candidato → nota 0–10; `null` quita la nota). */
   abstract guardarVotos(tipo: TipoVotacion, votante: string, notas: Record<string, number | null>): Observable<ResultadoPremios>;
+  /** Sorteo del orden de elección de premios (vacío si no se ha sorteado). Los fallos se propagan. */
+  abstract sorteo(): Observable<Sorteo>;
+  /** Sortea de nuevo (reemplaza el anterior). Un 400 o 409 vuelve como rechazo. */
+  abstract sortear(incluirBajas: boolean): Observable<ResultadoSorteo>;
 }

@@ -64,3 +64,9 @@
   .noprint { display: none !important; }
   .hoja { max-width: none; margin: 0; padding: 0; box-shadow: none; background: #fff; }
 }
+
+/* Orden de elección de premios (solo si hay sorteo) */
+.hoja .orden-premios { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(42mm, 1fr)); gap: 1.5mm 4mm; }
+.hoja .orden-premios li { display: flex; align-items: baseline; gap: 1.5mm; font-size: 9.5pt; }
+.hoja .orden-premios .pos { font-weight: 700; color: var(--app-hoja-oliva); min-width: 7mm; }
+.hoja .orden-premios .baja { color: #666a55; }

@@ -9,9 +9,11 @@ import { PremioFinal, PuestoPodio, ResultadoFinal } from '../../../core/models/f
 import { Premios } from '../../../core/models/premios';
 import { ConfigPremiosForm, JugadorPremio } from './config-premios';
 import { Votaciones } from './votaciones';
+import { SorteoPremios } from './sorteo-premios';
+import { Sorteo } from '../../../core/models/sorteo';
 import { Preferencias } from '../../../core/models/preferencias';
 
-interface Datos { final: ResultadoFinal; prefs: Preferencias; config: Premios }
+interface Datos { final: ResultadoFinal; prefs: Preferencias; config: Premios; sorteo: Sorteo }
 
 /** `2027-03-06` → `06/03/2027` (sin pasar por `Date`: evita desfases de zona horaria). */
 const fechaEs = (iso: string): string => iso.split('-').reverse().join('/');
@@ -26,7 +28,7 @@ const numeroEs = (n: number): string => String(Math.round(n * 10) / 10).replace(
  */
 @Component({
   selector: 'app-final',
-  imports: [MatButton, RouterLink, ConfigPremiosForm, Votaciones],
+  imports: [MatButton, RouterLink, ConfigPremiosForm, Votaciones, SorteoPremios],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './final.scss',
   template: `
@@ -99,6 +101,17 @@ const numeroEs = (n: number): string => String(Math.round(n * 10) / 10).replace(
           </section>
         }
 
+        @if (d.sorteo.orden.length) {
+          <section class="sorteo-seccion">
+            <h3>Orden de elección de premios</h3>
+            <ol class="orden-premios">
+              @for (s of d.sorteo.orden; track s.id) {
+                <li [class.baja]="s.baja"><span class="pos">{{ s.posicion }}º</span>&ngsp;<b>{{ s.nombre }}</b>@if (s.baja) { <em> (baja)</em> }</li>
+              }
+            </ol>
+          </section>
+        }
+
         @if (d.final.duelo.total > 0) {
           <section class="duelo">
             <h3>Duelo de bandos</h3>
@@ -131,6 +144,7 @@ const numeroEs = (n: number): string => String(Math.round(n * 10) / 10).replace(
       </article>
 
       <app-config-premios class="noprint" [premios]="d.config" [jugadores]="jugadores()" (guardado)="recargar()" />
+      <app-sorteo-premios class="noprint" [sorteo]="d.sorteo" (sorteado)="alSortear($event)" />
       <app-votaciones class="noprint" [premios]="d.config" [jugadores]="jugadores()" (guardado)="recargar()" />
     }
   `,
@@ -154,7 +168,7 @@ export class FinalPagina implements OnInit {
   protected readonly puedeGuardar = computed(() => (this.datos()?.final.rondas ?? 0) > 0 && !this.enviando());
 
   ngOnInit(): void {
-    forkJoin({ final: this.#premios.final(), prefs: this.#prefs.cargar(), config: this.#premios.obtener() }).subscribe({
+    forkJoin({ final: this.#premios.final(), prefs: this.#prefs.cargar(), config: this.#premios.obtener(), sorteo: this.#premios.sorteo() }).subscribe({
       next: d => this.datos.set(d),
       // Con datos a medias la hoja saldría equivocada: mejor ninguna.
       error: () => this.errorCarga.set(true),
@@ -167,6 +181,11 @@ export class FinalPagina implements OnInit {
       next: r => this.datos.update(d => (d ? { ...d, ...r } : d)),
       error: () => this.errorCarga.set(true),
     });
+  }
+
+  /** Tras un sorteo: la hoja muestra el orden nuevo sin volver a pedirla (no depende de los premios). */
+  protected alSortear(sorteo: Sorteo): void {
+    this.datos.update(d => (d ? { ...d, sorteo } : d));
   }
 
   protected detallePuesto(p: PuestoPodio): string {

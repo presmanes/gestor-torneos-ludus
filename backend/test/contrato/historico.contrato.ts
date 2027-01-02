@@ -122,6 +122,12 @@ export function contratoHistorico(nombre: string, conBanco: (fn: (b: BancoHistor
         expect(await preferencias.cargar()).toEqual(prefs());
       }));
 
+      it('reinicia también el sorteo de premios', () => conBanco(async ({ repo, torneo }) => {
+        await torneo.guardar({ players: [jugador('p1', 'Ana'), jugador('p2', 'Berto')], nextId: 3, rounds: [], sorteo: { orden: ['p2', 'p1'], incluirBajas: true } });
+        await repo.cerrarTorneo(null, prefs());
+        expect(await torneo.cargar()).toEqual(vacio);
+      }));
+
       it('sin registro (null) descarta el torneo sin guardar nada en el histórico', () => conBanco(async ({ repo, torneo, preferencias }) => {
         await torneo.guardar({ players: [jugador('p1', 'Ana')], nextId: 2, rounds: [] });
         await repo.cerrarTorneo(null, prefs());

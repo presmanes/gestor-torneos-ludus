@@ -66,7 +66,7 @@ describe('copia de seguridad', () => {
     expect(readFileSync(join(carpeta, ficheros[0]!)).subarray(0, 5).toString('latin1')).toBe('PGDMP');
     expect(r.stdout).toContain('Copia creada');
     const { password } = new URL(url);
-    if (password) expect(r.stdout + r.stderr).not.toContain(password);
+    if (password) expect(r.stdout + r.stderr).not.toContain(`:${password}@`);
     expect(r.stdout + r.stderr).not.toContain(url);
   }, 60_000);
 

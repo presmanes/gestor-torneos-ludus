@@ -7,6 +7,13 @@ export interface TorneoActivo extends TorneoJugadores {
   histId?: string;
   /** Premios activos, elecciones y votaciones (forma del motor). Ausente = valores por defecto. Se reinicia con el torneo. */
   premios?: PremiosEntrada;
+  /** Orden sorteado de elección de premios (ids de jugador) y si el sorteo incluyó a los de baja. Ausente = sin sorteo. Se reinicia con el torneo. */
+  sorteo?: SorteoPremios;
+}
+
+export interface SorteoPremios {
+  orden: string[];
+  incluirBajas: boolean;
 }
 
 /** Persistencia del torneo activo. Hoy en memoria; en U3 la sustituye PostgreSQL con la misma interfaz. */
