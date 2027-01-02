@@ -116,7 +116,7 @@ Capas `rutas → servicio → repositorio`. El repositorio es PostgreSQL si hay 
 | Preferencias | `/torneo/preferencias` | Sesión |
 | Rondas y resultados | `/torneo/rondas`, `/torneo/rondas/:n/mesas/:mesa` | Sesión |
 | Clasificación | `GET /torneo/clasificacion` | Sesión |
-| Premios y final | `/torneo/premios`, `/torneo/premios/votos/:tipo/:votante`, `/torneo/premios/sorteo`, `GET /torneo/final` | Sesión |
+| Premios y final | `/torneo/premios`, `/torneo/premios/votos/:tipo/:votante`, `/torneo/premios/sorteo`, `GET /torneo/final`, `GET /torneo/diplomas` | Sesión |
 | Torneo activo | `POST /torneo/archivar`, `POST /torneo/nuevo` | Sesión |
 | Histórico | `/historico`, `/historico/estadisticas`, `/historico/exportar`, `/historico/importar` | Sesión |
 

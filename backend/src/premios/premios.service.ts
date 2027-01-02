@@ -1,4 +1,4 @@
-import { awardsCfg, awardsSummary, bandoDuel, type Bando, type Clasificado, type PremiosEntrada as PremiosMotor, type Votos } from '@gestor-torneos/engine';
+import { awardsCfg, awardsSummary, bandoDuel, diplomaPlan, type Bando, type Clasificado, type PremiosEntrada as PremiosMotor, type Votos } from '@gestor-torneos/engine';
 import { ErrorApi } from '../errores';
 import type { RepositorioTorneo, TorneoActivo } from '../jugadores/jugadores.repositorio';
 import type { RepositorioPreferencias } from '../preferencias/preferencias.repositorio';
@@ -35,6 +35,13 @@ export interface FinalDto {
   premios: PremioFinalDto[];
   duelo: { aliados: number; eje: number; empates: number; espejo: number; total: number };
   clasificacion: FilaClasificacionDto[];
+}
+
+export interface DiplomasDto {
+  /** Uno por ganador, en el orden de los tipos de diploma del motor. */
+  diplomas: Array<{ id: string; titulo: string; nombre: string; jugadorId: string }>;
+  /** Premios activos que aún no tienen ganador (no generan diploma). */
+  sinGanador: string[];
 }
 
 const noExiste = (id: string): ErrorApi => new ErrorApi(409, 'REGLA_NEGOCIO', `No existe el jugador ${id}.`);
@@ -116,6 +123,17 @@ export function crearServicioPremios(repo: RepositorioTorneo, preferencias: Repo
       torneo.premios = premios;
       await repo.guardar(torneo);
       return dtoDe(torneo);
+    },
+
+    /** Diplomas a imprimir: quién recibe cada uno lo decide `diplomaPlan` del motor. */
+    async diplomas(): Promise<DiplomasDto> {
+      const torneo = await repo.cargar();
+      const motor = { ...motorDe(torneo, await preferencias.cargar(), torneo.rounds), awards: premiosDe(torneo) };
+      const plan = diplomaPlan(motor);
+      return {
+        diplomas: plan.items.map(i => ({ id: i.id, titulo: i.label, nombre: i.name, jugadorId: i.playerId })),
+        sinGanador: plan.missing,
+      };
     },
 
     /** Hoja de resultados finales: podio, premios activos, duelo de bandos y clasificación completa. */

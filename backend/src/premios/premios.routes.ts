@@ -21,3 +21,9 @@ export function crearRutasFinal(servicio: Servicio): Router {
   router.get('/', async (_req, res) => { res.json(await servicio.final()); });
   return router;
 }
+
+export function crearRutasDiplomas(servicio: Servicio): Router {
+  const router = Router();
+  router.get('/', async (_req, res) => { res.json(await servicio.diplomas()); });
+  return router;
+}

@@ -4,6 +4,7 @@ import { Observable, catchError, map, of } from 'rxjs';
 import { OPCIONES_SIN_AVISO } from '../avisos/interceptor-errores';
 import { ResultadoFinal } from '../models/final';
 import { ConfiguracionPremios, Premios, TipoVotacion } from '../models/premios';
+import { PlanDiplomas } from '../models/diplomas';
 import { Sorteo } from '../models/sorteo';
 import { PremiosApi, ResultadoPremios, ResultadoSorteo } from './premios-api';
 
@@ -43,6 +44,10 @@ export class PremiosApiHttp extends PremiosApi {
       map((premios): ResultadoPremios => ({ ok: true, premios })),
       catchError(e => of<ResultadoPremios>({ ok: false, error: rechazo(e) })),
     );
+  }
+
+  override diplomas(): Observable<PlanDiplomas> {
+    return this.#http.get<PlanDiplomas>('/api/v1/torneo/diplomas', OPCIONES_SIN_AVISO);
   }
 
   override sorteo(): Observable<Sorteo> {

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { ResultadoFinal } from '../models/final';
 import { ConfiguracionPremios, Premios, PREMIOS_POR_DEFECTO, TipoVotacion } from '../models/premios';
+import { PlanDiplomas, SIN_DIPLOMAS } from '../models/diplomas';
 import { SIN_SORTEO, Sorteo } from '../models/sorteo';
 import { PremiosApi, ResultadoPremios, ResultadoSorteo } from './premios-api';
 
@@ -20,6 +21,8 @@ export class PremiosApiMemoria extends PremiosApi {
   votosGuardados: Array<{ tipo: TipoVotacion; votante: string; notas: Record<string, number | null> }> = [];
   /** Cuántas veces se ha pedido la hoja final. */
   finales = 0;
+  diplomasValor: PlanDiplomas = structuredClone(SIN_DIPLOMAS);
+  diplomasFalla = false;
   sorteoValor: Sorteo = structuredClone(SIN_SORTEO);
   sorteoFalla = false;
   /** Lo que devolverá el próximo `sortear`; si es `null`, el sorteo actual con `incluirBajas` pedido. */
@@ -57,6 +60,10 @@ export class PremiosApiMemoria extends PremiosApi {
     if (Object.keys(fila).length) votos[votante] = fila; else delete votos[votante];
     this.valor = { ...this.valor, votos: { ...this.valor.votos, [tipo]: votos } };
     return of({ ok: true, premios: structuredClone(this.valor) });
+  }
+
+  override diplomas(): Observable<PlanDiplomas> {
+    return this.diplomasFalla || this.cargaFalla ? throwError(() => new Error('sin servidor')) : of(structuredClone(this.diplomasValor));
   }
 
   override sorteo(): Observable<Sorteo> {

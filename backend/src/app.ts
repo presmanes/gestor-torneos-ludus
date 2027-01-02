@@ -4,7 +4,7 @@ import { crearRutasAuth, LIMITE_LOGIN_POR_DEFECTO, requiereSesion, type Opciones
 import type { RepositorioOrganizadores } from './auth/organizadores.repositorio';
 import { NOMBRE_COOKIE, opcionesCookie } from './auth/sesion';
 import { manejarErrores, noEncontrado } from './errores';
-import { crearRutasFinal, crearRutasPremios } from './premios/premios.routes';
+import { crearRutasDiplomas, crearRutasFinal, crearRutasPremios } from './premios/premios.routes';
 import { crearServicioPremios } from './premios/premios.service';
 import { crearRutasSorteo } from './premios/sorteo.routes';
 import { crearServicioSorteo } from './premios/sorteo.service';
@@ -86,6 +86,7 @@ export function crearApp({ repositorio, preferencias, historico, autenticacion, 
   api.use('/torneo/premios/sorteo', guard, crearRutasSorteo(crearServicioSorteo(repositorio, rng)));
   api.use('/torneo/premios', guard, crearRutasPremios(servicioPremios));
   api.use('/torneo/final', guard, crearRutasFinal(servicioPremios));
+  api.use('/torneo/diplomas', guard, crearRutasDiplomas(servicioPremios));
   const servicioHistorico = crearServicioHistorico(repositorio, preferencias, historico, ahora);
   api.use('/torneo', guard, crearRutasTorneo(repositorio, servicioHistorico));
   api.use('/historico', guard, crearRutasHistorico(servicioHistorico));
