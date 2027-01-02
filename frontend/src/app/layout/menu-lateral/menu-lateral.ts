@@ -30,7 +30,6 @@ const ORGANIZADOR: Opcion[] = [
   { texto: 'Hoja de inicio', ruta: '/org/hoja-inicio', icono: 'hoja' },
   { texto: 'Final', ruta: '/org/final', icono: 'final' },
   { texto: 'Diplomas', ruta: '/org/diplomas', icono: 'diplomas' },
-  { texto: 'Sorteo de premios', ruta: '/org/premios', icono: 'premios' },
   { texto: 'Histórico', ruta: '/org/historico', icono: 'historico' },
   { texto: 'Preferencias', ruta: '/org/preferencias', icono: 'preferencias' },
 ];

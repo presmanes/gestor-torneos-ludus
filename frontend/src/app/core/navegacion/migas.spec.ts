@@ -20,7 +20,6 @@ describe('migasDe', () => {
   it('el organizador cuelga de Inicio y sus secciones de Organizador', () => {
     expect(migasDe('/org')).toEqual([inicio, { texto: 'Organizador' }]);
     expect(migasDe('/org/jugadores')).toEqual([inicio, { texto: 'Organizador', ruta: '/org' }, { texto: 'Jugadores' }]);
-    expect(migasDe('/org/premios')).toEqual([inicio, { texto: 'Organizador', ruta: '/org' }, { texto: 'Sorteo de premios y deportividad' }]);
   });
 
   it('ignora parámetros de consulta, fragmento y barra final', () => {

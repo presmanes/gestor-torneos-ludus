@@ -18,7 +18,6 @@ export const SECCIONES_ORGANIZADOR: readonly Seccion[] = [
   { ruta: 'org/hoja-inicio', titulo: 'Hoja de inicio' },
   { ruta: 'org/final', titulo: 'Final' },
   { ruta: 'org/diplomas', titulo: 'Diplomas' },
-  { ruta: 'org/premios', titulo: 'Sorteo de premios y deportividad' },
   { ruta: 'org/historico', titulo: 'Histórico' },
   { ruta: 'org/preferencias', titulo: 'Preferencias' },
 ];

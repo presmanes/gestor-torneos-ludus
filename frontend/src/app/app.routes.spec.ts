@@ -54,7 +54,6 @@ describe('rutas', () => {
   const ORGANIZADOR: [string, string][] = [
     ['/org/estadisticas', 'Estadísticas de inicio'],
     ['/org/diplomas', 'Diplomas'],
-    ['/org/premios', 'Sorteo de premios y deportividad'],
   ];
 
   it.each([...PUBLICAS, ...ORGANIZADOR])('%s es una página con su título y el aviso «Próximamente»', async (url, titulo) => {
