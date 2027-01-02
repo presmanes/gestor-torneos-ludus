@@ -7,13 +7,17 @@ import { SECCIONES_ORGANIZADOR, SECCIONES_PUBLICAS } from './core/navegacion/sec
 /** Secciones de organizador que ya tienen pantalla propia (el resto usa la página «Próximamente»). */
 const IMPLEMENTADAS: ReadonlySet<string> = new Set(['org/jugadores', 'org/rondas', 'org/clasificacion', 'org/hoja-inicio', 'org/preferencias', 'org/historico', 'org/final']);
 
+/** Secciones públicas que ya tienen pantalla propia (el resto usa la página «Próximamente»). */
+const IMPLEMENTADAS_PUBLICAS: ReadonlySet<string> = new Set(['ayuda']);
+
 const proximamente = () => import('./features/proximamente/proximamente').then(m => m.Proximamente);
 
 export const routes: Routes = [
   { path: '', component: Inicio, pathMatch: 'full' },
   { path: 'rondas/:n', component: Ronda },
   // Secciones públicas aún sin contenido (no muestran datos hasta confirmar qué se publica).
-  ...SECCIONES_PUBLICAS.map(s => ({ path: s.ruta, loadComponent: proximamente, data: { titulo: s.titulo } })),
+  { path: 'ayuda', loadComponent: () => import('./features/ayuda/ayuda').then(m => m.Ayuda) },
+  ...SECCIONES_PUBLICAS.filter(s => !IMPLEMENTADAS_PUBLICAS.has(s.ruta)).map(s => ({ path: s.ruta, loadComponent: proximamente, data: { titulo: s.titulo } })),
   { path: 'login', loadComponent: () => import('./features/acceso/login/login').then(m => m.Login) },
   // Zona de organizador: exige sesión (el guard lleva a /login). Ruta padre sin segmento: las URL no cambian.
   {

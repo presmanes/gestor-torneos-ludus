@@ -49,7 +49,6 @@ describe('rutas', () => {
   const PUBLICAS: [string, string][] = [
     ['/cartel', 'Cartel del torneo'],
     ['/escenarios', 'Escenarios'],
-    ['/ayuda', 'Ayuda'],
   ];
   const ORGANIZADOR: [string, string][] = [
     ['/org/estadisticas', 'Estadísticas de inicio'],
@@ -60,6 +59,13 @@ describe('rutas', () => {
     await harness.navigateByUrl(url);
     expect(h1()).toBe(titulo);
     expect(harness.routeNativeElement?.textContent).toContain('Próximamente');
+  });
+
+  it('/ayuda es la página de ayuda pública (no un «Próximamente»)', async () => {
+    (TestBed.inject(AuthApi) as AuthApiMemoria).usuario = null;
+    await harness.navigateByUrl('/ayuda');
+    expect(h1()).toBe('Ayuda');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Próximamente');
   });
 
   it('/org/jugadores es la pantalla de jugadores del organizador (no un «Próximamente»)', async () => {

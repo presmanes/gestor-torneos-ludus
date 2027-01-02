@@ -148,7 +148,8 @@ Angular 22 con componentes independientes, señales y Angular Material. Solo tem
 |---|---|
 | `/` | Card del torneo (nombre, fecha, «Ronda N de M», jugadores, mesas), clasificación y enlaces a las rondas. |
 | `/rondas/:n` | Mesas de una ronda. |
-| `/cartel`, `/escenarios`, `/ayuda` | Aún «Próximamente». |
+| `/ayuda` | Guía del organizador y preguntas frecuentes (contenido estático). |
+| `/cartel`, `/escenarios` | Aún «Próximamente». |
 
 **Zona de organizador (con sesión, prefijo `/org`)**
 
@@ -221,7 +222,7 @@ NODE_ENV=production npm start         # sirve la API y la aplicación Angular de
 - **Vista pública.** Todo lo que se muestre ahí lo ve cualquiera con la URL. Un dato nuevo requiere confirmación.
 - **Sin `innerHTML` con datos de usuario** sin escapar. Las importaciones (CSV y JSON) se validan con esquema.
 - **Reglas de negocio.** No se cambian sin confirmación. Decisiones tomadas respecto al prototipo: desempate del Excel (aún sin portar: la clasificación usa el orden provisional del prototipo), rechazo de jugadores ya existentes en las altas, máximo de 16 jugadores y «abandono» como derrota (aún sin implementar).
-- **Licencias.** Las misiones SPAIN y HISPANIA, las imágenes de diplomas, las fuentes y las banderas concretas están pendientes de aclarar y no se copian a la web hasta entonces.
+- **Licencias.** Las misiones SPAIN y HISPANIA, las imágenes de diplomas, las fuentes y las banderas concretas están pendientes de aclarar y no se copian a la web hasta entonces. El logo del club sí se usa: el club confirmó el 31/12/2026 que tiene los derechos (`docs/analisis-funcional.md` §9).
 
 ## Documentación
 
