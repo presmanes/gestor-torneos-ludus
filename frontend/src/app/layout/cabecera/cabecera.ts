@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { MatButton } from '@angular/material/button';
 import { MatToolbar } from '@angular/material/toolbar';
 import { Sesion } from '../../core/auth/sesion';
+import { ICONOS } from '../menu-lateral/iconos';
 
 @Component({
   selector: 'app-cabecera',
@@ -27,7 +28,10 @@ import { Sesion } from '../../core/auth/sesion';
         </a>
         <span class="espacio"></span>
         @if (sesion.usuario(); as usuario) {
-          <button mat-button type="button" (click)="salir()" [attr.aria-label]="'Cerrar la sesión de ' + usuario">Salir ({{ usuario }})</button>
+          <button mat-button type="button" (click)="salir()" [attr.aria-label]="'Cerrar la sesión de ' + usuario">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path [attr.d]="iconoSalir" /></svg>
+            Salir ({{ usuario }})
+          </button>
         }
       </mat-toolbar>
     </header>
@@ -39,6 +43,7 @@ export class Cabecera {
   readonly menuAbierto = input(false);
   readonly alternarMenu = output<void>();
   protected readonly sesion = inject(Sesion);
+  protected readonly iconoSalir = ICONOS.salir;
   readonly #router = inject(Router);
 
   protected salir(): void {

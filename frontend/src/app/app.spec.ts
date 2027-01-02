@@ -7,6 +7,8 @@ import { App } from './app';
 import { routes } from './app.routes';
 import { TorneoApi } from './core/api/torneo-api';
 import { TorneoApiMemoria } from './core/api/torneo-api.memoria';
+import { JugadoresApi } from './core/api/jugadores-api';
+import { JugadoresApiMemoria } from './core/api/jugadores-api.memoria';
 import { AuthApi } from './core/api/auth-api';
 import { AuthApiMemoria } from './core/api/auth-api.memoria';
 
@@ -40,7 +42,7 @@ describe('App: shell (cabecera, contenido y pie)', () => {
     document.documentElement.style.colorScheme = '';
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, SESION_INICIADA],
+      providers: [provideRouter(routes, withComponentInputBinding()), { provide: TorneoApi, useClass: TorneoApiMemoria }, { provide: JugadoresApi, useClass: JugadoresApiMemoria }, SESION_INICIADA],
     }).compileComponents();
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

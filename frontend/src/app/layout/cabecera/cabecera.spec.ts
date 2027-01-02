@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { AuthApi } from '../../core/api/auth-api';
 import { AuthApiMemoria } from '../../core/api/auth-api.memoria';
 import { Sesion } from '../../core/auth/sesion';
+import { ICONOS } from '../menu-lateral/iconos';
 import { Cabecera } from './cabecera';
 
 describe('Cabecera: sesión de organizador', () => {
@@ -25,6 +26,18 @@ describe('Cabecera: sesión de organizador', () => {
     const { fixture, salir } = crear();
     await firstValueFrom(TestBed.inject(Sesion).iniciar('organizador', 'clave-de-prueba'));
     fixture.detectChanges();
+    expect(salir()?.textContent?.trim()).toBe('Salir (organizador)');
+    expect(salir()?.getAttribute('aria-label')).toBe('Cerrar la sesión de organizador');
+  });
+
+  it('«Salir» lleva un icono decorativo (no cambia el texto ni la etiqueta accesible)', async () => {
+    const { fixture, salir } = crear();
+    await firstValueFrom(TestBed.inject(Sesion).iniciar('organizador', 'clave-de-prueba'));
+    fixture.detectChanges();
+    const icono = salir()!.querySelector('svg');
+    expect(icono?.getAttribute('aria-hidden')).toBe('true');
+    expect(icono?.getAttribute('focusable')).toBe('false');
+    expect(icono?.querySelector('path')?.getAttribute('d')).toBe(ICONOS.salir);
     expect(salir()?.textContent?.trim()).toBe('Salir (organizador)');
     expect(salir()?.getAttribute('aria-label')).toBe('Cerrar la sesión de organizador');
   });

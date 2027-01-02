@@ -117,6 +117,7 @@ Capas `rutas → servicio → repositorio`. El repositorio es PostgreSQL si hay 
 | Rondas y resultados | `/torneo/rondas`, `/torneo/rondas/:n/mesas/:mesa` | Sesión |
 | Clasificación | `GET /torneo/clasificacion` | Sesión |
 | Premios y final | `/torneo/premios`, `/torneo/premios/votos/:tipo/:votante`, `/torneo/premios/sorteo`, `GET /torneo/final`, `GET /torneo/diplomas` | Sesión |
+| Estadísticas de inicio | `GET /torneo/estadisticas` | Sesión |
 | Torneo activo | `POST /torneo/archivar`, `POST /torneo/nuevo` | Sesión |
 | Histórico | `/historico`, `/historico/estadisticas`, `/historico/exportar`, `/historico/importar` | Sesión |
 
@@ -164,7 +165,7 @@ Angular 22 con componentes independientes, señales y Angular Material. Solo tem
 | `/org/final` | Hoja A4 de resultados finales, configuración de premios, votaciones y sorteo del orden de elección de premios. |
 | `/org/historico` | Listado, estadísticas por año, edición, borrado, exportar e importar. |
 | `/org/diplomas` | Un diploma por ganador en A4 horizontal, imprimible. |
-| `/org/estadisticas` | Aún «Próximamente». |
+| `/org/estadisticas` | Informe de las listas de ejército en A4 horizontal (con los datos importados por CSV). |
 
 Las pantallas sin contenido usan una página genérica «Próximamente». Una sección nueva se añade en dos sitios: `core/navegacion/secciones.ts` y el menú lateral (`layout/menu-lateral/menu-lateral.ts`).
 

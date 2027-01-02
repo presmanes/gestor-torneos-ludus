@@ -1,4 +1,4 @@
-/** Iconos propios del menú (dibujados para este proyecto, sin licencias de terceros). Rejilla de 24×24. */
+/** Iconos propios del menú y de la cabecera (dibujados para este proyecto, sin licencias de terceros). Rejilla de 24×24. */
 export const ICONOS = {
   clasificacion: 'M3 12h5v9H3zM9.5 3h5v18h-5zM16 8h5v13h-5z',
   cartel: 'M5 3h14v18H5zM8 6h8v7H8zM8 15h8v2H8z',
@@ -12,6 +12,7 @@ export const ICONOS = {
   final: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM10.5 16.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z',
   diplomas: 'M3 4h18v12H3zM6 7h12v2H6zM6 11h8v2H6zM15 16h4l-1 5-1-1-1 1z',
   historico: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM11 6h2v5.6l3.5 2-1 1.7-4.5-2.6z',
+  salir: 'M4 3h9v2H6v14h7v2H4zM16 7l5 5-5 5-1.4-1.4 2.6-2.6H10v-2h7.2l-2.6-2.6z',
   preferencias: 'M4 6h9v2H4zM17 6h3v2h-3zM13 4h2v6h-2zM4 11h3v2H4zM11 11h9v2h-9zM7 9h2v6H7zM4 16h11v2H4zM19 16h1v2h-1zM15 14h2v6h-2z',
 } as const;
 

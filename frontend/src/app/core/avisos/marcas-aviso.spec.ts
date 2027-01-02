@@ -64,7 +64,7 @@ describe('marcas de aviso global por llamada (un 500 de cada método de la API)'
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(withInterceptors([interceptorErrores])), provideHttpClientTesting(),
-        JugadoresApiHttp, RondasApiHttp, PreferenciasApiHttp, ClasificacionApiHttp, TorneoApiHttp, AuthApiHttp, HistoricoApiHttp, PremiosApiHttp,
+        JugadoresApiHttp, RondasApiHttp, PreferenciasApiHttp, ClasificacionApiHttp, TorneoApiHttp, AuthApiHttp, HistoricoApiHttp, PremiosApiHttp, EstadisticasApiHttp,
       ],
     });
   });
